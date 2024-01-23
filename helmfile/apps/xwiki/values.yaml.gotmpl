@@ -173,4 +173,11 @@ service:
 volumePermissions:
   enabled: true
 
+prometheus:
+  javaagent:
+    enabled: {{ .Values.prometheus.podMonitors.enabled }}
+  podmonitor:
+    enabled: {{ .Values.prometheus.podMonitors.enabled }}
+    labels:
+      {{- toYaml .Values.prometheus.podMonitors.labels | nindent 6 }}
 ...

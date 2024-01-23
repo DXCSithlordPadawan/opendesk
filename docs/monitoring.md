@@ -70,3 +70,4 @@ grafana:
 |:----------|-----------------------------------|-------------------------|---------------------|
 | Collabora | :white_check_mark:                | :white_check_mark:      | :white_check_mark:  |
 | Nextcloud | :white_check_mark:                | :x:                     | :x:                 |
+| XWiki     | :white_check_mark:                | :x:                     | :x:                 |
