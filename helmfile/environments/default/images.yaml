@@ -123,6 +123,16 @@ images:
     # @mirrorFilter: '^stable-(\d+)$'
     # @mirrorFrom: ['8922']
 
+  jitsiExporter:
+    # renovate:
+    # upstreamRegistry=registry-1.docker.io
+    # upstreamRepository=systemli/prometheus-jitsi-meet-exporter
+    # dependencyType=external
+    registry: "registry.opencode.de"
+    repository: "systemli/prometheus-jitsi-meet-exporter"
+    tag: "1.2.3@sha256:64fc4a00a7e57d5602839db8dac7a02d5e084404dee6a71dfb278b57049db018"
+    # @supplier: "openDesk"
+
   jitsiKeycloakAdapter:
     # renovate:
     # upstreamRegistry=ghcr.io

@@ -169,6 +169,22 @@ jitsi:
       seccompProfile:
         type: "RuntimeDefault"
       seLinuxOptions: {{ .Values.seLinuxOptions.jvb }}
+    metrics:
+      enabled: {{ .Values.prometheus.serviceMonitors.enabled }}
+      image:
+        repository: "{{ .Values.global.imageRegistry }}/{{ .Values.images.jitsiExporter.repository }}"
+        tag: {{ .Values.images.jitsiExporter.tag }}
+      serviceMonitor:
+        enabled: {{ .Values.prometheus.serviceMonitors.enabled }}
+        selector:
+          {{- toYaml .Values.prometheus.serviceMonitors.labels | nindent 10 }}
+      grafanaDashboards:
+        enabled: {{ .Values.grafana.dashboards.enabled }}
+        labels:
+          {{- toYaml .Values.grafana.dashboards.labels | nindent 10 }}
+        annotations:
+          {{- toYaml .Values.grafana.dashboards.annotations | nindent 10 }}
+
   jibri:
     replicaCount: {{ .Values.replicas.jibri }}
     image:
