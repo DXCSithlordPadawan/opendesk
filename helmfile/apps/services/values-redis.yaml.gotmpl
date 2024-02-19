@@ -38,7 +38,28 @@ master:
     {{ .Values.resources.redis | toYaml | nindent 4 }}
 
 metrics:
-  enabled: false
+  enabled: {{ .Values.prometheus.serviceMonitors.enabled }}
+  image:
+    registry: {{ .Values.global.imageRegistry | default .Values.images.redisExporter.registry | quote }}
+    repository: {{ .Values.images.redisExporter.repository | quote }}
+    tag: {{ .Values.images.redisExporter.tag | quote }}
+    pullPolicy: {{ .Values.global.imagePullPolicy | quote }}
+  serviceMonitor:
+    enabled: {{ .Values.prometheus.serviceMonitors.enabled }}
+    additionalLabels:
+      {{- toYaml .Values.prometheus.serviceMonitors.labels | nindent 6 }}
+  containerSecurityContext:
+    enabled: true
+    seLinuxOptions: {}
+    runAsUser: 1001
+    runAsGroup: 0
+    runAsNonRoot: true
+    allowPrivilegeEscalation: false
+    seccompProfile:
+      type: RuntimeDefault
+    capabilities:
+      drop:
+        - ALL
 
 sentinel:
   enabled: false

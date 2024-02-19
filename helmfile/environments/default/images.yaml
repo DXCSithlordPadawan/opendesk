@@ -532,7 +532,16 @@ images:
     # dependencyType=external
     registry: "registry-1.docker.io"
     repository: "bitnami/redis"
-    tag: "7.2.3-debian-11-r2@sha256:9ac3bbf7740969d32689e360ddcfa5f672538c47f6f6cf296173c3078de0edf2"
+    tag: "7.2.4-debian-11-r3@sha256:eff4f460bf4a0f4f8ec6c2908ba9b41ad033437b46f1f6e48d39ca98c4bbf50a"
+    # @supplier: "openDesk"
+  redisExporter:
+    # renovate:
+    # upstreamRegistry=registry-1.docker.io
+    # upstreamRepository=bitnami/redis-exporter
+    # dependencyType=external
+    registry: "registry-1.docker.io"
+    repository: "bitnami/redis-exporter"
+    tag: "1.56.0-debian-11-r2@sha256:cd218dab62af45197ec097512da08053fd3dbd20cc64e1c385de0e80a3acb392"
     # @supplier: "openDesk"
 
   synapse:

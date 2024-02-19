@@ -393,7 +393,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "redis"
-    version: "18.6.1"
+    version: "18.8.0"
     verify: true
     # @supplier: "openDesk"
 
