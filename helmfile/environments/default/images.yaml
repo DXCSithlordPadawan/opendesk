@@ -48,9 +48,9 @@ images:
     # upstreamRegistry=registry.opencode.de
     # upstreamRepository=bmi/opendesk/components/supplier/nordeck/images/opendesk-element-web
     # dependencyType=supplier
-    registry: "registry-1.docker.io"
-    repository: "vectorim/element-web"
-    tag: "develop-opendesk@sha256:3541cacc3d85e75cf34c9ac856d83a5b2280e9b1715cf515b8cb28cdab53ea62"
+    registry: "registry.opencode.de"
+    repository: "bmi/opendesk/components/supplier/nordeck/images/opendesk-element-web"
+    tag: "f4791832ccb214ec1427fbe07e164af797948030@sha256:4c67591cb541099638196e65340f84824bf86673204a9af7401df141bc4af037"
     # @supplier: "Element"
     # @mirrorFilter: '^(\d+)\.(\d+)\.(\d+)$'
     # @mirrorFrom: ['1', '8', '0']
