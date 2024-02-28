@@ -160,7 +160,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets"
     name: "matrix-neoboard-widget"
-    version: "3.4.1"
+    version: "3.5.0-nic-feat-bot-e2ee-config"
     verify: true
     # @supplier: "openDesk"
 
@@ -172,7 +172,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets"
     name: "matrix-neochoice-widget"
-    version: "3.4.1"
+    version: "3.5.0-nic-feat-bot-e2ee-config"
     verify: true
     # @supplier: "openDesk"
 
@@ -184,7 +184,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets"
     name: "matrix-neodatefix-bot"
-    version: "3.4.1"
+    version: "3.5.0-nic-feat-bot-e2ee-config"
     verify: true
     # @supplier: "openDesk"
 
@@ -196,7 +196,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets"
     name: "matrix-neodatefix-widget"
-    version: "3.4.1"
+    version: "3.5.0-nic-feat-bot-e2ee-config"
     verify: true
     # @supplier: "openDesk"
 

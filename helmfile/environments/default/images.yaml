@@ -50,7 +50,7 @@ images:
     # dependencyType=supplier
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images/opendesk-element-web"
-    tag: "f4791832ccb214ec1427fbe07e164af797948030@sha256:4c67591cb541099638196e65340f84824bf86673204a9af7401df141bc4af037"
+    tag: "524616d1a83523237443013f0b1d8477a145a71e@sha256:6a05003ae683593cc88f9b6bb394a79d6c831ed42832ec58ac5a780923863e6a"
     # @supplier: "Element"
     # @mirrorFilter: '^(\d+)\.(\d+)\.(\d+)$'
     # @mirrorFrom: ['1', '8', '0']
