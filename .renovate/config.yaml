@@ -28,24 +28,23 @@ repositories:
     # Include package files only within these defined paths
     includePaths:
       - "helmfile/environments/default/images.yaml"
-      - "helmfile/apps/**"
+      - "helmfile/environments/default/charts.yaml"
     customManagers:
       - customType: "regex"
         fileMatch:
           - "helmfile/environments/default/images.yaml"
         datasourceTemplate: "docker"
         matchStrings:
-          # yamllint disable rule:quoted-strings
-          - '#\srenovate:\s[\s\S]*?registryUrl\=(?<registryUrl>.*?)\s[\s\S]*?dependencyType\=(?<depType>.*?)\s[\s\S]*?repository:\s\"(?<depName>.*?)\"\s[\s\S]*?tag:\s\"(?<currentValue>.*?)(?:(?:@|\\\s*@)(?<currentDigest>sha256:[a-f0-9]+)|\")'
-          # yamllint enable rule:quoted-strings
+          - >
+            # yamllint disable rule:line-length
+            providerCategory: ["|']?(?<providerCategory>.+?)["|']?\n(?:.|\n|\r)+ registry: ["|']?(?<registryUrl>.+?)["|']?\n(?:.|\n|\r)+ repository: ["|']?(?<depName>.+?)["|']?\n(?:.|\n|\r)+ tag: ["|']?(?<currentValue>[^@]+)@(?<currentDigest>sha256:[a-f0-9]+)["|']
       - customType: "regex"
         fileMatch:
-          - "^helmfile\/apps"
           - "helmfile/environments/default/charts.yaml"
         matchStrings:
-          # yamllint disable rule:quoted-strings
-          - '\#\srenovate:\s[\s\S]*?registryUrl\=(?<registryUrl>.*?)\s[\s\S]*?packageName\=(?<packageName>.*?)\s[\s\S]*?dataSource\=(?<datasource>.*?)\s[\s\S]*?dependencyType\=(?<depType>.*?)\s[\s\S]*?name:\s\"(?<depName>.*?)\"\s[\s\S]*?version\:\s\"(?<currentValue>.*?)\"'
-          # yamllint enable rule:quoted-strings
+          - >
+            # yamllint disable rule:quoted-strings
+            providerCategory: ["|']?(?<providerCategory>.+?)["|']?\n(?:.|\n|\r)+ registry: ["|']?(?<registryUrl>.+?)["|']?\n(?:.|\n|\r)+ repository: ["|']?(?<depName>.+?)["|']?\n(?:.|\n|\r)+ name: ["|']?(?<FIGURE_THAT_OUT>.+?)["|']?\n(?:.|\n|\r)+ version: ["|']?(?<currentValue>.+?)["|']?
     # Rules for matching packages
     packageRules:
       - matchDatasources: "docker"
