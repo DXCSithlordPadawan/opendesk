@@ -17,7 +17,7 @@ images:
     # upstreamRepository: "clamav/clamav"
     registry: "https://registry-1.docker.io"
     repository: "clamav/clamav"
-    tag: "1.1.1-10_base@sha256:aed8d5a3ef58352c862028fae44241215a50eae0b9acb7ba8892b1edc0a6598f"
+    tag: "1.2.0-10_base@sha256:ca80d00aefc49f23ea52c642d33ca263593b843e3c2bb5ed536a1c5998bd6e26"
   collabora:
     # providerCategory: "Supplier"
     # providerResponsible: "Collabora"
@@ -60,7 +60,7 @@ images:
     # upstreamRepository: "clamav/clamav"
     registry: "https://registry-1.docker.io"
     repository: "clamav/clamav"
-    tag: "1.1.1-10_base@sha256:aed8d5a3ef58352c862028fae44241215a50eae0b9acb7ba8892b1edc0a6598f"
+    tag: "1.2.0-10_base@sha256:ca80d00aefc49f23ea52c642d33ca263593b843e3c2bb5ed536a1c5998bd6e26"
   icap:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -126,7 +126,7 @@ images:
     # upstreamRepository: "bitnami/kubectl"
     registry: "https://registry-1.docker.io"
     repository: "bitnami/kubectl"
-    tag: "1.26.8@sha256:c6902a1fdce0a24c9f93ac8d1f317039b206a4b307d8fc76cab4a92911345757"
+    tag: "1.29.3@sha256:0049d9e76188fae69c6d00e51ff34dc14aa02520c20983ba86dc6791b9ebbaaf"
   jvb:
     # providerCategory: "Supplier"
     # providerResponsible: "Nordeck"
@@ -144,7 +144,7 @@ images:
     # upstreamRepository: "library/mariadb"
     registry: "https://registry-1.docker.io"
     repository: "library/mariadb"
-    tag: "10.5@sha256:aa1ccc18000c32d1f39ac0b055117b27bffd93e622ec961d682de40fe2a1a95f"
+    tag: "10.11@sha256:e0a092f10ea8a4c33e88b790606b68dab3d00e6b1ef417f6f5d8e825574e1fa6"
   matrixNeoBoardWidget:
     # providerCategory: "Supplier"
     # providerResponsible: "Nordeck"
@@ -210,7 +210,7 @@ images:
     # upstreamRepository: "clamav/clamav"
     registry: "https://registry-1.docker.io"
     repository: "clamav/clamav"
-    tag: "1.1.1-10_base@sha256:aed8d5a3ef58352c862028fae44241215a50eae0b9acb7ba8892b1edc0a6598f"
+    tag: "1.2.0-10_base@sha256:ca80d00aefc49f23ea52c642d33ca263593b843e3c2bb5ed536a1c5998bd6e26"
   minio:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
@@ -218,7 +218,7 @@ images:
     # upstreamRepository: "bitnami/minio"
     registry: "https://registry-1.docker.io"
     repository: "bitnami/minio"
-    tag: "2023@sha256:bced4f2f9fc48b755ebb3e1b35e76195a978d4331bf2d0c6699dab412d3c0be7"
+    tag: "2023@sha256:3fbb14379be0aadfd600989ab7663fe6dd045e3b286dea6aeb975dc1bbef6196"
   nextcloudApache2:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -226,7 +226,7 @@ images:
     # upstreamRepository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-apache2"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-apache2"
-    tag: "1.1.16@sha256:c36aaef5dfbd44b702f351ea1a875180caa537c90520d4f4fe69ea28357d85a9"
+    tag: "1.1.17@sha256:38749a9a21b349d26ebc34380a3460799bc95bf644604ab033e9249866b6bf7b"
   nextcloudExporter:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -234,7 +234,7 @@ images:
     # upstreamRepository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-exporter"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-exporter"
-    tag: "1.0.1@sha256:63e63c7420e37d3989fa0ffdbcf18a07b2a603ab9b2a849c2e7e44342dd82af0"
+    tag: "1.0.2@sha256:344e971f74c793e8d1b420a5206d48467cea1b639404e71dd47bbd1d1af930e1"
   nextcloudManagement:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -242,7 +242,7 @@ images:
     # upstreamRepository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-management"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-management"
-    tag: "1.3.6@sha256:4ebe6aa3fc67aa7c2c39035db9f63bfcd398ff980f43ef903dd916acaf88c241"
+    tag: "1.3.7@sha256:89b6b87c5cc7654263670d9bfbc734058bc37adcfcc743e7add44acf62edf40b"
   nextcloudPHP:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -250,7 +250,7 @@ images:
     # upstreamRepository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-php"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-php"
-    tag: "1.8.5@sha256:4fee6fc29fc1b34c069a37fbcf99d1e2a257053971035d248defe9624bea36e7"
+    tag: "1.8.6@sha256:f0dd1856cb7811d18d9cb3a4ef7f9b342af039fba1152cceaed563587ac4dbd8"
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -284,7 +284,7 @@ images:
     # upstreamRepository: "library/postgres"
     registry: "https://registry-1.docker.io"
     repository: "library/postgres"
-    tag: "13@sha256:ced3ba927f4cf06e03eac7760f426a95367076fb31fe4e31b679f82d119a3519"
+    tag: "13@sha256:3840140f04b26432cd66de0e3a9a63dfc9fed70bb27e161c846b50fe754a9893"
   openxchangeBootstrap:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
@@ -292,7 +292,7 @@ images:
     # upstreamRepository: "alpine/k8s"
     registry: "https://registry-1.docker.io"
     repository: "alpine/k8s"
-    tag: "1.26.8@sha256:acde24d2a8ebaafda76f464591a5ddc7d0acd08bb38b12560961c1b1c4fc85ec"
+    tag: "1.29.2@sha256:20e3e8f567036842747e1f05b7c46d25bdb8050c34a1dfce0581fbbe5188fca5"
   openxchangeCoreGuidedtours:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -302,7 +302,7 @@ images:
     # upstreamMirrorStartFrom: ["8", "6", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/core-guidedtours"
-    tag: "8.6.0@sha256:6c20780f8c609636f2182c41709e2ee26586b4a23679fd13b15875a5f443445b"
+    tag: "8.6.3@sha256:6fb8169cba4beb4bd9039f4ce7ab9b29fc02c4991b283824db949fe2b7be34e2"
   openxchangeCoreMW:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -312,7 +312,7 @@ images:
     # upstreamMirrorStartFrom: ["8", "20", "51"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/middleware-public-sector"
-    tag: "8.20.51@sha256:4a9cc9d6745b09a9ace2475fbbacfeff2ca66db02b6314eb8e035f28e28574a8"
+    tag: "8.22.52@sha256:dab45b0e308b8d5c6c5cb5ec5be9d711f55e7aa87375c4b08ab178287bb7b769"
   openxchangeCoreUI:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -322,7 +322,7 @@ images:
     # upstreamMirrorStartFrom: ["8", "20", "1"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/core-ui"
-    tag: "8.20.1@sha256:a8bdf83b1179ca9126bcd4e5301b818aafec5e8ac6ff25914603d74a137b65dc"
+    tag: "8.22.1@sha256:4b581d8fb3761156a5dd81a2cebc1c7a0382652d01ba6ee933527f9899b41768"
   openxchangeCoreUIMiddleware:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -332,7 +332,7 @@ images:
     # upstreamMirrorStartFrom: ["2", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/core-ui-middleware"
-    tag: "2.0.0@sha256:8082edf30498a3ac1715f2d9b3e406f240ea586e2616b97f40c207ef55dff11f"
+    tag: "2.0.2@sha256:eafcc0242b3fd93a777077c136b9e87fe03b163988731c15f0d3cd2ba39a2165"
   openxchangeCoreUserGuide:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -342,7 +342,7 @@ images:
     # upstreamMirrorStartFrom: ["8", "20", "799279"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/core-user-guide"
-    tag: "8.20.799279@sha256:075c917a7e5ebfe57c07c3c21485ee672554616252d5c57f829f443ca987e75b"
+    tag: "8.22.909960@sha256:dbd3f3a37c2d0a2885234cee53d79bf69015392c1381433c008694b4b99ddf30"
   openxchangeDocumentConverter:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -352,7 +352,7 @@ images:
     # upstreamMirrorStartFrom: ["8", "20", "50"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/documentconverter"
-    tag: "8.20.50@sha256:bd11b4e5a62377aab79ebc0ebbe8da0bf54d42ce9a8ae64db0c84608570edf9f"
+    tag: "8.22.49@sha256:21ab0b52fa54fb5be969c4c689e4b7724b7bf9ee79b1bf166ab27d8c67e3a6b6"
   openxchangeGotenberg:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -362,7 +362,7 @@ images:
     # upstreamMirrorStartFrom: ["7", "9", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/gotenberg"
-    tag: "8.0.3@sha256:1f4979e8cfde1c69f28c24604d19b3a11cf95c59b2a73db957c5af0a27a30ce8"
+    tag: "8.2.0@sha256:ec5afe8eea496d3bef6c42291fde9c203c20e8a68189a2314ef876e9c0e67680"
   openxchangeGuardUI:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -382,7 +382,7 @@ images:
     # upstreamMirrorStartFrom: ["8", "20", "50"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/imageconverter"
-    tag: "8.20.50@sha256:590a8a4c583057f6bb071247c2f8b8566c79d5d219482dcaa452b30c944c876b"
+    tag: "8.22.49@sha256:42841719c515b21f5d6e18296116fe690ac63f82f5acfa877652c2639911f127"
   openxchangeNextcloudIntegrationUI:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -402,7 +402,7 @@ images:
     # upstreamMirrorStartFrom: ["2", "2", "1"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/public-sector-ui"
-    tag: "2.2.1@sha256:cf5dc3754dfdf41844f619b0c3178d0406de3ce8dd51317ed706cb329d338fc8"
+    tag: "2.3.0@sha256:a557816ee55500ecc3b46b60f0440ea66c7f0d90e888ce3b0df8a9acdd72acbe"
   oxConnector:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -412,7 +412,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "4", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/ox-connector-standalone"
-    tag: "0.4.2@sha256:308489c0c0e0436bbbedbd757f78875d44468992c46c8d371c584dc778b30770"
+    tag: "0.7.1@sha256:abbd677b70ad267fa13677fc6d5634407a14512a1c51c57bd1e3d27cf0c65cd7"
   postfix:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -428,7 +428,7 @@ images:
     # upstreamRepository: "library/postgres"
     registry: "https://registry-1.docker.io"
     repository: "library/postgres"
-    tag: "15.4-alpine3.18@sha256:f36c528a2dc8747ea40b4cb8578da69fa75c5063fd6a71dcea3e3b2a6404ff7b"
+    tag: "15.6-alpine3.18@sha256:d0358fad402f8ae59be5ad43faca32b51d65ba62f606b141ae0bd92855ae4270"
   prosody:
     # providerCategory: "Supplier"
     # providerResponsible: "Nordeck"
@@ -446,7 +446,7 @@ images:
     # upstreamRepository: "bitnami/redis"
     registry: "https://registry-1.docker.io"
     repository: "bitnami/redis"
-    tag: "7.2.3-debian-11-r2@sha256:9ac3bbf7740969d32689e360ddcfa5f672538c47f6f6cf296173c3078de0edf2"
+    tag: "7.2.4-debian-11-r2@sha256:aac85a042d39070f3785c1b50292d30b5be0d076110c1b75e7085e369324b206"
   synapse:
     # providerCategory: "Supplier"
     # providerResponsible: "Element"
@@ -456,7 +456,7 @@ images:
     # upstreamMirrorStartFrom: ["1", "91", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/element/images-mirror/synapse"
-    tag: "v1.91.2@sha256:1d19508db417bb2b911c8e086bd3dc3b719ee75c6f6194d58af59b4c32b11322"
+    tag: "v1.102.0@sha256:3a3ae84fc0ddf6b1f0d1b75d814a4b4eed5e2c27bc47b13f3729f660f32cfd17"
   synapseCreateUser:
     # providerCategory: "Community"
     # providerResponsible: "Nordeck"
@@ -464,7 +464,7 @@ images:
     # upstreamRepository: "alpine/k8s"
     registry: "https://registry-1.docker.io"
     repository: "alpine/k8s"
-    tag: "1.26.8@sha256:acde24d2a8ebaafda76f464591a5ddc7d0acd08bb38b12560961c1b1c4fc85ec"
+    tag: "1.29.2@sha256:20e3e8f567036842747e1f05b7c46d25bdb8050c34a1dfce0581fbbe5188fca5"
   synapseGuestModule:
     # providerCategory: "Supplier"
     # providerResponsible: "Nordeck"
@@ -482,7 +482,7 @@ images:
     # upstreamRepository: "rapidfort/haproxy-official"
     registry: "https://registry-1.docker.io"
     repository: "rapidfort/haproxy-official"
-    tag: "2.6.6-bullseye@sha256:bf22cfb1301aae433213f5f8c687bc5d9ecc6b86daf1084be5f7a339bd27cadd"
+    tag: "2.6.15-bullseye@sha256:47b6ca4074347788cb414fbf3db35d0c51e9e47af33be46457f95c750540887c"
   umsDataLoader:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -492,7 +492,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "41", "5"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/data-loader"
-    tag: "0.44.0@sha256:c08d619880537c03ebdcdc19fa9746bf5098e3810d85487d47676f3846c6b16c"
+    tag: "0.45.0@sha256:30310c0416c035d005f0389357dceb609f14704d5b021ad8aff7920db357f588"
   umsGuardianAuthorizationApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -502,7 +502,7 @@ images:
     # upstreamMirrorStartFrom: ["1", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/guardian-authorization-api-authorization-api"
-    tag: "2.0.0@sha256:5f194f9385aea5a279e25a57352f7b88a6cc4fa90b3bf04c2c97b9ff2bad70a5"
+    tag: "2.0.1@sha256:1750faf135f0f444bc2e2672f0e9c466ee1106a9e021e6699b23998ca0bba64c"
   umsGuardianManagementApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -552,7 +552,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "0", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/keycloak-handler"
-    tag: "0.2.0@sha256:ed3a391cb32b9bb9408a4b8e9839b6ee89cbab60149732cd51165a871a91c54d"
+    tag: "0.2.1@sha256:715cd7c492691929b39bbc9d08e20cd59f93c140f2c39784baa90d6fd8ae796c"
   umsKeycloakExtensionProxy:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -562,7 +562,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "0", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/keycloak-proxy"
-    tag: "0.2.0@sha256:8b924ab47771b9aee07384e3d13106406d49b1e7ef7fc46648adb1f0fb401327"
+    tag: "0.2.1@sha256:46cbb9a3b3ec8b71c10959bf3b4b0f581220b0fbd46015ff9385713703768495"
   umsLdapNotifier:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -572,7 +572,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "8", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/ldap-notifier"
-    tag: "0.8.2@sha256:bb7d76fb5299e9d019aa61b5397af15063a5b341fcf2b74c65db679ca5fa873f"
+    tag: "0.9.5@sha256:b582e29a90e6477c09f5e9ce5060713b50e763edd20eb006b20a2f30a9f74c42"
   umsLdapServer:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -582,7 +582,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "8", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/ldap-server"
-    tag: "0.8.2@sha256:abcaec050875a8605befe13cce78f9f8eb28aa3c1764e281a8540b2a3db4a5da"
+    tag: "0.9.5@sha256:f63f40deea499dbab6fc8a87071efc21e866538adc9e8b8514289b79c7490d6c"
   umsNotificationsApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -592,7 +592,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/notifications-api"
-    tag: "0.9.4@sha256:f058398d68c38039bb168af6d60d016f66fffde83a02f0b8f62124ebf2fed4d9"
+    tag: "0.20.1@sha256:c1176da0ecd3d964b7caaea0d9e583d7644c7a7dbdb08c0ecd85df88e0f27321"
   umsOpenPolicyAgent:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -602,7 +602,7 @@ images:
     # upstreamMirrorStartFrom: ["1", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/guardian-authorization-api-opa"
-    tag: "2.0.0@sha256:56a92a08da5addb951a2b2df09974889295ddde8526e93ad40dd973de1052ad4"
+    tag: "2.0.1@sha256:56a92a08da5addb951a2b2df09974889295ddde8526e93ad40dd973de1052ad4"
   umsPortalFrontend:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -612,7 +612,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/portal-frontend"
-    tag: "0.19.0@sha256:7c80f703faf720da159c405a140c1029fd8c12def61653737e2a772982012d5c"
+    tag: "0.20.1@sha256:fc7d1d7b22b83037ac6d54b2cc1baaefc78175cdc86557cfc121eda469832b59"
   umsPortalListener:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -622,7 +622,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/portal-listener"
-    tag: "0.19.0@sha256:7fff6db5151b9aecffdfcd429b6eefb36a96ca14c5384183aa4246b5c0c8b133"
+    tag: "0.20.1@sha256:e93f256f736223edceaac50831cee062b4b8fee0a46f27175e6ea0c506620358"
   umsPortalServer:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -632,7 +632,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/portal-server"
-    tag: "0.19.0@sha256:9a19e3a0990fba1dd2cdb1fd96ab53dcfba23717291ca1b0c87d8ed19b4c2c46"
+    tag: "0.20.1@sha256:db5d79b64dc1b8678401d32a1a695b217d7677e7578738f0eec90467c7b5ae05"
   umsProvisioningDispatcher:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -642,7 +642,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "14", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/provisioning-dispatcher"
-    tag: "0.14.0@sha256:2b51c4f2c71e044c67b036ab9084cb30330a7d38aae02a81ddf08752534ffa6f"
+    tag: "0.20.2@sha256:738a8a6028ede63d22369ec58ac4834a0b34445cac216cb9475c24ccb1eaed1e"
   umsProvisioningEventsAndConsumerApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -652,7 +652,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "14", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/provisioning-events-and-consumer-api"
-    tag: "0.14.0@sha256:c27f585d77fa030b0663ca6c5799ae1a7950f30e34e08407c295451af0a6b653"
+    tag: "0.20.2@sha256:46523693c84e5e6639e9762a43b1dbfa98954391da268c70a152b76e26d9c6c2"
   umsProvisioningPrefill:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -662,7 +662,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "14", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/provisioning-prefill"
-    tag: "0.14.0@sha256:f781373c3df8db73dcb87e5390deabe3f948054e15d9e107a556185773d473b0"
+    tag: "0.20.2@sha256:47143e4a3bb68c814dd7017b273b138c061a5bbb0f7e71c32ba45b2c15f1d831"
   umsProvisioningUdmListener:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -672,7 +672,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "14", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/provisioning-udm-listener"
-    tag: "0.14.0@sha256:90875ae80579651555c19db4badd474d7750b7322ab309d7812b40971a6813c5"
+    tag: "0.20.2@sha256:011c73748fb406ad68e35be683da79429b420e1e42a39733b342632eb3efec2d"
   umsSelfserviceInvitation:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -700,7 +700,7 @@ images:
     # upstreamRepository: "bitnami/nginx"
     registry: "https://registry-1.docker.io"
     repository: "bitnami/nginx"
-    tag: "1.25.3@sha256:40ce0d6b8f5fc174a4df8c59c8893164c540192ee862cb7253650a30d9dc3b73"
+    tag: "1.25.4@sha256:0939558284762d547c18f607db5651cbe02f9a3a0e8e9269c941c091d0e771e5"
   umsUdmRestApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -710,7 +710,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "5", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/udm-rest-api"
-    tag: "0.5.2@sha256:94c8294130f6a187bb850bcaeb314a09c5aa48ab97e3f419fbeb6ddbd39a3246"
+    tag: "0.9.0@sha256:f5589a1a885e9f96d98304148bac5a40dfd4350ee40205a29b8798b29ae0a7db"
   umsUmcGateway:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -720,7 +720,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "7", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/umc-gateway"
-    tag: "0.9.0@sha256:e15b59b851b3cae2bdfde1a9de707bfbc64a124db98a8d9ac7965d7d3827519b"
+    tag: "0.11.2@sha256:13edaa88ded4b3389ef36d0215ad19ea093ae962f8de9b4b178550e02de06277"
   umsUmcServer:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -730,7 +730,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "7", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/umc-server"
-    tag: "0.9.0@sha256:7ef0f6a3a3024120a4dae6f0bd44fc531c88ca0b5893465d0bdbd96b5a9c87ea"
+    tag: "0.11.2@sha256:866b8c3d2845653c68316458d7a24901b0493d2e2b83d50e0932adc42cda1706"
   umsWaitForDependency:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -740,7 +740,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/wait-for-dependency"
-    tag: "0.14.0@sha256:fda3f99be59614115997a55ad5887bf8f6482de4c8e168706aac3e42575b4915"
+    tag: "0.20.1@sha256:8b3d7195223de10ce6ac2649a363eed073dad9bb277c0d8d2d1c0f1613e0d5a7"
   wellKnown:
     # providerCategory: "Community"
     # providerResponsible: "Element"
@@ -748,7 +748,7 @@ images:
     # upstreamRepository: "library/nginx"
     registry: "https://registry-1.docker.io"
     repository: "library/nginx"
-    tag: "1.25.2-bookworm@sha256:9504f3f64a3f16f0eaf9adca3542ff8b2a6880e6abfb13e478cca23f6380080a"
+    tag: "1.25.4-bookworm@sha256:52478f8cd6a142fd462f0a7614a7bb064e969a4c083648235d6943c786df8cc7"
   xwiki:
     # providerCategory: "Supplier"
     # providerResponsible: "XWiki"
