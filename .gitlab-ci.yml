@@ -616,11 +616,13 @@ renovate:
   rules:
     - if: $RUN_RENOVATE == "yes"
       when: "on_success"
-  image: "ghcr.io/renovatebot/renovate:37.59.7@sha256:a0dd48947ca03d9088ff7bfdcf689a5cc3c1eb9522d5ff87d14636b5ad60a3dc"
+  # probably use `-slim`
+  image: "${CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX}/renovate/renovate:37.256-slim"
   variables:
     RENOVATE_CONFIG_FILE: "${CI_PROJECT_DIR}/.renovate/config.yaml"
     RENOVATE_ENDPOINT: "${CI_API_V4_URL}"
-    RENOVATE_LOG_FILE_LEVEL: "debug"
+    # Increase the renovatebot log level on stdout
+    LOG_LEVEL: "DEBUG"
   script:
     - "renovate ${RENOVATE_EXTRA_FLAGS}"
   stage: "renovate"
