@@ -530,9 +530,9 @@ avscan-start:
 conventional-commits-linter:
   rules:
     - if: >
-          $RUN_RENOVATE != "yes" &&
-          ($JOB_CONVENTIONAL_COMMITS_LINTER_ENABLED == 'false' ||
-           $CI_PIPELINE_SOURCE =~ 'tags|merge_request_event')
+          $RUN_RENOVATE == "yes" ||
+          $JOB_CONVENTIONAL_COMMITS_LINTER_ENABLED == 'false' ||
+          $CI_PIPELINE_SOURCE =~ 'tags|merge_request_event'
       when: "never"
     - when: "always"
 
