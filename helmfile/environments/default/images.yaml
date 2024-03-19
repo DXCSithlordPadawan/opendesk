@@ -118,7 +118,7 @@ images:
     # upstreamMirrorStartFrom: ["2023", "12", "14"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/jitsi-keycloak-adapter"
-    tag: "v20231214@sha256:2fa11007b387512aae1ce30c7b86c2d10a47889a717f13ab43d33b768df877d1"
+    tag: "v20240314@sha256:8abe8209a59c2d646fa3e7136f6a6ea15f3f692106bba92c0e777f8d383edc12"
   jitsiPatchJVB:
     # providerCategory: "Community"
     # providerResponsible: "Nordeck"
@@ -144,7 +144,7 @@ images:
     # upstreamRepository: "library/mariadb"
     registry: "https://registry-1.docker.io"
     repository: "library/mariadb"
-    tag: "10.5@sha256:aa1ccc18000c32d1f39ac0b055117b27bffd93e622ec961d682de40fe2a1a95f"
+    tag: "11.3@sha256:c4694ba424e0259694a5117bbb510d67340051f0bdb7f9fa8033941a2d66e53e"
   matrixNeoBoardWidget:
     # providerCategory: "Supplier"
     # providerResponsible: "Nordeck"
@@ -218,7 +218,7 @@ images:
     # upstreamRepository: "bitnami/minio"
     registry: "https://registry-1.docker.io"
     repository: "bitnami/minio"
-    tag: "2023@sha256:bced4f2f9fc48b755ebb3e1b35e76195a978d4331bf2d0c6699dab412d3c0be7"
+    tag: "2024@sha256:d747dbaab42b3f72e135538677313c3490e93edcb153670941094a0e26b121ff"
   nextcloudApache2:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -284,7 +284,7 @@ images:
     # upstreamRepository: "library/postgres"
     registry: "https://registry-1.docker.io"
     repository: "library/postgres"
-    tag: "13@sha256:ced3ba927f4cf06e03eac7760f426a95367076fb31fe4e31b679f82d119a3519"
+    tag: "16@sha256:6b841c8f6a819884207402f1209a8116844365df15fca8cf556fc54a24c70800"
   openxchangeBootstrap:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
@@ -372,7 +372,7 @@ images:
     # upstreamMirrorStartFrom: ["4", "2", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/guard-ui"
-    tag: "4.2.2@sha256:c2ff375fa3dc359c555570f5216a5451966d9b7165934980acb1bf60363b59c8"
+    tag: "8.22.0@sha256:89c18129a2bdffe24587494e96ad12e95c01c25cd7a6a7b177afc75fec70415c"
   openxchangeImageConverter:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -428,7 +428,7 @@ images:
     # upstreamRepository: "library/postgres"
     registry: "https://registry-1.docker.io"
     repository: "library/postgres"
-    tag: "15.4-alpine3.18@sha256:f36c528a2dc8747ea40b4cb8578da69fa75c5063fd6a71dcea3e3b2a6404ff7b"
+    tag: "16.2-alpine3.18@sha256:c9ffbd1e51e0695177e1065f25cd37e1420df26130b7f7aa397192acba7c2960"
   prosody:
     # providerCategory: "Supplier"
     # providerResponsible: "Nordeck"
@@ -710,7 +710,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "5", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/udm-rest-api"
-    tag: "0.5.2@sha256:94c8294130f6a187bb850bcaeb314a09c5aa48ab97e3f419fbeb6ddbd39a3246"
+    tag: "1.0.1@sha256:7e9039342fa21b123011671dc4f32dcab5f0d7ea286b83b66b710b34d846ff4a"
   umsUmcGateway:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
