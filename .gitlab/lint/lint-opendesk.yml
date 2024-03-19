@@ -10,6 +10,7 @@ lint-opendesk:
   rules:
     - if: $RUN_RENOVATE != "yes"
       when: "on_success"
+    - when: "always"
   script:
     - "node /app/src/index.js sort-all -d ${CI_PROJECT_DIR}/helmfile"
     - "git diff --exit-code"
