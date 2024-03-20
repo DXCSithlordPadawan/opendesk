@@ -190,7 +190,7 @@ charts:
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "memcached"
-    version: "6.7.1"
+    version: "7.0.2"
     verify: true
   minio:
     # providerCategory: "Community"
@@ -200,7 +200,7 @@ charts:
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "minio"
-    version: "12.10.11"
+    version: "14.1.0"
     verify: true
   nextcloud:
     # providerCategory: "Platform"
@@ -252,7 +252,7 @@ charts:
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/openproject/charts-mirror"
     name: "openproject"
-    version: "4.2.1"
+    version: "5.1.0"
     verify: true
   openprojectBootstrap:
     # providerCategory: "Platform"
@@ -335,7 +335,7 @@ charts:
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "redis"
-    version: "18.6.1"
+    version: "19.0.0"
     verify: true
   synapse:
     # providerCategory: "Platform"
@@ -593,7 +593,7 @@ charts:
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
     name: "udm-rest-api"
-    version: "0.5.2"
+    version: "1.0.1"
     verify: true
   umsUmcGateway:
     # providerCategory: "Supplier"
