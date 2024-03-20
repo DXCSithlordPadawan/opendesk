@@ -450,7 +450,7 @@ images:
     # upstreamMirrorStartFrom: ["1", "91", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/element/images-mirror/synapse"
-    tag: "v1.91.2@sha256:1d19508db417bb2b911c8e086bd3dc3b719ee75c6f6194d58af59b4c32b11322"
+    tag: "v1.103.0@sha256:c3b6f228c70ad7c2ea6eb417af252e72a7c7660c170b7928bac313466f3ef9be"
   synapseCreateUser:
     # providerCategory: "Community"
     # providerResponsible: "Nordeck"
@@ -476,7 +476,7 @@ images:
     # upstreamRepository: "rapidfort/haproxy-official"
     registry: "https://registry-1.docker.io"
     repository: "rapidfort/haproxy-official"
-    tag: "2.6.6-bullseye@sha256:bf22cfb1301aae433213f5f8c687bc5d9ecc6b86daf1084be5f7a339bd27cadd"
+    tag: "2.6.15-bullseye@sha256:47b6ca4074347788cb414fbf3db35d0c51e9e47af33be46457f95c750540887c"
   umsDataLoader:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
@@ -742,7 +742,7 @@ images:
     # upstreamRepository: "library/nginx"
     registry: "https://registry-1.docker.io"
     repository: "library/nginx"
-    tag: "1.25.2-bookworm@sha256:9504f3f64a3f16f0eaf9adca3542ff8b2a6880e6abfb13e478cca23f6380080a"
+    tag: "1.25.4-bookworm@sha256:52478f8cd6a142fd462f0a7614a7bb064e969a4c083648235d6943c786df8cc7"
   xwiki:
     # providerCategory: "Supplier"
     # providerResponsible: "XWiki"
