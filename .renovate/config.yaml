@@ -35,17 +35,18 @@ repositories:
       - "helmfile/environments/default/images.yaml"
       - "helmfile/environments/default/charts.yaml"
     customManagers:
-      # - customType: "regex"
-      #   fileMatch:
-      #     - "helmfile/environments/default/images.yaml"
-      #   datasourceTemplate: "docker"
-      #   matchStrings:
-      #     # yamllint disable rule:line-length
-      #     - ' providerResponsible: "(?<providerResponsible>.+?)"[\s\S]+? registry: "(?<registryUrl>.+?)"[\s\S]+? repository: "(?<depName>.+?)"[\s\S]+? tag: "(?<currentValue>[^@]+)@(?<currentDigest>sha256:[a-f0-9]+)"'
-      #     # yamllint enable rule:line-length
+      - customType: "regex"
+        fileMatch:
+          - "helmfile/environments/default/images.yaml"
+        datasourceTemplate: "docker"
+        matchStrings:
+          # yamllint disable rule:line-length
+          - ' providerResponsible: "(?<providerResponsible>.+?)"[\s\S]+? registry: "(?<registryUrl>.+?)"[\s\S]+? repository: "(?<depName>.+?)"[\s\S]+? tag: "(?<currentValue>[^@]+)@(?<currentDigest>sha256:[a-f0-9]+)"'
+          # yamllint enable rule:line-length
       - customType: "regex"
         fileMatch:
           - "helmfile/environments/default/charts.yaml"
+        datasourceTemplate: "docker"
         matchStrings:
           # yamllint disable rule:quoted-strings
           - ' providerResponsible: "(?<providerResponsible>.+?)"[\s\S]+? registry: "(?<registryUrl>.+?)"[\s\S]+? repository: "(?<depName>.+?)"[\s\S]+? name: "(?<packageName>.+?)"[\s\S]+? version: "(?<currentValue>.+?)"'
@@ -61,13 +62,42 @@ repositories:
           - "docker"
         providerResponsible:
           - "Collabora"
+        groupName: "Collabora"
+      - matchDatasources:
+          - "docker"
+        providerResponsible:
           - "Element"
+        groupName: "Element"
+      - matchDatasources:
+          - "docker"
+        providerResponsible:
           - "Nordeck"
+        groupName: "Nordeck"
+      - matchDatasources:
+          - "docker"
+        providerResponsible:
           - "Open-Xchange"
+        groupName: "Open-Xchange"
+      - matchDatasources:
+          - "docker"
+        providerResponsible:
           - "OpenProject"
+        groupName: "OpenProject"
+      - matchDatasources:
+          - "docker"
+        providerResponsible:
+          - "OpenProject"
+        groupName: "OpenProject"
+      - matchDatasources:
+          - "docker"
+        providerResponsible:
           - "Univention"
+        groupName: "Univention"
+      - matchDatasources:
+          - "docker"
+        providerResponsible:
           - "XWiki"
-        groupName: "suppliers"
+        groupName: "XWiki"
     # Add merge request labels
     labels:
       - "renovate"
