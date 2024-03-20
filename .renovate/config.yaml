@@ -34,23 +34,23 @@ repositories:
     includePaths:
       - "helmfile/environments/default/images.yaml"
       - "helmfile/environments/default/charts.yaml"
-    # customManagers:
-    #   - customType: "regex"
-    #     fileMatch:
-    #       - "helmfile/environments/default/images.yaml"
-    #     datasourceTemplate: "docker"
-    #     matchStrings:
-    #       # yamllint disable rule:line-length
-    #       - ' providerResponsible: "(?<providerResponsible>.+?)"[\s\S]+? registry: "(?<registryUrl>.+?)"[\s\S]+? repository: "(?<depName>.+?)"[\s\S]+? tag: "(?<currentValue>[^@]+)@(?<currentDigest>sha256:[a-f0-9]+)"'
-    #       # yamllint enable rule:line-length
-    #   - customType: "regex"
-    #     fileMatch:
-    #       - "helmfile/environments/default/charts.yaml"
-    #     datasourceTemplate: "docker"
-    #     matchStrings:
-    #       # yamllint disable rule:quoted-strings
-    #       - ' providerResponsible: "(?<providerResponsible>.+?)"[\s\S]+? registry: "(?<registryUrl>.+?)"[\s\S]+? repository: "(?<depName>.+?)"[\s\S]+? name: "(?<packageName>.+?)"[\s\S]+? version: "(?<currentValue>.+?)"'
-    #       # yamllint enable rule:line-length
+    customManagers:
+      - customType: "regex"
+        fileMatch:
+          - "helmfile/environments/default/images.yaml"
+        datasourceTemplate: "docker"
+        matchStrings:
+          # yamllint disable rule:line-length
+          - ' providerResponsible: "(?<providerResponsible>.+?)"[\s\S]+? upstreamRegistry: "(?<registryUrl>.+?)"[\s\S]+? upstreamRepository: "(?<depName>.+?)"[\s\S]+? tag: "(?<currentValue>[^@]+)@(?<currentDigest>sha256:[a-f0-9]+)"'
+          # yamllint enable rule:line-length
+      - customType: "regex"
+        fileMatch:
+          - "helmfile/environments/default/charts.yaml"
+        datasourceTemplate: "docker"
+        matchStrings:
+          # yamllint disable rule:quoted-strings
+          - ' providerResponsible: "(?<providerResponsible>.+?)"[\s\S]+? upstreamRegistry: "(?<registryUrl>.+?)"[\s\S]+? upstreamRepository: "(?<depName>.+?)"[\s\S]+? version: "(?<currentValue>.+?)"'
+          # yamllint enable rule:line-length
     # Rules for matching packages
     packageRules:
       - matchDatasources:

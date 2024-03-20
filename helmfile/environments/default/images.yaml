@@ -16,7 +16,7 @@ images:
     # providerCategory: "Supplier"
     # providerResponsible: "Collabora"
     # upstreamregistry: "https://registry.opencode.de"
-    # upstreamRepository: "bmi/opendesk/components/supplier/collabora/images"
+    # upstreamRepository: "bmi/opendesk/components/supplier/collabora/images/collabora-online-for-opendesk"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/collabora/images/collabora-online-for-opendesk"
     tag: "23.05.9.4.1@sha256:a7da0616002c7ae79ac91ed24a09471119c38741f99097866a775a94a071b945"
