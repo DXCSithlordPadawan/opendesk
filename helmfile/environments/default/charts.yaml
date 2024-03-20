@@ -9,7 +9,7 @@ charts:
   certificates:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-certificates/opendesk-certificates"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-certificates"
@@ -19,7 +19,7 @@ charts:
   clamav:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-clamav/opendesk-clamav"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-clamav"
@@ -29,7 +29,7 @@ charts:
   clamavSimple:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-clamav/clamav-simple"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-clamav"
@@ -39,7 +39,7 @@ charts:
   collabora:
     # providerCategory: "Supplier"
     # providerResponsible: "Collabora"
-    # upstreamregistry: "https://ghcr.io/collaboraonline/charts"
+    # upstreamRegistry: "https://ghcr.io/collaboraonline/charts"
     # upstreamRepository: "collabora-online"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["1", "1", "8"]
@@ -51,7 +51,7 @@ charts:
   cryptpad:
     # providerCategory: "Supplier"
     # providerResponsible: "XWiki"
-    # upstreamregistry: "https://ghcr.io/cryptpad/helm"
+    # upstreamRegistry: "https://ghcr.io/cryptpad/helm"
     # upstreamRepository: "cryptpad"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "0", "17"]
@@ -63,7 +63,7 @@ charts:
   dovecot:
     # providerCategory: "Platform"
     # providerResponsible: "Open-Xchange"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-dovecot/dovecot"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-dovecot"
@@ -73,7 +73,7 @@ charts:
   element:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-element/opendesk-element"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-element"
@@ -83,7 +83,7 @@ charts:
   elementWellKnown:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-element/opendesk-well-known"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-element"
@@ -93,7 +93,7 @@ charts:
   intercomService:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/intercom-service/intercom-service"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["2", "0", "1"]
@@ -105,7 +105,7 @@ charts:
   istioResources:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-istio-resources/istio-gateway"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-istio-resources"
@@ -115,7 +115,7 @@ charts:
   jitsi:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-jitsi/opendesk-jitsi"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-jitsi"
@@ -125,7 +125,7 @@ charts:
   mariadb:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-mariadb/mariadb"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-mariadb"
@@ -135,7 +135,7 @@ charts:
   matrixNeoboardWidget:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets/matrix-neoboard-widget"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets"
@@ -145,7 +145,7 @@ charts:
   matrixNeochoiseWidget:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets/matrix-neochoice-widget"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets"
@@ -155,7 +155,7 @@ charts:
   matrixNeodatefixBot:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets/matrix-neodatefix-bot"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets"
@@ -165,7 +165,7 @@ charts:
   matrixNeodatefixWidget:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets/matrix-neodatefix-widget"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-matrix-widgets"
@@ -175,7 +175,7 @@ charts:
   matrixUserVerificationService:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-element/opendesk-matrix-user-verification-service"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-element"
@@ -185,7 +185,7 @@ charts:
   memcached:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry-1.docker.io"
+    # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "bitnamicharts/memcached"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
@@ -195,7 +195,7 @@ charts:
   minio:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry-1.docker.io"
+    # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "bitnamicharts/minio"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
@@ -205,7 +205,7 @@ charts:
   nextcloud:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-nextcloud/opendesk-nextcloud"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-nextcloud"
@@ -215,7 +215,7 @@ charts:
   nextcloudManagement:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # packageName=bmi/opendesk/components/platform-development/charts/opendesk-nextcloud/opendesk-nextcloud-management
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-nextcloud"
@@ -225,7 +225,7 @@ charts:
   nginx:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry-1.docker.io"
+    # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "bitnamicharts/nginx"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
@@ -235,7 +235,7 @@ charts:
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-keycloak-bootstrap/opendesk-keycloak-bootstrap"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-keycloak-bootstrap"
@@ -245,7 +245,7 @@ charts:
   openproject:
     # providerCategory: "Supplier"
     # providerResponsible: "openProject"
-    # upstreamregistry: "https://ghcr.io"
+    # upstreamRegistry: "https://ghcr.io"
     # upstreamRepository: "opf/helm-charts/openproject"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["3", "0", "2"]
@@ -257,7 +257,7 @@ charts:
   openprojectBootstrap:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-openproject-bootstrap/opendesk-openproject-bootstrap"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-openproject-bootstrap"
@@ -269,7 +269,7 @@ charts:
     # providerResponsible: "Open-Xchange"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["2", "2", "37"]
-    # upstreamregistry: "https://registry.open-xchange.com"
+    # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/charts/appsuite-public-sector"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/charts-mirror"
@@ -278,7 +278,7 @@ charts:
   openXchangeAppSuiteBootstrap:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-open-xchange-bootstrap/opendesk-open-xchange-bootstrap"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-open-xchange-bootstrap"
@@ -288,7 +288,7 @@ charts:
   otterize:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-otterize/opendesk-otterize"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-otterize"
@@ -298,7 +298,7 @@ charts:
   oxConnector:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/ox-connector"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "4", "2"]
@@ -310,7 +310,7 @@ charts:
   postfix:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-postfix/postfix"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-postfix"
@@ -320,7 +320,7 @@ charts:
   postgresql:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-postgresql/postgresql"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-postgresql"
@@ -330,7 +330,7 @@ charts:
   redis:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry-1.docker.io"
+    # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "bitnamicharts/redis"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
@@ -340,7 +340,7 @@ charts:
   synapse:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-element/opendesk-synapse"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-element"
@@ -350,7 +350,7 @@ charts:
   synapseCreateAccount:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-element/opendesk-synapse-create-account"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-element"
@@ -360,7 +360,7 @@ charts:
   synapseWeb:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
-    # upstreamregistry: "https://registry.opencode.de"
+    # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/platform-development/charts/opendesk-element/opendesk-synapse-web"
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-element"
@@ -370,7 +370,7 @@ charts:
   umsGuardianAuthorizationApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/guardian-authorization-api"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "0", "1"]
@@ -382,7 +382,7 @@ charts:
   umsGuardianManagementApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/guardian-management-api"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "0", "1"]
@@ -394,7 +394,7 @@ charts:
   umsGuardianManagementUi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/guardian-management-ui"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "0", "1"]
@@ -406,7 +406,7 @@ charts:
   umsKeycloak:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention-keycloak/ums-keycloak"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["1", "0", "3"]
@@ -418,7 +418,7 @@ charts:
   umsKeycloakBootstrap:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention-keycloak-bootstrap/ums-keycloak-bootstrap"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["1", "0", "1"]
@@ -430,7 +430,7 @@ charts:
   umsKeycloakExtensions:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/keycloak-extensions"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "0", "3"]
@@ -442,7 +442,7 @@ charts:
   umsLdapNotifier:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/ldap-notifier"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "7", "2"]
@@ -454,7 +454,7 @@ charts:
   umsLdapServer:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/ldap-server"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "7", "2"]
@@ -466,7 +466,7 @@ charts:
   umsNotificationsApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/notifications-api"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "9", "2"]
@@ -478,7 +478,7 @@ charts:
   umsOpenPolicyAgent:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/open-policy-agent"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "0", "1"]
@@ -490,7 +490,7 @@ charts:
   umsPortalFrontend:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/portal-frontend"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "9", "2"]
@@ -502,7 +502,7 @@ charts:
   umsPortalListener:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/portal-listener"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "9", "2"]
@@ -514,7 +514,7 @@ charts:
   umsPortalServer:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/portal-server"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "9", "2"]
@@ -526,7 +526,7 @@ charts:
   umsProvisioning:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/provisioning"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "9", "5"]
@@ -538,7 +538,7 @@ charts:
   umsProvisioningUdmListener:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/udm-listener"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "9", "5"]
@@ -550,7 +550,7 @@ charts:
   umsSelfserviceListener:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/selfservice-listener"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "3", "1"]
@@ -562,7 +562,7 @@ charts:
   umsStackDataSwp:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/stack-data-swp"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "41", "8"]
@@ -574,7 +574,7 @@ charts:
   umsStackDataUms:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/stack-data-ums"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "41", "8"]
@@ -586,7 +586,7 @@ charts:
   umsUdmRestApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/udm-rest-api"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "4", "3"]
@@ -598,7 +598,7 @@ charts:
   umsUmcGateway:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/umc-gateway"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "6", "4"]
@@ -610,7 +610,7 @@ charts:
   umsUmcServer:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
-    # upstreamregistry: "https://registry.souvap-univention.de"
+    # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/umc-server"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["0", "6", "4"]
@@ -622,7 +622,7 @@ charts:
   xwiki:
     # providerCategory: "Supplier"
     # providerResponsible: "XWiki"
-    # upstreamregistry: "https://git.xwikisas.com:5050/xwikisas/swp/xwiki/contrib-xwiki-helm"
+    # upstreamRegistry: "https://git.xwikisas.com:5050/xwikisas/swp/xwiki/contrib-xwiki-helm"
     # upstreamRepository: "xwiki"
     # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
     # upstreamMirrorStartFrom: ["1", "2", "4"]
