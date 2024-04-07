@@ -40,8 +40,8 @@ releases:
     version: "{{ .Values.charts.opendeskKeycloakBootstrap.version }}"
     values:
       - "values-opendesk-keycloak-bootstrap.yaml.gotmpl"
-    # needs:
-    #   - "ums"
+    needs:
+      - "ums"
     installed: {{ .Values.univentionManagementStack.enabled }}
     timeout: 900
 
