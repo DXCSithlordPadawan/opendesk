@@ -13,11 +13,7 @@ global:
 
   ## Define mail host
   #
-  mailDomain: {{ env "MAIL_DOMAIN" | quote }}
-
-  ## Define synapse host
-  #
-  matrixDomain: {{ env "MATRIX_DOMAIN" | quote }}
+  mailDomain: {{ env "MAIL_DOMAIN" | default "souvap.cloud" | quote }}
 
   ## Define docker registry address.
   #
