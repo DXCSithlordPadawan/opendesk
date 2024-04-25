@@ -1,0 +1,86 @@
+# This is using an experimental customization plugin point.
+# There will be changes around this needed once the customization
+# support has been developed.
+#
+# See: https://github.com/univention/ums-stack-data/tree/main/helm/stack-data-swp/data-files/default
+# See: https://github.com/univention/ums-stack-data/blob/c98201ff0452924c05e8a5bdf5ddd6935e30c835/docker/data-loader/bin/process-join-data.py#L45
+
+{{ with .Values.stackDataContext }}
+---
+# Create a "Group" in the portal and link it to the default portal called "cn=domain"
+action: "create"
+module: "portals/category"
+position: "cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  name: "kdo.example"
+  displayName:
+    de_DE: "KDO Beispiel Gruppe"
+    en_US: "KDO Example Group"
+---
+# Add Category into the Portal
+action: "ensure_list_contains"
+module: "portals/portal"
+position: "cn=domain,cn=portal,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  categories:
+    - "cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+
+---
+# Create or update an "Entry"
+action: "create_or_modify"
+module: "portals/entry"
+position: "cn=entry,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  name: "kdo.website"
+  # Flag would make it only visible to "not logged in" users
+  anonymous: false
+
+  # Special case, we pass the icon as a custom value from Helmfile.
+  # This is more of a home-grown solution, there is no real support for this yet developed
+  # upstream.
+  icon: {{ $.Values.customStackDataContext.kdoLogo }}
+  link:
+    - - "en_US"
+      - "https://kdo.de/"
+  allowedGroups:
+    {{- toYaml .portaltileGroupUserAll | nindent 4 }}
+  linkTarget: "newwindow"
+  description:
+    de_DE: "KDO Webseite"
+    en_US: "KDO Website"
+  displayName:
+    de_DE: "KDO Webseite"
+    en_US: "KDO Website"
+
+---
+# Add the entry into the Category from above
+action: "ensure_list_contains"
+module: "portals/category"
+position: "cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  entries:
+  - cn=kdo.website,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
+
+---
+# Customize order
+# The attribute "entries" is a list which has an order
+action: "modify"
+module: "portals/portal"
+position: "cn=domain,cn=portal,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  categories:
+    # Our custom entries
+    - cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}
+
+    # Upstream entries
+    # Note: This approach is troublesome, it has to be kept in sync with openDesk.
+    - "cn=swp.anonymous,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+    - "cn=swp.admin_usersgroups,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+    - "cn=swp.admin_groupware,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+    - "cn=swp.admin_portal,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+    - "cn=swp.groupware,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+    - "cn=swp.fileshare,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+    - "cn=swp.management,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+    - "cn=swp.realtime,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+
+{{ end }}
