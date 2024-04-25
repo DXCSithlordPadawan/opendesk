@@ -82,5 +82,40 @@ properties:
     - "cn=swp.fileshare,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
     - "cn=swp.management,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
     - "cn=swp.realtime,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+---
+# Create or update an "Entry"
+action: "create_or_modify"
+module: "portals/entry"
+position: "cn=entry,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  name: "kdo.website.offline"
+  # Flag would make it only visible to "not logged in" users
+  anonymous: true
+
+  # Special case, we pass the icon as a custom value from Helmfile.
+  # This is more of a home-grown solution, there is no real support for this yet developed
+  # upstream.
+  icon: {{ $.Values.customStackDataContext.kdoLogo }}
+  link:
+    - - "en_US"
+      - "https://kdo.de/"
+ # allowedGroups:
+ #   {{- toYaml .portaltileGroupUserAll | nindent 4 }}
+  linkTarget: "newwindow"
+  description:
+    de_DE: "KDO Webseite"
+    en_US: "KDO Website"
+  displayName:
+    de_DE: "KDO Webseite"
+    en_US: "KDO Website"
+
+---
+# Add the entry into the Category from above
+action: "ensure_list_contains"
+module: "portals/category"
+position: "cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  entries:
+  - cn=kdo.website.offline,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
 
 {{ end }}
