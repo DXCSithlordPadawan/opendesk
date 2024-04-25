@@ -611,7 +611,7 @@ stack-data-ums:
     idpSamlMetadataUrlInternal: null
     umcSamlSchemes: "https"
     # The openDesk configuration brings its own UMC policies.
-    installUmcPolicies: false
+    installUmcPolicies: true
     domainname: {{ .Values.global.domain | quote }}
     externalMailDomain: {{ .Values.global.mailDomain | default .Values.global.domain }}
     hostname: {{ .Values.global.hosts.univentionManagementStack | quote }}
