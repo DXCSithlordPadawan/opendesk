@@ -294,7 +294,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-otterize"
     name: "opendesk-otterize"
-    version: "2.0.1"
+    version: "2.1.0-feat-ldap-server-scalability"
     verify: true
   oxConnector:
     # providerCategory: "Supplier"
