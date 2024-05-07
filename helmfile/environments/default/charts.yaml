@@ -369,13 +369,13 @@ charts:
     version: "2.7.1"
     verify: true
   ums:
-    # providerCategory: "Supplier"
-    # providerResponsible: "Univention"
-    # upstreamRegistry: "https://registry.souvap-univention.de"
-    # upstreamRepository: "souvap/tooling/charts/univention/ums"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
-    # upstreamMirrorStartFrom: ["0", "12", "0"]
-    registry: "https://registry.opencode.de"
+    # providerCategory: 'Supplier'
+    # providerResponsible: 'Univention'
+    # upstreamRegistry: 'registry.souvap-univention.de'
+    # upstreamRepository: 'souvap/tooling/charts/univention/ums'
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
+    # upstreamMirrorStartFrom: ['0', '0', '1']
+    registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
     name: "ums"
     version: "0.13.0"
