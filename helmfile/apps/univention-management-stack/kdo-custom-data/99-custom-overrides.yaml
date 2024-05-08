@@ -26,6 +26,25 @@ properties:
     - "cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
 
 ---
+# Create a "Group" in the portal and link it to the default portal called "cn=domain"
+action: "create"
+module: "portals/category"
+position: "cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  name: "kdo.apps"
+  displayName:
+    de_DE: "KDO Apps"
+    en_US: "KDO Apps"
+---
+# Add Category into the Portal
+action: "ensure_list_contains"
+module: "portals/portal"
+position: "cn=domain,cn=portal,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  categories:
+    - "cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+
+---
 # Create or update an "Entry"
 action: "create_or_modify"
 module: "portals/entry"
@@ -70,8 +89,8 @@ position: "cn=domain,cn=portal,cn=portals,cn=univention,{{ .ldapBase }}"
 properties:
   categories:
     # Our custom entries
+    - cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}
     - cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}
-
     # Upstream entries
     # Note: This approach is troublesome, it has to be kept in sync with openDesk.
     - "cn=swp.anonymous,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
@@ -99,8 +118,6 @@ properties:
   link:
     - - "en_US"
       - "https://kdo.de/"
- # allowedGroups:
- #   {{- toYaml .portaltileGroupUserAll | nindent 4 }}
   linkTarget: "newwindow"
   description:
     de_DE: "KDO Webseite"
@@ -117,5 +134,118 @@ position: "cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
 properties:
   entries:
   - cn=kdo.website.offline,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
+
+---
+# Loga-Button
+# Create or update an "Entry"
+action: "create_or_modify"
+module: "portals/entry"
+position: "cn=entry,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  name: "kdo.loga"
+  # Flag would make it only visible to "not logged in" users
+  anonymous: false
+
+  # Special case, we pass the icon as a custom value from Helmfile.
+  # This is more of a home-grown solution, there is no real support for this yet developed
+  # upstream.
+  icon: {{ $.Values.customStackDataContext.kdoLogo }}
+  link:
+    - - "en_US"
+      - "https://logahr3.kdo.de/"
+  allowedGroups:
+    {{- toYaml .portaltileGroupUserAll | nindent 4 }}
+  linkTarget: "newwindow"
+  description:
+    de_DE: "KDO Zeiterfassung"
+    en_US: "KDO Timemanagement"
+  displayName:
+    de_DE: "KDO Zeiterfassung"
+    en_US: "KDO Timemanagement"
+
+---
+# Add the entry into the Category from above
+action: "ensure_list_contains"
+module: "portals/category"
+position: "cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  entries:
+  - cn=kdo.loga,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
+
+---
+# Owa Button
+# Create or update an "Entry"
+action: "create_or_modify"
+module: "portals/entry"
+position: "cn=entry,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  name: "kdo.owa"
+  # Flag would make it only visible to "not logged in" users
+  anonymous: false
+
+  # Special case, we pass the icon as a custom value from Helmfile.
+  # This is more of a home-grown solution, there is no real support for this yet developed
+  # upstream.
+  icon: {{ $.Values.customStackDataContext.exchange }}
+  link:
+    - - "en_US"
+      - "https://owa.kdo.de/"
+  allowedGroups:
+    {{- toYaml .portaltileGroupUserAll | nindent 4 }}
+  linkTarget: "newwindow"
+  description:
+    de_DE: "KDO Mail"
+    en_US: "KDO Mail"
+  displayName:
+    de_DE: "KDO Mail"
+    en_US: "KDO Mail"
+
+---
+# Add the entry into the Category from above
+action: "ensure_list_contains"
+module: "portals/category"
+position: "cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  entries:
+  - cn=kdo.owa,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
+
+---
+# KDO Keycloak
+# Create or update an "Entry"
+action: "create_or_modify"
+module: "portals/entry"
+position: "cn=entry,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  name: "kdo.keycloak"
+  # Flag would make it only visible to "not logged in" users
+  anonymous: false
+
+  # Special case, we pass the icon as a custom value from Helmfile.
+  # This is more of a home-grown solution, there is no real support for this yet developed
+  # upstream.
+  icon: {{ $.Values.customStackDataContext.kdoLogo }}
+  link:
+    - - "en_US"
+      - "https://keycloak.kdo.de/"
+  allowedGroups:
+    {{- toYaml .portaltileGroupUserAll | nindent 4 }}
+  linkTarget: "newwindow"
+  description:
+    de_DE: "KDO Keycloak"
+    en_US: "KDO Keycloak"
+  displayName:
+    de_DE: "KDO Keycloak"
+    en_US: "KDO Keycloak"
+
+---
+# Add the entry into the Category from above
+action: "ensure_list_contains"
+module: "portals/category"
+position: "cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  entries:
+  - cn=kdo.keycloak,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
+
+
 
 {{ end }}
