@@ -380,18 +380,6 @@ charts:
     name: "ums"
     version: "0.13.0"
     verify: true
-  umsKeycloakBootstrap:
-    # providerCategory: "Supplier"
-    # providerResponsible: "Univention"
-    # upstreamRegistry: "https://registry.souvap-univention.de"
-    # upstreamRepository: "souvap/tooling/charts/univention-keycloak-bootstrap/ums-keycloak-bootstrap"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
-    # upstreamMirrorStartFrom: ["1", "0", "1"]
-    registry: "https://registry.opencode.de"
-    repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
-    name: "ums-keycloak-bootstrap"
-    version: "1.0.1"
-    verify: true
   xwiki:
     # providerCategory: "Supplier"
     # providerResponsible: "XWiki"
