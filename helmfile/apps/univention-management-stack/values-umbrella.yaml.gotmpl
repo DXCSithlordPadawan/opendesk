@@ -672,6 +672,11 @@ stack-data-swp:
     userPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.userPassword | quote }}
     adminPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.adminPassword | quote }}
 
+  customStackDataContext:
+    kdoLogo: {{ readFile "./kdo-custom-data/kdo-logo.svg" | b64enc | quote }}
+    loga: {{ readFile "./kdo-custom-data/loga.svg" | b64enc | quote }}
+    exchange: {{ readFile "./kdo-custom-data/exchange.svg" | b64enc | quote }}
+
   stackDataSwp:
     udmApiPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
     {{- if .Values.portal.enableDeploymentInformation }}
@@ -682,6 +687,8 @@ stack-data-swp:
     udmApiUser: "cn=admin"
     udmApiUrl: "http://ums-udm-rest-api/udm/"
     loadDevData: true
+    extraDataFiles:
+      99-custom-overrides: {{ readFile "./kdo-custom-data/99-custom-overrides.yaml" | quote }}
   resources:
     {{ .Values.resources.umsStackDataSwp | toYaml | nindent 2 }}
   securityContext:
