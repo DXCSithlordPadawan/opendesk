@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+# SPDX-License-Identifier: Apache-2.0
+---
+provisioning:
+  nats:
+    username: "admin"
+    password: ""
+  api:
+    nats:
+      username: "api"
+      password: ""
+    admin:
+      username: "admin"
+      password: ""
+    prefill:
+      username: "prefill"
+      password: ""
+    udmListener:
+      username: "udmListener"
+      password: ""
+  dispatcher:
+    nats:
+      username: "dispatcher"
+      password: ""
+  prefill:
+    nats:
+      username: "prefill"
+      password: ""
+  udmListener:
+    nats:
+      username: "udmListener"
+      password: ""
+  selfservice:
+    nats:
+      username: "selfservice"
+      password: ""
+...

@@ -440,7 +440,7 @@ portal-server:
     {{ .Values.resources.umsPortalServer | toYaml | nindent 4 }}
 
 provisioning:
-  enabled: false
+  enabled: true
   api:
     image:
       registry: {{ .Values.global.imageRegistry | default .Values.images.umsProvisioningEventsAndConsumerApi.registry | quote }}
@@ -463,6 +463,8 @@ provisioning:
         - name: {{ . | quote }}
         {{- end }}
     credentialSecretName: "ums-provisioning-dispatcher-credentials"
+    config:
+      UDM_HOST: "ums-udm-rest-api"
   prefill:
     image:
       registry: {{ .Values.global.imageRegistry | default .Values.images.umsProvisioningPrefill.registry | quote }}
@@ -474,69 +476,19 @@ provisioning:
         - name: {{ . | quote }}
         {{- end }}
     credentialSecretName: "ums-provisioning-prefill-credentials"
-  nats:
-    config:
-      authorization:
-        enabled: false
-        users:
-          - user: "admin"
-            password: "$NATS_PASSWORD"
-            permissions:
-              publish: ">"
-              subscribe: ">"
-          - user: "$NATS_API_USER"
-            password: "$NATS_API_PASSWORD"
-            permissions:
-              publish: ">"
-              subscribe: ">"
-          - user: "$NATS_DISPATCHER_USER"
-            password: "$NATS_DISPATCHER_PASSWORD"
-            permissions:
-              publish: ">"
-              subscribe: ">"
-          - user: "$NATS_PREFILL_USER"
-            password: "$NATS_PREFILL_PASSWORD"
-            permissions:
-              publish: ">"
-              subscribe: ">"
-    extraEnvVars:
-      - name: NATS_USER
-        value: "admin"
-      - name: NATS_PASSWORD
-        valueFrom:
-          secretKeyRef:
-            name: ums-provisioning-nats-credentials
-            key: admin_password
-      - name: NATS_API_USER
-        valueFrom:
-          secretKeyRef:
-            name: ums-provisioning-api-credentials
-            key: NATS_USER
-      - name: NATS_API_PASSWORD
-        valueFrom:
-          secretKeyRef:
-            name: ums-provisioning-api-credentials
-            key: NATS_PASSWORD
-      - name: NATS_DISPATCHER_USER
-        valueFrom:
-          secretKeyRef:
-            name: ums-provisioning-dispatcher-credentials
-            key: NATS_USER
-      - name: NATS_DISPATCHER_PASSWORD
-        valueFrom:
-          secretKeyRef:
-            name: ums-provisioning-dispatcher-credentials
-            key: NATS_PASSWORD
-      - name: NATS_PREFILL_USER
-        valueFrom:
-          secretKeyRef:
-            name: ums-provisioning-prefill-credentials
-            key: NATS_USER
-      - name: NATS_PREFILL_PASSWORD
-        valueFrom:
-          secretKeyRef:
-            name: ums-provisioning-prefill-credentials
-            key: NATS_PASSWORD
+  register_consumers:
+    image:
+      registry: {{ .Values.global.imageRegistry | default .Values.images.umsWaitForDependency.registry | quote }}
+      repository: {{ .Values.images.umsWaitForDependency.repository }}
+      pullPolicy: {{ .Values.global.imagePullPolicy }}
+      tag: {{ .Values.images.umsWaitForDependency.tag }}
+      pullSecrets:
+        {{- range .Values.global.imagePullSecrets }}
+        - name: {{ . | quote }}
+        {{- end }}
+    credentialSecretName: "ums-provisioning-register-consumers-credentials"
+    jsonSecretName: "ums-provisioning-register-consumers-json-secrets"
+    provisioningApiBaseUrl: "http://ums-provisioning-api/internal/admin/v1/subscriptions"
   nats:
     nats:
       image:
@@ -557,14 +509,13 @@ provisioning:
         imagePullPolicy: {{ .Values.global.imagePullPolicy | quote }}
         tag: {{ .Values.images.umsNatsReloader.tag | quote }}
 
-
   ingress:
     host: "localhost"
     tls:
       enabled: false
 
 udm-listener:
-  enabled: false
+  enabled: true
   image:
     registry: {{ .Values.global.imageRegistry | default .Values.images.umsProvisioningUdmListener.registry | quote }}
     repository: {{ .Values.images.umsProvisioningUdmListener.repository | quote }}
@@ -575,15 +526,18 @@ udm-listener:
       - name: {{ . | quote }}
       {{- end }}
   config:
-    debugLevel: "4"
     ldapBaseDn: {{ .Values.ldap.baseDn | quote }}
     ldapHost: {{ .Values.ldap.host | quote }}
     ldapHostDn: {{ printf "%s,%s" "cn=admin" .Values.ldap.baseDn | quote }}
     ldapPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
     ldapPort: "389"
+    internalApiHost: "ums-provisioning-api"
     notifierServer: "ums-ldap-notifier"
-    tlsMode: "off"
     natsHost: "ums-provisioning-nats"
+    natsUser: {{ .Values.provisioning.udmListener.nats.username | quote }}
+    natsPassword: {{ .Values.provisioning.udmListener.nats.password | default .Values.secrets.univentionManagementStack.provisioning.udmListener.nats.password | quote }}
+    eventsUsernameUdm: {{ .Values.provisioning.api.udmListener.username | quote }}
+    eventsPasswordUdm: {{ .Values.provisioning.api.udmListener.password | default .Values.secrets.univentionManagementStack.provisioning.api.udmListener.password | quote }}
 
 stack-data-ums:
   enabled: true
@@ -1547,23 +1501,6 @@ extraSecrets:
   - name: ums-portal-server-authenticator-credentials
     stringData:
       authenticator.secret: {{ .Values.secrets.centralnavigation.apiKey | quote }}
-  - name: ums-provisioning-api-credentials
-    stringData:
-      NATS_USER: "api"
-      NATS_PASSWORD: "password"
-  - name: ums-provisioning-dispatcher-credentials
-    stringData:
-      UDM_USERNAME: "cn=admin"
-      UDM_PASSWORD: "password"
-      NATS_USER: "dispatcher"
-      NATS_PASSWORD: "password"
-  - name: ums-provisioning-prefill-credentials
-    stringData:
-      NATS_USER: "prefill"
-      NATS_PASSWORD: "password"
-  - name: ums-provisioning-nats-credentials
-    stringData:
-      admin_password: "nimda"
   - name: ums-udm-rest-api-credentials
     stringData:
       ldap.secret: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
@@ -1578,4 +1515,53 @@ extraSecrets:
     stringData:
       KEYCLOAK_ADMIN_PASSWORD: {{ .Values.secrets.keycloak.adminPassword | quote }}
       GUARDIAN_MANAGEMENT_API_CLIENT_SECRET: {{ .Values.secrets.keycloak.clientSecret.guardian | quote }}
+
+
+  - name: ums-provisioning-nats-credentials
+    stringData:
+      admin_password: {{ .Values.provisioning.nats.password | default .Values.secrets.univentionManagementStack.provisioning.nats.password | quote }}
+  - name: ums-provisioning-api-credentials
+    stringData:
+      NATS_USER: {{ .Values.provisioning.api.nats.username | quote }}
+      NATS_PASSWORD: {{ .Values.provisioning.api.nats.password | default .Values.secrets.univentionManagementStack.provisioning.api.nats.password | quote }}
+      ADMIN_NATS_USER: {{ .Values.provisioning.nats.username | quote }}
+      ADMIN_NATS_PASSWORD: {{ .Values.provisioning.nats.password | default .Values.secrets.univentionManagementStack.provisioning.nats.password | quote }}
+      ADMIN_USERNAME: {{ .Values.provisioning.api.admin.username | quote }}
+      ADMIN_PASSWORD: {{ .Values.provisioning.api.admin.password | default .Values.secrets.univentionManagementStack.provisioning.api.admin.password | quote }}
+      PREFILL_USERNAME: {{ .Values.provisioning.api.prefill.username | quote }}
+      PREFILL_PASSWORD: {{ .Values.provisioning.api.prefill.password | default .Values.secrets.univentionManagementStack.provisioning.api.prefill.password | quote }}
+      EVENTS_USERNAME_UDM: {{ .Values.provisioning.api.udmListener.username | quote }}
+      EVENTS_PASSWORD_UDM: {{ .Values.provisioning.api.udmListener.password | default .Values.secrets.univentionManagementStack.provisioning.api.udmListener.password | quote }}
+  - name: ums-provisioning-dispatcher-credentials
+    stringData:
+      UDM_USERNAME: "cn=admin"
+      UDM_PASSWORD: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+      NATS_USER: {{ .Values.provisioning.dispatcher.nats.username | quote }}
+      NATS_PASSWORD: {{ .Values.provisioning.dispatcher.nats.password | default .Values.secrets.univentionManagementStack.provisioning.dispatcher.nats.password | quote }}
+  - name: ums-provisioning-prefill-credentials
+    stringData:
+      NATS_USER: {{ .Values.provisioning.prefill.nats.username | quote }}
+      NATS_PASSWORD: {{ .Values.provisioning.prefill.nats.password | default .Values.secrets.univentionManagementStack.provisioning.prefill.nats.password | quote }}
+      UDM_USERNAME: "cn=admin"
+      UDM_PASSWORD: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+      PREFILL_USERNAME: {{ .Values.provisioning.api.prefill.username | quote }}
+      PREFILL_PASSWORD: {{ .Values.provisioning.api.prefill.password | default .Values.secrets.univentionManagementStack.provisioning.api.prefill.password | quote }}
+  - name: "ums-provisioning-udm-listener-credentials"
+    stringData:
+      NATS_USER: {{ .Values.provisioning.udmListener.nats.username | quote }}
+      NATS_PASSWORD: {{ .Values.provisioning.udmListener.nats.password | default .Values.secrets.univentionManagementStack.provisioning.udmListener.nats.password | quote }}
+      EVENTS_USERNAME_UDM: {{ .Values.provisioning.api.udmListener.username | quote }}
+      EVENTS_PASSWORD_UDM: {{ .Values.provisioning.api.udmListener.password | default .Values.secrets.univentionManagementStack.provisioning.api.udmListener.password | quote }}
+  - name: "ums-provisioning-register-consumers-credentials"
+    stringData:
+      ADMIN_USERNAME: {{ .Values.provisioning.api.admin.username | quote }}
+      ADMIN_PASSWORD: {{ .Values.provisioning.api.admin.password | default .Values.secrets.univentionManagementStack.provisioning.api.admin.password | quote }}
+  - name: "ums-provisioning-register-consumers-json-secrets"
+    stringData:
+      consumer.json: |
+        { "name": "consumer", "realms_topics": [["udm", "groups/group"]], "request_prefill": true, "password": "s0m3p4ss" }
+  - name: "ums-provisioning-selfservice-listener-credentials"
+    stringData:
+      NATS_USER: {{ .Values.provisioning.selfservice.nats.username | quote }}
+      NATS_PASSWORD: {{ .Values.provisioning.selfservice.nats.password | default .Values.secrets.univentionManagementStack.provisioning.selfservice.nats.password | quote }}
 ...
