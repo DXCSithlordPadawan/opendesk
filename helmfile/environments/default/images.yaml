@@ -279,7 +279,7 @@ images:
     # upstreamRepository: "library/postgres"
     registry: "https://registry-1.docker.io"
     repository: "library/postgres"
-    tag: "13@sha256:ced3ba927f4cf06e03eac7760f426a95367076fb31fe4e31b679f82d119a3519"
+    tag: "13@sha256:ba6ef1f07410f29e9ccf0946c3fe17eb7a1466f826c46a30e7629c4f2e29b1d3"
   openxchangeBootstrap:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
