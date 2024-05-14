@@ -41,7 +41,7 @@ charts:
     # providerResponsible: "Collabora"
     # upstreamRegistry: "https://ghcr.io/collaboraonline/charts"
     # upstreamRepository: "collabora-online"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "1", "8"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/collabora/charts-mirror"
@@ -53,7 +53,7 @@ charts:
     # providerResponsible: "XWiki"
     # upstreamRegistry: "https://ghcr.io/cryptpad/helm"
     # upstreamRepository: "cryptpad"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "0", "17"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/xwiki/charts-mirror"
@@ -105,7 +105,7 @@ charts:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/intercom-service/intercom-service"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["2", "0", "1"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
@@ -247,7 +247,7 @@ charts:
     # providerResponsible: "openProject"
     # upstreamRegistry: "https://ghcr.io"
     # upstreamRepository: "opf/helm-charts/openproject"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["3", "0", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/openproject/charts-mirror"
@@ -267,7 +267,7 @@ charts:
   openXchangeAppSuite:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["2", "2", "37"]
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/charts/appsuite-public-sector"
@@ -301,7 +301,7 @@ charts:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/ox-connector"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "4", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
@@ -373,7 +373,7 @@ charts:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention/ums"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "12", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
@@ -385,7 +385,7 @@ charts:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/charts/univention-keycloak-bootstrap/ums-keycloak-bootstrap"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "0", "1"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
@@ -397,7 +397,7 @@ charts:
     # providerResponsible: "XWiki"
     # upstreamRegistry: "https://git.xwikisas.com:5050/xwikisas/swp/xwiki/contrib-xwiki-helm"
     # upstreamRepository: "xwiki"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "2", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/xwiki/charts-mirror"

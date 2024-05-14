@@ -26,7 +26,7 @@ images:
     # providerResponsible: "XWiki"
     # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "cryptpad/cryptpad"
-    # upstreamMirrorTagFilterRegEx: "^opendesk-(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^opendesk-(\d+)$'
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/xwiki/images-mirror/cryptpad"
     tag: "opendesk-20231222@sha256:f4d20d5c38c87b11ed1a1b46ef6a3633d32c6758ebdff8556458f040318fa5e2"
@@ -43,7 +43,7 @@ images:
     # providerResponsible: "Element"
     # upstreamRegistry: "https://registry.opencode.de"
     # upstreamRepository: "bmi/opendesk/components/supplier/nordeck/images/opendesk-element-web"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "8", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images/opendesk-element-web"
@@ -69,7 +69,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://quay.io"
     # upstreamRepository: "univention/intercom-service"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "6"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/intercom-service"
@@ -79,7 +79,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "jitsi/jibri"
-    # upstreamMirrorTagFilterRegEx: "^stable-(\d+)-?\d?$"
+    # upstreamMirrorTagFilterRegEx: '^stable-(\d+)-?\d?$'
     # upstreamMirrorStartFrom: ["8922"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/jibri"
@@ -89,7 +89,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "jitsi/jicofo"
-    # upstreamMirrorTagFilterRegEx: "^stable-(\d+)-?\d?$"
+    # upstreamMirrorTagFilterRegEx: '^stable-(\d+)-?\d?$'
     # upstreamMirrorStartFrom: ["8922"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/jicofo"
@@ -99,7 +99,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "jitsi/web"
-    # upstreamMirrorTagFilterRegEx: "^stable-(\d+)-?\d?$"
+    # upstreamMirrorTagFilterRegEx: '^stable-(\d+)-?\d?$'
     # upstreamMirrorStartFrom: ["8922"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/web"
@@ -109,7 +109,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://ghcr.io"
     # upstreamRepository: "nordeck/jitsi-keycloak-adapter"
-    # upstreamMirrorTagFilterRegEx: "^v(\d\d\d\d)(\d\d)(\d\d)$"
+    # upstreamMirrorTagFilterRegEx: '^v(\d\d\d\d)(\d\d)(\d\d)$'
     # upstreamMirrorStartFrom: ["2023", "12", "14"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/jitsi-keycloak-adapter"
@@ -127,7 +127,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "jitsi/jvb"
-    # upstreamMirrorTagFilterRegEx: "^stable-(\d+)-?\d?$"
+    # upstreamMirrorTagFilterRegEx: '^stable-(\d+)-?\d?$'
     # upstreamMirrorStartFrom: ["8922"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/jvb"
@@ -145,7 +145,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://ghcr.io"
     # upstreamRepository: "nordeck/matrix-neoboard-widget"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "4", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/matrix-neoboard-widget"
@@ -155,7 +155,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://ghcr.io"
     # upstreamRepository: "nordeck/matrix-poll-widget"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "4", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/matrix-poll-widget"
@@ -165,7 +165,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://ghcr.io"
     # upstreamRepository: "nordeck/matrix-meetings-bot"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["2", "7", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/matrix-meetings-bot"
@@ -175,7 +175,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://ghcr.io"
     # upstreamRepository: "nordeck/matrix-meetings-widget"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "6", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/matrix-meetings-widget"
@@ -185,7 +185,7 @@ images:
     # providerResponsible: "Element"
     # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "matrixdotorg/matrix-user-verification-service"
-    # upstreamMirrorTagFilterRegEx: "^v(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^v(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["3", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/element/images-mirror/matrix-user-verification-service"
@@ -259,7 +259,7 @@ images:
     # providerResponsible: "OpenProject"
     # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "openproject/open_desk"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["13", "1", "1"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/openproject/images-mirror/open_desk"
@@ -293,7 +293,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/core-guidedtours"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["8", "6", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/core-guidedtours"
@@ -303,7 +303,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/middleware-public-sector"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["8", "20", "51"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/middleware-public-sector"
@@ -313,7 +313,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/core-ui"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["8", "20", "1"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/core-ui"
@@ -323,7 +323,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/core-ui-middleware"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["2", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/core-ui-middleware"
@@ -333,7 +333,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/core-user-guide"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["8", "20", "799279"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/core-user-guide"
@@ -343,7 +343,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/documentconverter"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["8", "20", "50"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/documentconverter"
@@ -353,7 +353,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/gotenberg"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["7", "9", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/gotenberg"
@@ -363,7 +363,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/guard-ui"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["4", "2", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/guard-ui"
@@ -373,7 +373,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/imageconverter"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["8", "20", "50"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/imageconverter"
@@ -383,7 +383,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/nextcloud-integration-ui"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "2", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/nextcloud-integration-ui"
@@ -393,7 +393,7 @@ images:
     # providerResponsible: "Open-Xchange"
     # upstreamRegistry: "https://registry.open-xchange.com"
     # upstreamRepository: "appsuite-public-sector/public-sector-ui"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["2", "2", "1"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/open-xchange/images-mirror/public-sector-ui"
@@ -403,7 +403,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/ox-connector-standalone"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "4", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/ox-connector-standalone"
@@ -429,7 +429,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "jitsi/prosody"
-    # upstreamMirrorTagFilterRegEx: "^stable-(\d+)-?\d?$"
+    # upstreamMirrorTagFilterRegEx: '^stable-(\d+)-?\d?$'
     # upstreamMirrorStartFrom: ["8922"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/prosody"
@@ -448,7 +448,7 @@ images:
     # providerResponsible: "Element"
     # upstreamRegistry: "https://registry-1.docker.io"
     # upstreamRepository: "matrixdotorg/synapse"
-    # upstreamMirrorTagFilterRegEx: "^v(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^v(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "91", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/element/images-mirror/synapse"
@@ -466,7 +466,7 @@ images:
     # providerResponsible: "Nordeck"
     # upstreamRegistry: "https://ghcr.io"
     # upstreamRepository: "nordeck/synapse-guest-module"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/nordeck/images-mirror/synapse-guest-module"
@@ -484,7 +484,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/data-loader"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "41", "5"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/data-loader"
@@ -494,7 +494,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://docker.software-univention.de"
     # upstreamRepository: "guardian-authorization-api-authorization-api"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/guardian-authorization-api-authorization-api"
@@ -504,7 +504,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://docker.software-univention.de"
     # upstreamRepository: "guardian-management-api-management-api"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/guardian-management-api-management-api"
@@ -514,7 +514,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://docker.software-univention.de"
     # upstreamRepository: "guardian-management-ui-management-ui"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/guardian-management-ui-management-ui"
@@ -534,7 +534,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://docker.software-univention.de"
     # upstreamRepository: "keycloak-keycloak"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+).+$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+).+$'
     # upstreamMirrorStartFrom: ["22", "0", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/keycloak-keycloak"
@@ -544,7 +544,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention-keycloak-bootstrap"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "0", "5"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/univention-keycloak-bootstrap"
@@ -554,7 +554,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/keycloak-handler"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "0", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/keycloak-handler"
@@ -564,7 +564,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/keycloak-proxy"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "0", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/keycloak-proxy"
@@ -574,7 +574,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/ldap-notifier"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "8", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/ldap-notifier"
@@ -584,7 +584,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/ldap-server"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "8", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/ldap-server"
@@ -618,7 +618,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/notifications-api"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/notifications-api"
@@ -628,7 +628,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://docker.software-univention.de"
     # upstreamRepository: "guardian-authorization-api-opa"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["1", "0", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/guardian-authorization-api-opa"
@@ -638,7 +638,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/portal-frontend"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/portal-frontend"
@@ -648,7 +648,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/portal-listener"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/portal-listener"
@@ -658,7 +658,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/portal-server"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/portal-server"
@@ -668,7 +668,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/provisioning-dispatcher"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "14", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/provisioning-dispatcher"
@@ -678,7 +678,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/provisioning-events-and-consumer-api"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "14", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/provisioning-events-and-consumer-api"
@@ -688,7 +688,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/provisioning-prefill"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "14", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/provisioning-prefill"
@@ -698,7 +698,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/provisioning-udm-listener"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "14", "0"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/provisioning-udm-listener"
@@ -708,7 +708,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/selfservice-invitation"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "3", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/selfservice-invitation"
@@ -718,7 +718,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/selfservice-listener"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "3", "2"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/selfservice-listener"
@@ -736,7 +736,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://artifacts.software-univention.de"
     # upstreamRepository: "nubus/images/udm-rest-api"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "9", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/udm-rest-api"
@@ -746,7 +746,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/umc-gateway"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "7", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/umc-gateway"
@@ -756,7 +756,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/umc-server"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "7", "3"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/umc-server"
@@ -766,7 +766,7 @@ images:
     # providerResponsible: "Univention"
     # upstreamRegistry: "https://registry.souvap-univention.de"
     # upstreamRepository: "souvap/tooling/images/univention/wait-for-dependency"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)\.(\d+)$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "9", "4"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/wait-for-dependency"
@@ -784,7 +784,7 @@ images:
     # providerResponsible: "XWiki"
     # upstreamRegistry: "https://git.xwikisas.com:5050"
     # upstreamRepository: "xwikisas/swp/xwiki"
-    # upstreamMirrorTagFilterRegEx: "^(\d+)\.(\d+)-mariadb.+$"
+    # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)-mariadb.+$'
     # upstreamMirrorStartFrom: ["0", "12"]
     registry: "https://registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/xwiki/images-mirror/xwiki"
