@@ -21,15 +21,16 @@ repositories:
     # renovate setup when looking into your feature branch or when your default branch is
     # not the one you want to check on.
     baseBranches: [ "develop" ]
-    # baseBranches: [ 'develop' ]
     # Prefix to use for all branch names created by renovate bot (default: "renovate/")
     branchPrefix: "renovate/"
     # Lowercase merge request and commit titles ("never" = leave titles untouched )
     commitMessageLowerCase: "never"
     # Commit scope to use if Semantic Commits are enabled (fix(<scope>)...)
-    semanticCommitScope: "ci"
+    semanticCommitScope: "renovate"
     # Commit type to use if Semantic Commits are enabled (default: "chore")
     semanticCommitType: "chore"
+    # Enable dependency dashboard
+    dependencyDashboard: true
     # Include package files only within these defined paths
     includePaths:
       - "helmfile/environments/default/images.yaml"
