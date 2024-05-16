@@ -22,6 +22,10 @@ provisioning:
     nats:
       username: "dispatcher"
       password: ""
+  udmTransformer:
+    nats:
+      username: "udmTransformer"
+      password: ""
   prefill:
     nats:
       username: "prefill"

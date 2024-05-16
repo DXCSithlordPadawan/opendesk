@@ -452,6 +452,37 @@ provisioning:
         - name: {{ . | quote }}
         {{- end }}
     credentialSecretName: "ums-provisioning-api-credentials"
+  udmTransformer:
+    image:
+      registry: {{ .Values.global.imageRegistry | default .Values.images.umsProvisioningUdmTransformer.registry | quote }}
+      repository: {{ .Values.images.umsProvisioningUdmTransformer.repository }}
+      pullPolicy: {{ .Values.global.imagePullPolicy }}
+      tag: {{ .Values.images.umsProvisioningUdmTransformer.tag }}
+      pullSecrets:
+        {{- range .Values.global.imagePullSecrets }}
+        - name: {{ . | quote }}
+        {{- end }}
+    config:
+      LOG_LEVEL: "DEBUG"
+      # not actually used in the code but needed for startup
+      UDM_HOST: "foobar"
+      UDM_PORT: 80
+      LDAP_TLS_MODE: "off"
+    api:
+      auth:
+        credentialSecretName: "ums-provisioning-udm-transformer-api-credentials"
+    nats:
+      auth:
+        credentialSecretName: "ums-provisioning-udm-transformer-credentials"
+    ldap:
+      baseDn: {{ .Values.ldap.baseDn | quote }}
+      auth:
+        bindDn: {{ printf "%s,%s" "cn=admin" .Values.ldap.baseDn | quote }}
+        credertialSecretName: "ums-provisioning-udm-transformer-ldap-credentials"
+      connection:
+        host: {{ .Values.ldap.host | quote }}
+        port: "389"
+
   dispatcher:
     image:
       registry: {{ .Values.global.imageRegistry | default .Values.images.umsProvisioningDispatcher.registry | quote }}
@@ -1006,12 +1037,25 @@ keycloak-bootstrap:
   cleanup:
     deletePodsOnSuccess: {{ .Values.cleanup.deletePodsOnSuccess }}
     keepPVCOnDelete: {{ .Values.cleanup.keepPVCOnDelete }}
+  keycloak:
+    auth:
+      username: "kcadmin"
+      password: {{ .Values.secrets.keycloak.adminPassword | quote }}
+      realm: {{ .Values.platform.realm | quote }}
+    connection:
+      host: "ums-keycloak.{{ .Release.Namespace }}.svc.{{ .Values.cluster.networking.domain }}:8080"
+      baseUrl: "http://ums-keycloak:8080"
+  ldap:
+    connection:
+      host: "ums-ldap-server"
+      port: 389
+    baseDn: "dc=univention-organization,dc=intranet"
+    auth:
+      bindDn: "uid=ldapsearch_keycloak,cn=users,dc=univention-organization,dc=intranet"
+      password: "univention"
 
   config:
     keycloak:
-      adminUser: "kcadmin"
-      adminPassword: {{ .Values.secrets.keycloak.adminPassword | quote }}
-      realm: {{ .Values.platform.realm | quote }}
       intraCluster:
         enabled: true
         internalBaseUrl: "http://ums-keycloak.{{ .Release.Namespace }}.svc.{{ .Values.cluster.networking.domain }}:8080"
@@ -1069,10 +1113,12 @@ keycloak-bootstrap:
 keycloak-extensions:
   enabled: true
   keycloak:
-    host: "ums-keycloak.{{ .Release.Namespace }}.svc.{{ .Values.cluster.networking.domain }}:8080"
-    adminUsername: "kcadmin"
-    adminPassword: {{ .Values.secrets.keycloak.adminPassword | quote }}
-    adminRealm: "master"
+    connection:
+      host: "ums-keycloak.{{ .Release.Namespace }}.svc.{{ .Values.cluster.networking.domain }}:8080"
+    auth:
+      username: "kcadmin"
+      password: {{ .Values.secrets.keycloak.adminPassword | quote }}
+      realm: "master"
     realm: {{ .Values.platform.realm | quote }}
   postgresql:
     connection:
@@ -1530,7 +1576,9 @@ extraSecrets:
       ADMIN_PASSWORD: {{ .Values.provisioning.api.admin.password | default .Values.secrets.univentionManagementStack.provisioning.api.admin.password | quote }}
       PREFILL_USERNAME: {{ .Values.provisioning.api.prefill.username | quote }}
       PREFILL_PASSWORD: {{ .Values.provisioning.api.prefill.password | default .Values.secrets.univentionManagementStack.provisioning.api.prefill.password | quote }}
+      # UDM Transformer Username
       EVENTS_USERNAME_UDM: {{ .Values.provisioning.api.udmListener.username | quote }}
+      # UDM Transformer Password
       EVENTS_PASSWORD_UDM: {{ .Values.provisioning.api.udmListener.password | default .Values.secrets.univentionManagementStack.provisioning.api.udmListener.password | quote }}
   - name: ums-provisioning-dispatcher-credentials
     stringData:
@@ -1546,6 +1594,19 @@ extraSecrets:
       UDM_PASSWORD: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
       PREFILL_USERNAME: {{ .Values.provisioning.api.prefill.username | quote }}
       PREFILL_PASSWORD: {{ .Values.provisioning.api.prefill.password | default .Values.secrets.univentionManagementStack.provisioning.api.prefill.password | quote }}
+  - name: ums-provisioning-udm-transformer-api-credentials
+    stringData:
+      # UDM Transformer Username
+      EVENTS_USERNAME_UDM: {{ .Values.provisioning.api.udmListener.username | quote }}
+      # UDM Transformer Password
+      EVENTS_PASSWORD_UDM: {{ .Values.provisioning.api.udmListener.password | default .Values.secrets.univentionManagementStack.provisioning.api.udmListener.password | quote }}
+  - name: ums-provisioning-udm-transformer-credentials
+    stringData:
+      NATS_USER: {{ .Values.provisioning.udmTransformer.nats.username | quote }}
+      NATS_PASSWORD: {{ .Values.provisioning.udmTransformer.nats.password | default .Values.secrets.univentionManagementStack.provisioning.udmTransformer.nats.password | quote }}
+  - name: ums-provisioning-udm-transformer-ldap-credentials
+    stringData:
+      LDAP_BIND_PW: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
   - name: "ums-provisioning-udm-listener-credentials"
     stringData:
       NATS_USER: {{ .Values.provisioning.udmListener.nats.username | quote }}
