@@ -9,7 +9,7 @@ global:
 
   ## Define host
   #
-  domain: {{ getOrNil "global.domain" .Values | default (env "DOMAIN") | default "souvap.cloud" | quote }}
+  domain: {{ env "DOMAIN" | default "souvap.cloud" | quote }}
 
   ## Define mail host
   #

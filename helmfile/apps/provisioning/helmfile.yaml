@@ -9,3 +9,4 @@ helmfiles:
   - path: "./helmfile-child.yaml"
     values:
       - {{ toYaml .Values | nindent 8 }}
+...
