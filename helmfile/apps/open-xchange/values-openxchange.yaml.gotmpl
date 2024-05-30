@@ -102,8 +102,8 @@ appsuite:
         pageHeaderPrefix: "as8.souvap App Suite"
         oidcLogin: true
         oidcPath: "/oidc"
-    masterAdmin: "masteradmin"
-    masterPassword: {{ .Values.secrets.oxAppsuite.masterAdminPassword | quote }}
+    masterAdmin: "admin"
+    masterPassword: {{ .Values.secrets.oxAppsuite.adminPassword | quote }}
     hzGroupName: "hzgroup"
     hzGroupPassword: {{ .Values.secrets.oxAppsuite.hzGroupPassword | quote }}
     basicAuthLogin: "oxlogin"
