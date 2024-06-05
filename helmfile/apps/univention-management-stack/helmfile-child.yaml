@@ -27,6 +27,8 @@ releases:
   - name: "ums"
     chart: "ums/{{ .Values.charts.ums.name }}"
     version: "{{ .Values.charts.ums.version }}"
+    labels:
+      sub-component: "ums"
     values:
       - "values-umbrella.yaml.gotmpl"
     installed: {{ .Values.univentionManagementStack.enabled }}
@@ -35,6 +37,8 @@ releases:
   - name: "opendesk-keycloak-bootstrap"
     chart: "opendesk-keycloak-bootstrap-repo/{{ .Values.charts.opendeskKeycloakBootstrap.name }}"
     version: "{{ .Values.charts.opendeskKeycloakBootstrap.version }}"
+    labels:
+      sub-component: "keycloak-bootstrap"
     values:
       - "values-opendesk-keycloak-bootstrap.yaml.gotmpl"
     needs:
