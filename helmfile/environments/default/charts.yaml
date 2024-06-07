@@ -190,7 +190,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "memcached"
-    version: "6.14.0"
+    version: "7.4.4"
     verify: true
   minio:
     # providerCategory: "Community"
@@ -200,7 +200,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "minio"
-    version: "12.13.2"
+    version: "14.6.5"
     verify: true
   nextcloud:
     # providerCategory: "Platform"
@@ -336,7 +336,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "redis"
-    version: "18.19.4"
+    version: "19.5.1"
     verify: true
   synapse:
     # providerCategory: "Platform"
