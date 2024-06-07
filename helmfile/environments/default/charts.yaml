@@ -14,7 +14,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-certificates"
     name: "opendesk-certificates"
-    version: "2.1.3"
+    version: "2.2.0"
     verify: true
   clamav:
     # providerCategory: "Platform"
@@ -190,7 +190,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "memcached"
-    version: "6.7.1"
+    version: "6.14.0"
     verify: true
   minio:
     # providerCategory: "Community"
@@ -200,7 +200,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "minio"
-    version: "12.10.11"
+    version: "12.13.2"
     verify: true
   nextcloud:
     # providerCategory: "Platform"
@@ -210,7 +210,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-nextcloud"
     name: "opendesk-nextcloud"
-    version: "1.5.2"
+    version: "1.6.0"
     verify: true
   nextcloudManagement:
     # providerCategory: "Platform"
@@ -284,7 +284,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-open-xchange-bootstrap"
     name: "opendesk-open-xchange-bootstrap"
-    version: "1.3.4"
+    version: "1.3.5"
     verify: true
   otterize:
     # providerCategory: "Platform"
@@ -316,7 +316,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-postfix"
     name: "postfix"
-    version: "2.0.5"
+    version: "2.1.0"
     verify: true
   postgresql:
     # providerCategory: "Platform"
@@ -326,7 +326,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-postgresql"
     name: "postgresql"
-    version: "2.0.5"
+    version: "2.0.6"
     verify: true
   redis:
     # providerCategory: "Community"
@@ -336,7 +336,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/external/charts/bitnami-charts"
     name: "redis"
-    version: "18.6.1"
+    version: "18.19.4"
     verify: true
   synapse:
     # providerCategory: "Platform"
