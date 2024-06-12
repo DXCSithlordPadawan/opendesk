@@ -7,6 +7,12 @@ authentication:
     # Note: Removing a group from the list will not disable 2FA for the removed group.
     groups:
       - "Domain Admins"
+  openProject:
+    guestAccess:
+      # If enabled links pointing to OpenProject no longer redirect to SSO/Keycloak login but show the
+      # OpenDesk login screen, where SSO users can click on "Keycloak" to access the SSO login, but guest
+      # users can authenticate with their own credentials.
+      enabled: false
 
 externalServices:
   nubus:
