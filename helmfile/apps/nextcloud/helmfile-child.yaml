@@ -25,8 +25,6 @@ releases:
   - name: "opendesk-nextcloud-management"
     chart: "nextcloud-repo/{{ .Values.charts.nextcloudManagement.name }}"
     version: "{{ .Values.charts.nextcloudManagement.version }}"
-    labels:
-      sub-component: "management"
     values:
       - "values-nextcloud-mgmt.yaml.gotmpl"
     waitForJobs: true
@@ -36,8 +34,6 @@ releases:
   - name: "opendesk-nextcloud"
     chart: "nextcloud-repo/{{ .Values.charts.nextcloud.name }}"
     version: "{{ .Values.charts.nextcloud.version }}"
-    labels:
-      sub-component: "nextcloud"
     values:
       - "values-nextcloud.yaml.gotmpl"
     needs:
