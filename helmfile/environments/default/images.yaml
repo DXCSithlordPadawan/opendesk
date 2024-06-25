@@ -12,7 +12,7 @@ images:
     # upstreamRepository: "clamav/clamav"
     registry: "registry-1.docker.io"
     repository: "clamav/clamav"
-    tag: "1.1.1-10_base@sha256:aed8d5a3ef58352c862028fae44241215a50eae0b9acb7ba8892b1edc0a6598f"
+    tag: "1.2.0-10_base@sha256:ca80d00aefc49f23ea52c642d33ca263593b843e3c2bb5ed536a1c5998bd6e26"
   collabora:
     # providerCategory: "Supplier"
     # providerResponsible: "Collabora"
@@ -55,7 +55,7 @@ images:
     # upstreamRepository: "clamav/clamav"
     registry: "registry-1.docker.io"
     repository: "clamav/clamav"
-    tag: "1.1.1-10_base@sha256:aed8d5a3ef58352c862028fae44241215a50eae0b9acb7ba8892b1edc0a6598f"
+    tag: "1.2.0-10_base@sha256:ca80d00aefc49f23ea52c642d33ca263593b843e3c2bb5ed536a1c5998bd6e26"
   icap:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -139,7 +139,7 @@ images:
     # upstreamRepository: "library/mariadb"
     registry: "registry-1.docker.io"
     repository: "library/mariadb"
-    tag: "10.5@sha256:aa1ccc18000c32d1f39ac0b055117b27bffd93e622ec961d682de40fe2a1a95f"
+    tag: "10.11@sha256:e82bf01d27cbb06a02ea6dbd4875bd448f44da0b70cf3143ae04c007d6190a15"
   matrixNeoBoardWidget:
     # providerCategory: "Supplier"
     # providerResponsible: "Nordeck"
@@ -205,7 +205,7 @@ images:
     # upstreamRepository: "clamav/clamav"
     registry: "registry-1.docker.io"
     repository: "clamav/clamav"
-    tag: "1.1.1-10_base@sha256:aed8d5a3ef58352c862028fae44241215a50eae0b9acb7ba8892b1edc0a6598f"
+    tag: "1.2.0-10_base@sha256:ca80d00aefc49f23ea52c642d33ca263593b843e3c2bb5ed536a1c5998bd6e26"
   minio:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
@@ -213,7 +213,7 @@ images:
     # upstreamRepository: "bitnami/minio"
     registry: "registry-1.docker.io"
     repository: "bitnami/minio"
-    tag: "2023@sha256:bced4f2f9fc48b755ebb3e1b35e76195a978d4331bf2d0c6699dab412d3c0be7"
+    tag: "2023@sha256:3fbb14379be0aadfd600989ab7663fe6dd045e3b286dea6aeb975dc1bbef6196"
   nextcloudApache2:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -229,7 +229,7 @@ images:
     # upstreamRepository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-exporter"
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-exporter"
-    tag: "1.0.1@sha256:63e63c7420e37d3989fa0ffdbcf18a07b2a603ab9b2a849c2e7e44342dd82af0"
+    tag: "1.0.2@sha256:344e971f74c793e8d1b420a5206d48467cea1b639404e71dd47bbd1d1af930e1"
   nextcloudManagement:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -237,7 +237,7 @@ images:
     # upstreamRepository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-management"
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud-management"
-    tag: "1.3.12@sha256:54bb5a90ebe49b33b053e8a7df2fa8d8cb992b17f68a04d08357961c3aded0b0"
+    tag: "1.3.12@sha256:bedb9dc508759f52c7fc7ec7edb72dce729535cb63ce693683ecf80e61dc84f4"
   nextcloudPHP:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
@@ -287,7 +287,7 @@ images:
     # upstreamRepository: "alpine/k8s"
     registry: "registry-1.docker.io"
     repository: "alpine/k8s"
-    tag: "1.26.8@sha256:acde24d2a8ebaafda76f464591a5ddc7d0acd08bb38b12560961c1b1c4fc85ec"
+    tag: "1.30.0@sha256:d7a11b7032550e992667fd7725b039dcd639270fbceec368d7e66e3d9e41ee15"
   openxchangeCoreGuidedtours:
     # providerCategory: "Supplier"
     # providerResponsible: "Open-Xchange"
@@ -423,7 +423,7 @@ images:
     # upstreamRepository: "library/postgres"
     registry: "registry-1.docker.io"
     repository: "library/postgres"
-    tag: "15.4-alpine3.18@sha256:f36c528a2dc8747ea40b4cb8578da69fa75c5063fd6a71dcea3e3b2a6404ff7b"
+    tag: "15.7-alpine3.18@sha256:9a489d69c35e74fff4e91be918f756ea7334dec06b2f28fafe15eaf3bf3ccbd5"
   prosody:
     # providerCategory: "Supplier"
     # providerResponsible: "Nordeck"
@@ -442,7 +442,7 @@ images:
     # WE ARE STUCK WITH <7.4 because of https://redis.com/blog/redis-adopts-dual-source-available-licensing/
     registry: "registry-1.docker.io"
     repository: "bitnami/redis"
-    tag: "7.2.3-debian-11-r2@sha256:9ac3bbf7740969d32689e360ddcfa5f672538c47f6f6cf296173c3078de0edf2"
+    tag: "7.2.4-debian-11-r2@sha256:aac85a042d39070f3785c1b50292d30b5be0d076110c1b75e7085e369324b206"
   synapse:
     # providerCategory: "Supplier"
     # providerResponsible: "Element"
