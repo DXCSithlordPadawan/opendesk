@@ -7,15 +7,15 @@
 
 {{ with .Values.stackDataContext }}
 ---
-# Create a "Group" in the portal and link it to the default portal called "cn=domain"
+#Create a "Group" in the portal and link it to the default portal called "cn=domain"
 action: "create"
 module: "portals/category"
 position: "cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
 properties:
-  name: "kdo.example"
+  name: "kdo.zendis"
   displayName:
-    de_DE: "KDO Beispiel Gruppe"
-    en_US: "KDO Example Group"
+    de_DE: "KDO Hilfestellung"
+    en_US: "KDO Hilfestellung"
 ---
 # Add Category into the Portal
 action: "ensure_list_contains"
@@ -23,7 +23,7 @@ module: "portals/portal"
 position: "cn=domain,cn=portal,cn=portals,cn=univention,{{ .ldapBase }}"
 properties:
   categories:
-    - "cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+    - "cn=kdo.zendis,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
 
 ---
 # Create a "Group" in the portal and link it to the default portal called "cn=domain"
@@ -75,7 +75,7 @@ properties:
 # Add the entry into the Category from above
 action: "ensure_list_contains"
 module: "portals/category"
-position: "cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+position: "cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
 properties:
   entries:
   - cn=kdo.website,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
@@ -90,7 +90,7 @@ properties:
   categories:
     # Our custom entries
     - cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}
-    - cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}
+    - cn=kdo.zendis,cn=category,cn=portals,cn=univention,{{ .ldapBase }}
     # Upstream entries
     # Note: This approach is troublesome, it has to be kept in sync with openDesk.
     - "cn=swp.anonymous,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
@@ -101,40 +101,6 @@ properties:
     - "cn=swp.fileshare,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
     - "cn=swp.management,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
     - "cn=swp.realtime,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
----
-# Create or update an "Entry"
-action: "create_or_modify"
-module: "portals/entry"
-position: "cn=entry,cn=portals,cn=univention,{{ .ldapBase }}"
-properties:
-  name: "kdo.website.offline"
-  # Flag would make it only visible to "not logged in" users
-  anonymous: true
-
-  # Special case, we pass the icon as a custom value from Helmfile.
-  # This is more of a home-grown solution, there is no real support for this yet developed
-  # upstream.
-  icon: {{ $.Values.customStackDataContext.kdoLogo }}
-  link:
-    - - "en_US"
-      - "https://kdo.de/"
-  linkTarget: "newwindow"
-  description:
-    de_DE: "KDO Webseite"
-    en_US: "KDO Website"
-  displayName:
-    de_DE: "KDO Webseite"
-    en_US: "KDO Website"
-
----
-# Add the entry into the Category from above
-action: "ensure_list_contains"
-module: "portals/category"
-position: "cn=kdo.example,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
-properties:
-  entries:
-  - cn=kdo.website.offline,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
-
 ---
 # Loga-Button
 # Create or update an "Entry"
@@ -210,13 +176,13 @@ properties:
   - cn=kdo.owa,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
 
 ---
-# KDO Keycloak
+# KDO Chatbot
 # Create or update an "Entry"
 action: "create_or_modify"
 module: "portals/entry"
 position: "cn=entry,cn=portals,cn=univention,{{ .ldapBase }}"
 properties:
-  name: "kdo.keycloak"
+  name: "kdo.chatbot"
   # Flag would make it only visible to "not logged in" users
   anonymous: false
 
@@ -226,16 +192,16 @@ properties:
   icon: {{ $.Values.customStackDataContext.kdoLogo }}
   link:
     - - "en_US"
-      - "https://keycloak.kdo.de/"
+      - "https://chatbot.k8s-ms-logging-gateway.fe.kdo.de/"
   allowedGroups:
     {{- toYaml .portaltileGroupUserAll | nindent 4 }}
   linkTarget: "newwindow"
   description:
-    de_DE: "KDO Keycloak"
-    en_US: "KDO Keycloak"
+    de_DE: "KDO Chatbot"
+    en_US: "KDO Chatbot"
   displayName:
-    de_DE: "KDO Keycloak"
-    en_US: "KDO Keycloak"
+    de_DE: "KDO Chatbot"
+    en_US: "KDO Chatbot"
 
 ---
 # Add the entry into the Category from above
@@ -244,7 +210,47 @@ module: "portals/category"
 position: "cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
 properties:
   entries:
-  - cn=kdo.keycloak,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
+  - cn=kdo.chatbot,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
+
+---
+# Zendis Showcase Video
+# Create or update an "Entry"
+action: "create_or_modify"
+module: "portals/entry"
+position: "cn=entry,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  name: "kdo.showcase"
+  # Flag would make it only visible to "not logged in" users
+  anonymous: false
+
+  # Special case, we pass the icon as a custom value from Helmfile.
+  # This is more of a home-grown solution, there is no real support for this yet developed
+  # upstream.
+  icon: {{ $.Values.customStackDataContext.kdoLogo }}
+  link:
+    - - "en_US"
+      - "https://gitlab.opencode.de/bmi/opendesk/info/-/raw/main/Images/OpenDesk_Screencast_01-24-v3.mp4"
+  allowedGroups:
+    {{- toYaml .portaltileGroupUserAll | nindent 4 }}
+  linkTarget: "newwindow"
+  description:
+    de_DE: "ZenDiS Showcase"
+    en_US: "ZenDiS Showcase"
+  displayName:
+    de_DE: "ZenDiS Showcase"
+    en_US: "ZenDiS Showcase"
+
+---
+# Add the entry into the Category from above
+action: "ensure_list_contains"
+module: "portals/category"
+position: "cn=kdo.zendis,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
+properties:
+  entries:
+  - cn=kdo.showcase,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
+
+---
+
 
 
 
