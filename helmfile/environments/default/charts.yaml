@@ -249,10 +249,13 @@ charts:
     # upstreamRepository: "nubus/charts/nubus"
     # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "19", "3"]
-    registry: "registry.opencode.de"
-    repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
+    # registry: "registry.opencode.de"
+    # repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
+    # # upstreamMirrorStartFrom: ["0", "12", "0"]
+    registry: "artifacts.software-univention.de"
+    repository: "nubus-dev/charts"
     name: "nubus"
-    version: "0.19.3"
+    version: "0.20.0-pre-feat-drop-stack-gateway"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
