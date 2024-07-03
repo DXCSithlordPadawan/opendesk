@@ -21,7 +21,7 @@ global:
 
 nubusStackGateway:
   ingress:
-    hostname: "portal.{{ .Release.Namespace }}.{{ .Values.global.domain }}"
+    hostname: "portal.{{ .Values.global.domain }}"
     ingressClassName: {{ .Values.ingress.ingressClassName | default "nginx" | quote }}
 
 # Nubus bundled services
