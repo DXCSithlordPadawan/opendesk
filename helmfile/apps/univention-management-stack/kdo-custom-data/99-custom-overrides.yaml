@@ -89,8 +89,8 @@ position: "cn=domain,cn=portal,cn=portals,cn=univention,{{ .ldapBase }}"
 properties:
   categories:
     # Our custom entries
-    - cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}
     - cn=kdo.zendis,cn=category,cn=portals,cn=univention,{{ .ldapBase }}
+    - cn=kdo.apps,cn=category,cn=portals,cn=univention,{{ .ldapBase }}
     # Upstream entries
     # Note: This approach is troublesome, it has to be kept in sync with openDesk.
     - "cn=swp.anonymous,cn=category,cn=portals,cn=univention,{{ .ldapBase }}"
@@ -250,8 +250,5 @@ properties:
   - cn=kdo.showcase,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
 
 ---
-
-
-
 
 {{ end }}
