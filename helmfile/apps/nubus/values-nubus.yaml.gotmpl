@@ -21,7 +21,7 @@ global:
 
 nubusStackGateway:
   ingress:
-    hostname: "portal.{{ .Values.global.domain }}"
+    hostname: "portal.{{ .Release.Namespace }}.{{ .Values.global.domain }}"
     ingressClassName: {{ .Values.ingress.ingressClassName | default "nginx" | quote }}
 
 # Nubus bundled services
@@ -158,6 +158,9 @@ nubusUmcServer:
       credentialSecret:
         name: "ums-umc-server-memcached-opendesk-credentials"
         key: "umcServerMemcachedPassword"
+  smtp:
+    credentialSecret:
+      name: "ums-umc-server-smtp-credentials"
 
 nubusKeycloakBootstrap:
   bootstrap:
@@ -196,3 +199,6 @@ extraSecrets:
     stringData:
       access-key-id: {{ .Values.objectstores.univentionManagementStack.username | quote }}
       secret-key-id: {{ .Values.objectstores.univentionManagementStack.secretKey | default .Values.secrets.minio.umsUser | quote }}
+  - name: "ums-umc-server-smtp-credentials"
+    stringData:
+      password: {{ .Values.smtp.password | quote }}
