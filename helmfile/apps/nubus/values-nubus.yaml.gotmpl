@@ -21,7 +21,7 @@ global:
 
 nubusStackGateway:
   ingress:
-    hostname: "portal.{{ .Release.Namespace }}.gaia.open-desk.cloud"
+    hostname: "portal.{{ .Release.Namespace }}.{{ .Values.global.domain }}"
     ingressClassName: {{ .Values.ingress.ingressClassName | default "nginx" | quote }}
 
 # Nubus bundled services
