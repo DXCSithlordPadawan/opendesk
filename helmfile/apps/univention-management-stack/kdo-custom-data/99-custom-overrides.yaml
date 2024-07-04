@@ -249,6 +249,5 @@ properties:
   entries:
   - cn=kdo.showcase,cn=entry,cn=portals,cn=univention,{{ .ldapBase }}
 
----
 
 {{ end }}
