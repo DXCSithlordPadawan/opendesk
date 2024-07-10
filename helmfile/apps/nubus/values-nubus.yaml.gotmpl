@@ -19,6 +19,10 @@ global:
       port: "9000"
       protocol: "http"
 
+credentialOverride:
+  ldapServer:
+    adminPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote}}
+
 nubusStackGateway:
   ingress:
     hostname: "portal.{{ .Release.Namespace }}.{{ .Values.global.domain }}"
@@ -160,7 +164,7 @@ nubusUmcServer:
         key: "umcServerMemcachedPassword"
   smtp:
     credentialSecret:
-      name: "ums-umc-server-smtp-credentials"
+      name: "ums-umc-server-smtp-credentials-custom"
 
 nubusKeycloakBootstrap:
   bootstrap:
@@ -199,6 +203,6 @@ extraSecrets:
     stringData:
       access-key-id: {{ .Values.objectstores.univentionManagementStack.username | quote }}
       secret-key-id: {{ .Values.objectstores.univentionManagementStack.secretKey | default .Values.secrets.minio.umsUser | quote }}
-  - name: "ums-umc-server-smtp-credentials"
+  - name: "ums-umc-server-smtp-credentials-custom"
     stringData:
       password: {{ .Values.smtp.password | quote }}
