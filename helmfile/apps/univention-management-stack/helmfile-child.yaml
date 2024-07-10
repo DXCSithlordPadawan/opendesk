@@ -42,6 +42,11 @@ releases:
     installed: {{ .Values.univentionManagementStack.enabled }}
     timeout: 900
 
+  # TODO: Interim solution until the customization support in openDesk has been improved.
+  - name: "kdo-custom"
+    chart: "kdo-custom"
+
+
 commonLabels:
   deploy-stage: "component-1"
   component: "univention-management-stack"

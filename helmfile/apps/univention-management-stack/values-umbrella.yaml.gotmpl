@@ -293,6 +293,9 @@ portal-frontend:
     - name: "opendesk-branding"
       configMap:
         name: "ums-stack-data-swp-branding"
+    - name: "kdo-branding"
+      configMap:
+        name: "kdo-branding"
   extraVolumeMounts:
     - name: "opendesk-branding"
       mountPath: "/var/www/html/favicon.ico"
@@ -309,9 +312,9 @@ portal-frontend:
     - name: "opendesk-branding"
       mountPath: "/var/www/html/custom/portal_background_image.png"
       subPath: "portal_background_image.png"
-    - name: "opendesk-branding"
+    - name: "kdo-branding"
       mountPath: "/var/www/html/custom/portal_background_image.svg"
-      subPath: "portal_background_image.svg"
+      subPath: "kdo-logo.svg"
   replicaCount: {{ .Values.replicas.umsPortalFrontend }}
   resources:
     {{ .Values.resources.umsPortalFrontend | toYaml | nindent 4 }}
@@ -611,7 +614,7 @@ stack-data-ums:
     idpSamlMetadataUrlInternal: null
     umcSamlSchemes: "https"
     # The openDesk configuration brings its own UMC policies.
-    installUmcPolicies: false
+    installUmcPolicies: true
     domainname: {{ .Values.global.domain | quote }}
     externalMailDomain: {{ .Values.global.mailDomain | default .Values.global.domain | quote }}
     hostname: {{ .Values.global.hosts.univentionManagementStack | quote }}
@@ -672,6 +675,11 @@ stack-data-swp:
     userPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.userPassword | quote }}
     adminPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.adminPassword | quote }}
 
+  customStackDataContext:
+    kdoLogo: {{ readFile "./kdo-custom-data/kdo-logo.svg" | b64enc | quote }}
+    loga: {{ readFile "./kdo-custom-data/loga.svg" | b64enc | quote }}
+    exchange: {{ readFile "./kdo-custom-data/exchange.svg" | b64enc | quote }}
+
   stackDataSwp:
     udmApiPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
     {{- if .Values.admin.portal.deploymentInformation.enabled }}
@@ -682,6 +690,8 @@ stack-data-swp:
     udmApiUser: "cn=admin"
     udmApiUrl: "http://ums-udm-rest-api/udm/"
     loadDevData: true
+    extraDataFiles:
+      99-custom-overrides: {{ readFile "./kdo-custom-data/99-custom-overrides.yaml" | quote }}
   resources:
     {{ .Values.resources.umsStackDataSwp | toYaml | nindent 2 }}
   securityContext:

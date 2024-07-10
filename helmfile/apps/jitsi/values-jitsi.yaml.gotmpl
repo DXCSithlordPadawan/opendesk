@@ -9,6 +9,7 @@ global:
     {{ .Values.global.hosts | toYaml | nindent 4 }}
   imagePullSecrets:
     {{ .Values.global.imagePullSecrets | toYaml | nindent 4 }}
+  clusterDomain: {{ .Values.cluster.networking.domain}}
 
 containerSecurityContext:
   allowPrivilegeEscalation: false
