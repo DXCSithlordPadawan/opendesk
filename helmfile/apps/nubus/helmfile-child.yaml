@@ -30,7 +30,7 @@ releases:
     values:
       - "values-nubus.yaml.gotmpl"
       - "values-opendesk-customization.yaml.gotmpl"
-      # - "values-opendesk-images.yaml.gotmpl"
+      - "values-opendesk-images.yaml.gotmpl"
     installed: {{ .Values.univentionManagementStack.enabled }}
     timeout: 900
   # OpenDesk Keycloak Bootstrap Chart
