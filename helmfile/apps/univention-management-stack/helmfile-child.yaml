@@ -44,7 +44,7 @@ releases:
 
   # TODO: Interim solution until the customization support in openDesk has been improved.
   - name: "kdo-custom"
-    chart: "./kdo-custom"
+    chart: "kdo-custom"
 
 
 commonLabels:
