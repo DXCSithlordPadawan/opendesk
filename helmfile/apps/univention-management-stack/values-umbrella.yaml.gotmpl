@@ -293,6 +293,9 @@ portal-frontend:
     - name: "opendesk-branding"
       configMap:
         name: "ums-stack-data-swp-branding"
+    - name: "kdo-branding"
+      configMap:
+        name: "kdo-branding"
   extraVolumeMounts:
     - name: "opendesk-branding"
       mountPath: "/var/www/html/favicon.ico"
@@ -309,9 +312,9 @@ portal-frontend:
     - name: "opendesk-branding"
       mountPath: "/var/www/html/custom/portal_background_image.png"
       subPath: "portal_background_image.png"
-    - name: "opendesk-branding"
+    - name: "kdo-branding"
       mountPath: "/var/www/html/custom/portal_background_image.svg"
-      subPath: "portal_background_image.svg"
+      subPath: "kdo-logo.svg"
   replicaCount: {{ .Values.replicas.umsPortalFrontend }}
   resources:
     {{ .Values.resources.umsPortalFrontend | toYaml | nindent 4 }}
