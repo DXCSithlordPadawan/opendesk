@@ -18,7 +18,7 @@ migrations:
   runId: 1
   currentOdRelease: {{ .Values.global.systemInformation.releaseVersion | quote }}
   namespace: {{ .Values.migrations.namespace | quote }}
-  loglevel: {{ if .Values.debug.enabled }}"DEBUG"{{ else }}"WARNING"{{ end }}
+  loglevel: {{ if .Values.debug.enabled }}"DEBUG"{{ else }}"INFO"{{ end }}
   failOnUnexpectedState: true
   credentials:
     keycloakAdminUsername: "kcadmin"
