@@ -18,10 +18,12 @@ global:
       host: "minio"
       port: "9000"
       protocol: "http"
-
-credentialOverride:
-  ldapServer:
-    adminPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote}}
+  credentialOverride:
+    ldapServer:
+      adminPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote}}
+    defaultUsers:
+      defaultAdminPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.adminPassword | quote}}
+      defaultUserPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.userPassword | quote}}
 
 nubusStackGateway:
   ingress:
