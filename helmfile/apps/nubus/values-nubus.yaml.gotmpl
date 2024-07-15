@@ -163,6 +163,7 @@ nubusStackDataSwp:
     smtpHost: {{ .Values.smtp.host | quote }}
     smtpPort: {{ .Values.smtp.port | quote }}
     smtpUser: {{ .Values.smtp.username | quote }}
+    ldapBase: {{ .Values.ldap.baseDn }}
 
 nubusUmcGateway:
   umcGateway:
