@@ -41,11 +41,12 @@ minio:
 
 # Nubus services which use customer supplied services
 keycloak:
-  auth:
-    username: "kcadmin"
-    credentialSecret:
-      name: "ums-opendesk-keycloak-credentials"
-      key: "admin_password"
+  keycloak:
+    auth:
+      username: "kcadmin"
+      credentialSecret:
+        name: "ums-opendesk-keycloak-credentials"
+        key: "admin_password"
   postgresql:
     connection:
       host: {{ .Values.databases.keycloak.host | quote }}
