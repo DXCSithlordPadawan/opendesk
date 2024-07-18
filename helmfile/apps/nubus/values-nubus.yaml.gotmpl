@@ -60,6 +60,7 @@ keycloak:
 
 nubusGuardian:
   provisioning:
+    enabled: true
     config:
       keycloak:
         credentialSecret:
@@ -214,6 +215,9 @@ nubusKeycloakBootstrap:
         name: "ums-opendesk-keycloak-credentials"
         key: "admin_password"
   bootstrap:
+    ldapMappers:
+      - ldapAndUserModelAttributeName: "opendeskProjectmanagementAdmin"
+      - ldapAndUserModelAttributeName: "oxContextIDNum"
     twoFactorAuthentication:
       enabled: true
       group: "2fa-users"
