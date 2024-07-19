@@ -25,10 +25,7 @@ global:
       defaultAdminPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.adminPassword | quote}}
       defaultUserPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.userPassword | quote}}
 
-nubusStackGateway:
-  ingress:
-    hostname: "portal.{{ .Release.Namespace }}.{{ .Values.global.domain }}"
-    ingressClassName: {{ .Values.ingress.ingressClassName | default "nginx" | quote }}
+
 
 # Nubus bundled services
 postgresql:
@@ -144,7 +141,6 @@ nubusPortalServer:
       enabled: true
       authenticatorSecretName: "ums-opendesk-portal-server-central-navigation"
 
-
 # Nubus services
 nubusStackDataUms:
   stackDataContext:
@@ -153,6 +149,7 @@ nubusStackDataUms:
     umcMemcachedHostname: {{ .Values.cache.umsSelfservice.host | quote }}
     umcMemcachedUsername: ""
     externalMailDomain: {{ .Values.global.mailDomain | default .Values.global.domain }}
+    umcHtmlTitle: "openDesk Portal"
   nubusUmcServer:
     memcached:
       auth:
@@ -182,10 +179,6 @@ nubusStackDataSwp:
     portalTitleDE: "openDesk Portal"
     portalTitleEN: "openDesk Portal"
 
-nubusUmcGateway:
-  umcGateway:
-    umcHtmlTitle: "openDesk - Admin"
-
 nubusUmcServer:
   postgresql:
     bundled: false
@@ -208,6 +201,10 @@ nubusUmcServer:
   smtp:
     credentialSecret:
       name: "ums-umc-server-smtp-credentials-custom"
+
+nubusUmcGateway:
+  umcGateway:
+    umcHtmlTitle: "openDesk Portal"
 
 nubusKeycloakBootstrap:
   keycloak:
