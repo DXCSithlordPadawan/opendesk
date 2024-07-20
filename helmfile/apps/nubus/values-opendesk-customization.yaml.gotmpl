@@ -149,29 +149,12 @@ nubusPortalFrontend:
   replicaCount: {{ .Values.replicas.umsPortalFrontend }}
   resources:
     {{ .Values.resources.umsPortalFrontend | toYaml | nindent 4 }}
-  extraVolumes:
-    - name: "opendesk-branding"
-      configMap:
-        name: "ums-stack-data-swp-branding"
-  extraVolumeMounts:
-    - name: "opendesk-branding"
-      mountPath: "/var/www/html/favicon.ico"
-      subPath: "favicon.ico"
-    - name: "opendesk-branding"
-      mountPath: "/var/www/html/css/custom.css"
-      subPath: "custom.css"
-    - name: "opendesk-branding"
-      mountPath: "/var/www/html/icons/logo.svg"
-      subPath: "logo.svg"
-    - name: "opendesk-branding"
-      mountPath: "/var/www/html/icons/logo_small_border.svg"
-      subPath: "logo_small_border.svg"
-    - name: "opendesk-branding"
-      mountPath: "/var/www/html/custom/portal_background_image.png"
-      subPath: "portal_background_image.png"
-    - name: "opendesk-branding"
-      mountPath: "/var/www/html/custom/portal_background_image.svg"
-      subPath: "portal_background_image.svg"
+  portalFrontend:
+    branding:
+      css: {{ readFile "./../../../customization-data/custom.css" | b64enc | toJson }}
+      favicon: {{ readFile "./../../../customization-data/favicon.ico" | b64enc | toJson }}
+      logo: {{ readFile "./../../../customization-data/logo.svg" | b64enc | toJson }}
+      backgroundImage: {{ readFile "./../../../customization-data/portal_background_image.svg" | b64enc | toJson }}
 
 nubusStackDataUms:
   additionalAnnotations:
