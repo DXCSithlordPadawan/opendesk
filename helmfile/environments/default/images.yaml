@@ -494,9 +494,9 @@ images:
     # upstreamRepository: "nubus/images/data-loader"
     # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "41", "5"]
-    registry: "registry.opencode.de"
-    repository: "bmi/opendesk/components/supplier/univention/images-mirror/data-loader"
-    tag: "0.51.0@sha256:9e685c51650a008218223c4e684d9ba68c08608ba625296c204ebb251c735454"
+    registry: "artifacts.software-univention.de"
+    repository: "nubus-dev/images/data-loader"
+    tag: "0.58.1-pre-jconde-missing-user-template-ucr@sha256:340e1dd461c4fcef24732182f29674afe1d9cd9f864f1ec84b3ea4044b91572a"
   nubusGuardianAuthorizationApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
