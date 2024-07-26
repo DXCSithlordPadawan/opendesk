@@ -146,5 +146,6 @@ theme:
   {{ .Values.theme | toYaml | nindent 2 }}
 
 presence:
-  enabled: {{.Values.functional.dataProtection.matrixPresence.enabled }}
+  enabled: {{ .Values.functional.dataProtection.matrixPresence.enabled }}
+
 ...
