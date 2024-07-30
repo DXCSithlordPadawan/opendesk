@@ -47,12 +47,13 @@ functional:
         # yamllint enable rule:line-length
         
   dataProtection:
+    # Enable to allow information about the user presence status to be shared.
+    # Using this for older Element versions. Deprecated and should be removed, when updating Element. 
+    usePresence: false
+     
     matrixPresence:
       # Enable to allow information about the user presence status to be shared.
       # Ref.: https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html#presence
       enabled: false
-    usePresence:
-      # Enable to allow information about the user presence status to be shared.
-      # Use this for older Element-Versions 
-      enabled: false
+  
 ...
