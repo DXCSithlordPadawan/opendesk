@@ -40,7 +40,7 @@ configuration:
               regex: "@.*"
         url: null
         sender_localpart: intercom-service
-    use_presence: {{ .Values.functional.dataProtection.usePresence }}
+    use_presence: {{ .Values.functional.dataProtection.matrixPresence.enabled }}
     presence: 
       enabled: {{ .Values.functional.dataProtection.matrixPresence.enabled }}
     
