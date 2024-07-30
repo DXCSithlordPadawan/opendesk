@@ -51,5 +51,8 @@ functional:
       # Enable to allow information about the user presence status to be shared.
       # Ref.: https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html#presence
       enabled: false
-
+    usePresence:
+      # Enable to allow information about the user presence status to be shared.
+      # Use this for older Element-Versions 
+      enabled: false
 ...

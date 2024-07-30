@@ -41,6 +41,7 @@ configuration:
         url: null
         sender_localpart: intercom-service
     presence: {{ .Values.functional.dataProtection.matrixPresence.enabled }}
+    use_presence: {{ .Values.functional.dataProtection.usePresence.enabled }}
     
 
     smtp:
