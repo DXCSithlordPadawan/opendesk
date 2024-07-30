@@ -200,7 +200,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/charts/opendesk-migrations"
     name: "opendesk-migrations"
-    version: "1.1.0"
+    version: "1.1.1"
     verify: true
   minio:
     # providerCategory: "Community"

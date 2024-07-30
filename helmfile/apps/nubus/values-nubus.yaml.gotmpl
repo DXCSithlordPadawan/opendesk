@@ -13,17 +13,17 @@ global:
   keycloak:
     realm: {{ .Values.platform.realm | quote }}
   objectStorage:
-    bucket: {{ .Values.objectstores.univentionManagementStack.bucket | quote }}
+    bucket: {{ .Values.objectstores.nubus.bucket | quote }}
     connection:
       host: "minio"
       port: "9000"
       protocol: "http"
   credentialOverride:
     ldapServer:
-      adminPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote}}
+      adminPassword: {{ .Values.secrets.nubus.ldapSecret | quote}}
     defaultUsers:
-      defaultAdminPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.adminPassword | quote}}
-      defaultUserPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.userPassword | quote}}
+      defaultAdminPassword: {{ .Values.secrets.nubus.defaultAccounts.adminPassword | quote}}
+      defaultUserPassword: {{ .Values.secrets.nubus.defaultAccounts.userPassword | quote}}
 
 
 
@@ -138,8 +138,8 @@ nubusKeycloakExtensions:
 
 nubusPortalListener:
   portalListener:
-    objectStorageEndpoint: {{ .Values.objectstores.univentionManagementStack.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
-    objectStorageBucket: {{ .Values.objectstores.univentionManagementStack.bucket | quote }}
+    objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
+    objectStorageBucket: {{ .Values.objectstores.nubus.bucket | quote }}
     objectStorageCredentialSecret:
       name: "ums-portal-listener-minio-opendesk-credentials"
       accessKeyKey: "access-key-id"
@@ -147,8 +147,8 @@ nubusPortalListener:
 
 nubusPortalServer:
   portalServer:
-    objectStorageEndpoint: {{ .Values.objectstores.univentionManagementStack.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
-    objectStorageBucket: {{ .Values.objectstores.univentionManagementStack.bucket | quote }}
+    objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
+    objectStorageBucket: {{ .Values.objectstores.nubus.bucket | quote }}
     objectStorageCredentialSecret:
       name: "ums-portal-server-minio-opendesk-credentials"
       accessKeyKey: "access-key-id"
@@ -184,7 +184,7 @@ nubusStackDataUms:
 nubusStackDataSwp:
   stackDataContext:
     ldapSearchUsers:
-      {{- range $username, $password := .Values.secrets.univentionManagementStack.ldapSearch }}
+      {{- range $username, $password := .Values.secrets.nubus.ldapSearch }}
       - username: {{ printf "ldapsearch_%s" $username | quote }}
         password: {{ $password | quote }}
         lastname: "LDAP-Search-User"
@@ -280,12 +280,12 @@ extraSecrets:
       umcKeycloakExtensionsSmtpPassword: {{ .Values.smtp.password | quote }}
   - name: "ums-portal-server-minio-opendesk-credentials"
     stringData:
-      access-key-id: {{ .Values.objectstores.univentionManagementStack.username | quote }}
-      secret-key-id: {{ .Values.objectstores.univentionManagementStack.secretKey | default .Values.secrets.minio.umsUser | quote }}
+      access-key-id: {{ .Values.objectstores.nubus.username | quote }}
+      secret-key-id: {{ .Values.objectstores.nubus.secretKey | default .Values.secrets.minio.umsUser | quote }}
   - name: "ums-portal-listener-minio-opendesk-credentials"
     stringData:
-      access-key-id: {{ .Values.objectstores.univentionManagementStack.username | quote }}
-      secret-key-id: {{ .Values.objectstores.univentionManagementStack.secretKey | default .Values.secrets.minio.umsUser | quote }}
+      access-key-id: {{ .Values.objectstores.nubus.username | quote }}
+      secret-key-id: {{ .Values.objectstores.nubus.secretKey | default .Values.secrets.minio.umsUser | quote }}
   - name: "ums-umc-server-smtp-credentials-custom"
     stringData:
       password: {{ .Values.smtp.password | quote }}

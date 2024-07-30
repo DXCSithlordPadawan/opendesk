@@ -89,7 +89,7 @@ nubusPortalListener:
     {{ .Values.resources.umsPortalListener | toYaml | nindent 4 }}
   persistence:
     storageClass: {{ .Values.persistence.storageClassNames.RWO | quote }}
-    size: {{ .Values.persistence.size.univentionManagementStack.portalListener | quote }}
+    size: {{ .Values.persistence.size.nubus.portalListener | quote }}
 
 nubusPortalServer:
   additionalAnnotations:
@@ -118,7 +118,7 @@ nubusLdapServer:
   resources: {{ .Values.resources.umsLdapServer | toYaml | nindent 4 }}
   persistence:
     storageClass: {{ .Values.persistence.storageClassNames.RWO | quote }}
-    size: {{ .Values.persistence.size.univentionManagementStack.ldapServerData | quote }}
+    size: {{ .Values.persistence.size.nubus.ldapServerData | quote }}
   extraVolumes:
     - name: "opendesk-schemas"
       configMap:

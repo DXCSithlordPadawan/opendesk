@@ -49,6 +49,9 @@ minio:
 nextcloud:
   enabled: true
   namespace: {{ env "NAMESPACE" | quote }}
+nubus:
+  enabled: true
+  namespace: {{ env "NAMESPACE" | quote }}
 openproject:
   enabled: true
   namespace: {{ env "NAMESPACE" | quote }}
@@ -65,9 +68,6 @@ postgresql:
   enabled: true
   namespace: {{ env "NAMESPACE" | quote }}
 redis:
-  enabled: true
-  namespace: {{ env "NAMESPACE" | quote }}
-univentionManagementStack:
   enabled: true
   namespace: {{ env "NAMESPACE" | quote }}
 xwiki:
