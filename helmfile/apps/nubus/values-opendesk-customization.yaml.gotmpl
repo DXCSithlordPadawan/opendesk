@@ -151,10 +151,10 @@ nubusPortalFrontend:
     {{ .Values.resources.umsPortalFrontend | toYaml | nindent 4 }}
   portalFrontend:
     branding:
-      css: {{ readFile "./../../../customization-data/custom.css" | b64enc | toJson }}
-      favicon: {{ readFile "./../../../customization-data/favicon.ico" | b64enc | toJson }}
-      logo: {{ readFile "./../../../customization-data/logo.svg" | b64enc | toJson }}
-      backgroundImage: {{ readFile "./../../../customization-data/portal_background_image.svg" | b64enc | toJson }}
+      css: {{ .Values.theme.imagery.portalCss | toJson }}
+      favicon: {{ .Values.theme.imagery.faviconIcoB64 | toJson }}
+      logo: {{ .Values.theme.imagery.logoHeaderSvgB64 | toJson }}
+      backgroundImage: {{ .Values.theme.imagery.logoPortalBackgroundSvgB64 | toJson }}
 
 nubusStackDataUms:
   additionalAnnotations:
