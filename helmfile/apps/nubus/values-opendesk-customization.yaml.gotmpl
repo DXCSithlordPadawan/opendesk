@@ -119,26 +119,6 @@ nubusLdapServer:
   persistence:
     storageClass: {{ .Values.persistence.storageClassNames.RWO | quote }}
     size: {{ .Values.persistence.size.nubus.ldapServerData | quote }}
-  extraVolumes:
-    - name: "opendesk-schemas"
-      configMap:
-        name: "{{ .Release.Name }}-stack-data-swp-schemas"
-  extraVolumeMounts:
-    - name: "opendesk-schemas"
-      mountPath: "/var/lib/univention-ldap-local/local-schema/opendeskFileshare.schema"
-      subPath: "opendeskFileshare.schema"
-    - name: "opendesk-schemas"
-      mountPath: "/var/lib/univention-ldap-local/local-schema/opendeskKnowledgemanagement.schema"
-      subPath: "opendeskKnowledgemanagement.schema"
-    - name: "opendesk-schemas"
-      mountPath: "/var/lib/univention-ldap-local/local-schema/opendeskLearnmanagement.schema"
-      subPath: "opendeskLearnmanagement.schema"
-    - name: "opendesk-schemas"
-      mountPath: "/var/lib/univention-ldap-local/local-schema/opendeskLivecollaboration.schema"
-      subPath: "opendeskLivecollaboration.schema"
-    - name: "opendesk-schemas"
-      mountPath: "/var/lib/univention-ldap-local/local-schema/opendeskProjectmanagement.schema"
-      subPath: "opendeskProjectmanagement.schema"
 
 nubusPortalFrontend:
   additionalAnnotations:
@@ -186,17 +166,6 @@ nubusUdmRestApi:
   initResources:
     {{ .Values.resources.umsUdmRestApiInit | toYaml | nindent 4 }}
   replicaCount: {{ .Values.replicas.umsUdmRestApi }}
-  extraVolumes:
-    - name: "attribute-to-group-mapper-hook"
-      configMap:
-        name: "ums-stack-data-swp-attribute-to-group-mapper-hook"
-  extraVolumeMounts:
-    - name: "attribute-to-group-mapper-hook"
-      mountPath: "/usr/lib/python3/dist-packages/univention/admin/hooks.d/AttributeToGroupMapper.py"
-      subPath: "AttributeToGroupMapper.py"
-    - name: "attribute-to-group-mapper-hook"
-      mountPath: "/usr/share/attribute-to-group-mapper/flag_to_group_mapping.json"
-      subPath: "flag_to_group_mapping.json"
 
 nubusUmcGateway:
   replicaCount: {{ .Values.replicas.umsUmcGateway }}
@@ -207,19 +176,10 @@ nubusUmcGateway:
       configMap:
         name: "ums-stack-data-swp-umc-gateway-entrypoint"
         defaultMode: 0555
-    - name: "announcements-customization"
-      configMap:
-        name: "ums-stack-data-swp-umc-server-announcements"
-        defaultMode: 0444
   extraVolumeMounts:
     - name: "entrypoint-swp-patches"
       mountPath: "/entrypoint.d/90-swp.sh"
       subPath: "90-swp.sh"
-    - name: "announcements-customization"
-      mountPath:
-        "/usr/share/univention-management-console-frontend/js/dijit/themes\
-        /umc/icons/16x16/udm-portals-announcement.png"
-      subPath: "udm-portals-announcement.png"
 
 nubusKeycloakBootstrap:
   podAnnotations:
