@@ -55,7 +55,7 @@ guardian:
       guardianManagementLoggingStructured: false
       guardianManagementAdapterAuthorizationApiUrl: "http://ums-guardian-authorization-api/guardian/authorization"
       oauthAdapterWellKnownUrl: "http://ums-keycloak.{{ .Release.Namespace }}.svc.{{ .Values.cluster.networking.domain }}:8080/realms/{{ .Values.platform.realm }}/.well-known/openid-configuration"
-      guardianManagementBaseUrl: "https://{{ .Values.global.hosts.univentionManagementStack }}.{{ .Values.global.domain }}"
+      guardianManagementBaseUrl: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}"
       secretRef: "ums-guardian-keycloak-client-secret"
     ingress:
       enabled: false
@@ -76,7 +76,7 @@ guardian:
         {{- end }}
 
     config:
-      viteApiDataAdapterUri: "https://{{ .Values.global.hosts.univentionManagementStack }}.{{ .Values.global.domain }}/guardian/management"
+      viteApiDataAdapterUri: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/guardian/management"
       viteKeycloakAuthenticationAdapterSsoUri: "https://{{ .Values.global.hosts.keycloak }}.{{ .Values.global.domain }}"
       viteKeycloakAuthenticationAdapterRealm: {{ .Values.platform.realm | quote }}
     ingress:
@@ -118,7 +118,7 @@ guardian:
         - name: {{ . | quote }}
         {{- end }}
     config:
-      nubusBaseUrl: "https://{{ .Values.global.hosts.univentionManagementStack }}.{{ .Values.global.domain }}"
+      nubusBaseUrl: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}"
       keycloak:
         url: "http://ums-keycloak:8080"
         fqdn: "{{ .Values.global.hosts.keycloak }}.{{ .Values.global.domain }}"
@@ -201,7 +201,7 @@ ldap-server:
       ldapBaseDn: {{ .Values.ldap.baseDn | quote }}
       samlMetadataUrl: {{ printf "http://ums-keycloak.%s.svc.%s:8080/realms/%s/protocol/saml/descriptor" .Release.Namespace .Values.cluster.networking.domain .Values.platform.realm | quote }}
       samlMetadataUrlInternal: {{ printf "http://ums-keycloak.%s.svc.%s:8080/realms/%s/protocol/saml/descriptor" .Release.Namespace .Values.cluster.networking.domain .Values.platform.realm | quote }}
-      samlServiceProviders: {{ printf "https://%s.%s%s" .Values.global.hosts.univentionManagementStack .Values.global.domain "/univention/saml/metadata" | quote }}
+      samlServiceProviders: {{ printf "https://%s.%s%s" .Values.global.hosts.nubus .Values.global.domain "/univention/saml/metadata" | quote }}
     credentialSecret:
       name: ums-ldap-credentials
       key: adminPassword
@@ -229,7 +229,7 @@ ldap-server:
 
   persistence:
     storageClass: {{ .Values.persistence.storageClassNames.RWO | quote }}
-    size: {{ .Values.persistence.size.univentionManagementStack.ldapServerData | quote }}
+    size: {{ .Values.persistence.size.nubus.ldapServerData | quote }}
 
   resources:
     {{ .Values.resources.umsLdapServer | toYaml | nindent 4 }}
@@ -340,7 +340,7 @@ portal-listener:
         {{- end }}
   persistence:
     storageClassName: {{ .Values.persistence.storageClassNames.RWO | quote }}
-    size: {{ .Values.persistence.size.univentionManagementStack.portalListener | quote }}
+    size: {{ .Values.persistence.size.nubus.portalListener | quote }}
   portalListener:
     adminGroup: {{ printf "%s,%s" "cn=Domain Admins,cn=groups" .Values.ldap.baseDn | quote }}
     assetsRootPath: "portal-assets"
@@ -349,8 +349,8 @@ portal-listener:
     ldapBaseDn: {{ .Values.ldap.baseDn | quote }}
     ldapHost: {{ .Values.ldap.host | quote }}
     ldapHostDn: {{ printf "%s,%s" "cn=admin" .Values.ldap.baseDn | quote }}
-    ldapSecret: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
-    machineSecret: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+    ldapSecret: {{ .Values.secrets.nubus.ldapSecret | quote }}
+    machineSecret: {{ .Values.secrets.nubus.ldapSecret | quote }}
     notifierServer: {{ .Values.ldap.notifierHost | quote }}
     portalDefaultDn: {{ printf "%s,%s" "cn=domain,cn=portal,cn=portals,cn=univention" .Values.ldap.baseDn | quote }}
     udmApiUrl: "http://ums-udm-rest-api/udm/"
@@ -359,10 +359,10 @@ portal-listener:
     tlsMode: "off"
     umcGetUrl: "http://ums-umc-server/get"
     umcSessionUrl: "http://ums-umc-server/get/session-info"
-    objectStorageEndpoint: {{ .Values.objectstores.univentionManagementStack.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
-    objectStorageBucket: {{ .Values.objectstores.univentionManagementStack.bucket | quote }}
-    objectStorageAccessKeyId: {{ .Values.objectstores.univentionManagementStack.username | quote }}
-    objectStorageSecretAccessKey: {{ .Values.objectstores.univentionManagementStack.secretKey | default .Values.secrets.minio.umsUser | quote }}
+    objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
+    objectStorageBucket: {{ .Values.objectstores.nubus.bucket | quote }}
+    objectStorageAccessKeyId: {{ .Values.objectstores.nubus.username | quote }}
+    objectStorageSecretAccessKey: {{ .Values.objectstores.nubus.secretKey | default .Values.secrets.minio.umsUser | quote }}
   replicaCount: {{ .Values.replicas.umsPortalListener }}
   resources:
     {{ .Values.resources.umsPortalListener | toYaml | nindent 4 }}
@@ -419,8 +419,8 @@ portal-server:
     ucsInternalPath: "portal-data"
     umcGetUrl: "http://ums-umc-server/get"
     umcSessionUrl: "http://ums-umc-server/get/session-info"
-    objectStorageEndpoint: {{ .Values.objectstores.univentionManagementStack.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
-    objectStorageBucket: {{ .Values.objectstores.univentionManagementStack.bucket | quote }}
+    objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
+    objectStorageBucket: {{ .Values.objectstores.nubus.bucket | quote }}
     centralNavigation:
       enabled: true
     objectStorageCredentialSecret:
@@ -583,7 +583,7 @@ udm-listener:
     ldapBaseDn: {{ .Values.ldap.baseDn | quote }}
     ldapHost: {{ .Values.ldap.host | quote }}
     ldapHostDn: {{ printf "%s,%s" "cn=admin" .Values.ldap.baseDn | quote }}
-    ldapPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+    ldapPassword: {{ .Values.secrets.nubus.ldapSecret | quote }}
     ldapPort: "389"
     notifierServer: "ums-ldap-notifier"
     tlsMode: "off"
@@ -604,7 +604,7 @@ stack-data-ums:
       {{- end }}
   stackDataUms:
     loadDevData: true
-    udmApiPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+    udmApiPassword: {{ .Values.secrets.nubus.ldapSecret | quote }}
     udmApiUrl: "http://ums-udm-rest-api/udm/"
     udmApiUser: "cn=admin"
   stackDataContext:
@@ -614,16 +614,16 @@ stack-data-ums:
     installUmcPolicies: false
     domainname: {{ .Values.global.domain | quote }}
     externalMailDomain: {{ .Values.global.mailDomain | default .Values.global.domain | quote }}
-    hostname: {{ .Values.global.hosts.univentionManagementStack | quote }}
+    hostname: {{ .Values.global.hosts.nubus | quote }}
     ldapHost: {{ .Values.ldap.host | quote }}
     ldapBase: {{ .Values.ldap.baseDn | quote }}
     ldapHostDn: {{ printf "%s,%s" "cn=admin" .Values.ldap.baseDn | quote }}
     idpSamlMetadataUrl: {{ printf "http://ums-keycloak.%s.svc.%s:8080/realms/%s/protocol/saml/descriptor" .Release.Namespace .Values.cluster.networking.domain .Values.platform.realm | quote }}
-    umcSamlSpFqdn: {{ printf "%s.%s" .Values.global.hosts.univentionManagementStack .Values.global.domain | quote }}
+    umcSamlSpFqdn: {{ printf "%s.%s" .Values.global.hosts.nubus .Values.global.domain | quote }}
     idpFqdn: {{ printf "%s.%s" .Values.global.hosts.keycloak .Values.global.domain | quote }}
-    ldapSamlSpUrls: {{ printf "https://%s.%s%s" .Values.global.hosts.univentionManagementStack .Values.global.domain "/univention/saml/metadata" | quote }}
-    initialPasswordAdministrator: {{ .Values.secrets.univentionManagementStack.systemAccounts.administratorPassword | quote }}
-    initialPasswordSysIdpUser: {{ .Values.secrets.univentionManagementStack.systemAccounts.sysIdpUserPassword | quote }}
+    ldapSamlSpUrls: {{ printf "https://%s.%s%s" .Values.global.hosts.nubus .Values.global.domain "/univention/saml/metadata" | quote }}
+    initialPasswordAdministrator: {{ .Values.secrets.nubus.systemAccounts.administratorPassword | quote }}
+    initialPasswordSysIdpUser: {{ .Values.secrets.nubus.systemAccounts.sysIdpUserPassword | quote }}
     umcPostgresqlHostname: {{ .Values.databases.umsSelfservice.host | quote }}
     umcPostgresqlUsername: {{ .Values.databases.umsSelfservice.username | quote }}
     umcMemcachedHostname: {{ .Values.cache.umsSelfservice.host | quote }}
@@ -647,7 +647,7 @@ stack-data-swp:
     oxDefaultContext: "1"
     smtpStartTls: true
     ldapSearchUsers:
-      {{- range $username, $password := .Values.secrets.univentionManagementStack.ldapSearch }}
+      {{- range $username, $password := .Values.secrets.nubus.ldapSearch }}
       - username: {{ printf "ldapsearch_%s" $username | quote }}
         password: {{ $password | quote }}
         lastname: "LDAP-Search-User"
@@ -669,11 +669,11 @@ stack-data-swp:
     smtpPort: {{ .Values.smtp.port | quote }}
     smtpUser: {{ .Values.smtp.username | quote }}
 
-    userPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.userPassword | quote }}
-    adminPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.adminPassword | quote }}
+    userPassword: {{ .Values.secrets.nubus.defaultAccounts.userPassword | quote }}
+    adminPassword: {{ .Values.secrets.nubus.defaultAccounts.adminPassword | quote }}
 
   stackDataSwp:
-    udmApiPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+    udmApiPassword: {{ .Values.secrets.nubus.ldapSecret | quote }}
     {{- if .Values.functional.admin.portal.deploymentInformation.enabled }}
     systemInformation:
       deployDate: "Deployed: {{ now | date "2006-01-02T15:04:05-0700" }}"
@@ -728,7 +728,7 @@ selfservice-listener:
 
   persistence:
     storageClassName: {{ .Values.persistence.storageClassNames.RWO | quote }}
-    size: {{ .Values.persistence.size.univentionManagementStack.selfserviceListener | quote }}
+    size: {{ .Values.persistence.size.nubus.selfserviceListener | quote }}
 
   resources:
     {{ .Values.resources.umsSelfserviceListener | toYaml | nindent 4 }}
@@ -742,10 +742,10 @@ selfservice-listener:
     ldapBaseDn: {{ .Values.ldap.baseDn | quote }}
     ldapHost: {{ .Values.ldap.host | quote }}
     ldapHostDn: {{ printf "%s,%s" "cn=admin" .Values.ldap.baseDn | quote }}
-    ldapPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
-    machineSecret: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+    ldapPassword: {{ .Values.secrets.nubus.ldapSecret | quote }}
+    machineSecret: {{ .Values.secrets.nubus.ldapSecret | quote }}
     notifierServer: {{ .Values.ldap.notifierHost | quote }}
-    umcAdminPassword: {{ .Values.secrets.univentionManagementStack.defaultAccounts.adminPassword | quote }}
+    umcAdminPassword: {{ .Values.secrets.nubus.defaultAccounts.adminPassword | quote }}
     debugLevel: {{ if .Values.debug.enabled }}"4"{{ else }}"1"{{ end }}
     tlsMode: "off"
     umcServerUrl: "http://ums-umc-server"
@@ -896,8 +896,8 @@ umc-server:
     caCert: "Cg=="
     certPem: "Cg=="
     privateKey: "Cg=="
-    ldapSecret: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
-    machineSecret: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+    ldapSecret: {{ .Values.secrets.nubus.ldapSecret | quote }}
+    machineSecret: {{ .Values.secrets.nubus.ldapSecret | quote }}
     smtpSecret: {{ .Values.smtp.password | quote }}
     privateKeyFile: "/var/secrets/ssl/tls.key"
   extraVolumes:
@@ -1041,9 +1041,9 @@ keycloak:
     fsGroupChangePolicy: "OnRootMismatch"
 
   theme:
-    univentionTheme: "https://{{ .Values.global.hosts.univentionManagementStack }}.{{ .Values.global.domain }}/univention/theme.css"
-    univentionCustomTheme: "https://{{ .Values.global.hosts.univentionManagementStack }}.{{ .Values.global.domain }}/univention/portal/css/custom.css"
-    favIcon: "https://{{ .Values.global.hosts.univentionManagementStack }}.{{ .Values.global.domain }}/favicon.ico"
+    univentionTheme: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/univention/theme.css"
+    univentionCustomTheme: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/univention/portal/css/custom.css"
+    favIcon: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/favicon.ico"
 
   replicaCount: {{ .Values.replicas.keycloak }}
 
@@ -1080,7 +1080,7 @@ keycloak-bootstrap:
       protocol: "ldap"
     auth:
       bindDn: "uid=ldapsearch_keycloak,cn=users,dc=swp-ldap,dc=internal"
-      password: {{ .Values.secrets.univentionManagementStack.ldapSearch.keycloak | quote }}
+      password: {{ .Values.secrets.nubus.ldapSearch.keycloak | quote }}
 
   bootstrap:
     ldapMappers:
@@ -1090,18 +1090,18 @@ keycloak-bootstrap:
       - link_number: 1
         language: "de"
         description: "Passwort vergessen?"
-        href: "https://{{ .Values.global.hosts.univentionManagementStack }}.{{ .Values.global.domain }}/univention/portal/#/selfservice/passwordforgotten"
+        href: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/univention/portal/#/selfservice/passwordforgotten"
       - link_number: 1
         language: "en"
         description: "Forgot password?"
-        href: "https://{{ .Values.global.hosts.univentionManagementStack }}.{{ .Values.global.domain }}/univention/portal/#/selfservice/passwordforgotten"
+        href: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/univention/portal/#/selfservice/passwordforgotten"
     twoFactorAuthentication:
       enabled: true
       group: "2fa-users"
 
   config:
     saml:
-      serviceProviderHostname: "{{ .Values.global.hosts.univentionManagementStack }}.{{ .Values.global.domain }}"
+      serviceProviderHostname: "{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}"
 
   containerSecurityContext:
     enabled: true
@@ -1267,9 +1267,9 @@ stack-gateway:
     enabled: {{ .Values.ingress.enabled }}
     extraTls:
       - hosts:
-          - {{ printf "%s.%s" .Values.global.hosts.univentionManagementStack .Values.global.domain | quote }}
+          - {{ printf "%s.%s" .Values.global.hosts.nubus .Values.global.domain | quote }}
         secretName: {{ .Values.ingress.tls.secretName | quote }}
-    hostname: {{ printf "%s.%s" .Values.global.hosts.univentionManagementStack .Values.global.domain | quote }}
+    hostname: {{ printf "%s.%s" .Values.global.hosts.nubus .Values.global.domain | quote }}
     ingressClassName: {{ .Values.ingress.ingressClassName | default "nginx" | quote }}
     tls: false
 
@@ -1538,22 +1538,22 @@ stack-gateway:
       ## object storage (minio)
       location /univention/portal/icons/entries/ {
         rewrite ^/univention/portal(/icons/entries/.*)$ /ums/portal-assets$1 break;
-        # proxy_pass {{ .Values.objectstores.univentionManagementStack.endpoint | default (printf "http://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) }}:9000;
+        # proxy_pass {{ .Values.objectstores.nubus.endpoint | default (printf "http://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) }}:9000;
         proxy_pass http://minio:9000;
       }
       location /univention/portal/icons/logos/ {
         rewrite ^/univention/portal(/icons/logos/.*)$ /ums/portal-assets$1 break;
-        # proxy_pass {{ .Values.objectstores.univentionManagementStack.endpoint | default (printf "http://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) }}:9000;
+        # proxy_pass {{ .Values.objectstores.nubus.endpoint | default (printf "http://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) }}:9000;
         proxy_pass http://minio:9000;
       }
       location /univention/selfservice/icons/entries/ {
         rewrite ^/univention/selfservice(/icons/entries/.*)$ /ums/portal-assets$1 break;
-        # proxy_pass {{ .Values.objectstores.univentionManagementStack.endpoint | default (printf "http://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) }}:9000;
+        # proxy_pass {{ .Values.objectstores.nubus.endpoint | default (printf "http://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) }}:9000;
         proxy_pass http://minio:9000;
       }
       location /univention/selfservice/icons/logos/ {
         rewrite ^/univention/selfservice(/icons/logos/.*)$ /ums/portal-assets$1 break;
-        # proxy_pass {{ .Values.objectstores.univentionManagementStack.endpoint | default (printf "http://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) }}:9000;
+        # proxy_pass {{ .Values.objectstores.nubus.endpoint | default (printf "http://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) }}:9000;
         proxy_pass http://minio:9000;
       }
 
@@ -1565,7 +1565,7 @@ minio:
 extraSecrets:
   - name: ums-ldap-credentials
     stringData:
-      adminPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+      adminPassword: {{ .Values.secrets.nubus.ldapSecret | quote }}
   - name: ums-notifications-api-postgresql-credentials
     stringData:
       password: {{ .Values.databases.umsNotificationsApi.password | default .Values.secrets.postgresql.umsNotificationsApiUser | quote }}
@@ -1574,8 +1574,8 @@ extraSecrets:
       password: {{ .Values.databases.keycloakExtension.password | default .Values.secrets.postgresql.keycloakExtensionUser | quote }}
   - name: ums-portal-server-minio-credentials
     stringData:
-      nubus-s3-access-key-id: {{ .Values.objectstores.univentionManagementStack.username | quote }}
-      nubus-s3-secret-key-id: {{ .Values.objectstores.univentionManagementStack.secretKey | default .Values.secrets.minio.umsUser | quote }}
+      nubus-s3-access-key-id: {{ .Values.objectstores.nubus.username | quote }}
+      nubus-s3-secret-key-id: {{ .Values.objectstores.nubus.secretKey | default .Values.secrets.minio.umsUser | quote }}
   - name: ums-portal-server-authenticator-credentials
     stringData:
       authenticator.secret: {{ .Values.secrets.centralnavigation.apiKey | quote }}
@@ -1598,12 +1598,12 @@ extraSecrets:
       admin_password: "nimda"
   - name: ums-udm-rest-api-credentials
     stringData:
-      ldap.secret: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
-      machine.secret: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+      ldap.secret: {{ .Values.secrets.nubus.ldapSecret | quote }}
+      machine.secret: {{ .Values.secrets.nubus.ldapSecret | quote }}
   - name: "ums-guardian-udm-secret"
     stringData:
       udmDataAdapterUsername: "cn=admin"
-      udmDataAdapterPassword: {{ .Values.secrets.univentionManagementStack.ldapSecret | quote }}
+      udmDataAdapterPassword: {{ .Values.secrets.nubus.ldapSecret | quote }}
   - name: "ums-guardian-keycloak-client-secret"
     stringData:
       oauthAdapterM2mSecret: {{ .Values.secrets.keycloak.clientSecret.guardian | quote }}
