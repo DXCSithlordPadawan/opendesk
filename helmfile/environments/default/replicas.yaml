@@ -93,9 +93,9 @@ replicas:
   umsNotificationsApi: 1
   # -- scalable: true
   umsPortalFrontend: 1
-  # -- scalable: tbd
+  # -- scalable: false
   umsPortalListener: 1
-  # -- scalable: tbd
+  # -- scalable: False
   umsPortalConsumer: 1
   # -- scalable: true
   umsPortalServer: 1
