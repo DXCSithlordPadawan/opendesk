@@ -50,7 +50,7 @@ replicas:
   umsLdapServer: 1
   umsNotificationsApi: 1
   umsPortalFrontend: 1
-  umsPortalListener: 1
+  umsPortalConsumer: 1
   umsPortalServer: 1
   umsSelfserviceListener: 1
   umsStackGateway: 1
