@@ -254,7 +254,7 @@ charts:
     registry: "artifacts.software-univention.de"
     repository: "nubus/charts"
     name: "nubus"
-    version: "0.35.0"
+    version: "0.37.0"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
