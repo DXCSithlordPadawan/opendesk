@@ -254,7 +254,7 @@ charts:
     registry: "artifacts.software-univention.de"
     repository: "nubus-dev/charts"
     name: "nubus"
-    version: "0.35.0-pre-jtorres-opendesk-udm-loader"
+    version: "0.37.0-pre-jtorres-opendesk-udm-loader"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
