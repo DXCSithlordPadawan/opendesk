@@ -123,7 +123,7 @@ charts:
     repository: "nubus/charts"
     name: "intercom-service"
     version: "0.8.0"
-    verify: true
+    verify: false
   jitsi:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
