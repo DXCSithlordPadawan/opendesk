@@ -252,9 +252,9 @@ charts:
     # registry: "registry.opencode.de"
     # repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
     registry: "artifacts.software-univention.de"
-    repository: "nubus/charts"
+    repository: "nubus-dev/charts"
     name: "nubus"
-    version: "0.37.0"
+    version: "0.39.0-post-jbornhold-fix-e2e-test-configuration"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
