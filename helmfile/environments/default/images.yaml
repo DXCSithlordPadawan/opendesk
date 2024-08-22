@@ -461,7 +461,7 @@ images:
     # upstreamMirrorStartFrom: ["0", "28", "0"]
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/portal-extension"
-    tag: "0.35.1@sha256:0519b2b0380d2395086ac249960be0b037bbe6984a7c1d70a8dd1e3bca3f8628"
+    tag: "0.36.0@sha256:ddd046e881fe412a226044d7857df4367fb83774274cb25caf541dbb02f1724f"
   nubusPortalFrontend:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
