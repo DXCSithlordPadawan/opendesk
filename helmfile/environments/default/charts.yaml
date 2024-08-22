@@ -254,7 +254,7 @@ charts:
     registry: "artifacts.software-univention.de"
     repository: "nubus-dev/charts"
     name: "nubus"
-    version: "0.34.0-pre-acaceres-register-ox-connector"
+    version: "0.40.0-pre-acaceres-register-ox-connector"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
