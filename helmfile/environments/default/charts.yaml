@@ -266,7 +266,7 @@ charts:
     registry: "artifacts.software-univention.de"
     repository: "nubus-dev/charts"
     name: "nubus"
-    version: "0.39.0-pre-jtorres-create-readonly-user"
+    version: "0.40.0-pre-jtorres-create-readonly-user"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
