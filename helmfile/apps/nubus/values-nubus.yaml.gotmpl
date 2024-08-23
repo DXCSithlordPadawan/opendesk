@@ -35,10 +35,10 @@ global:
         imagePullPolicy: "IfNotPresent"
     - name: "opendesk"
       image:
-        registry: "registry.opencode.de"
-        repository: "bmi/opendesk/components/platform-development/images/opendesk-nubus"
+        registry: {{ .Values.images.nubusOpendeskExtension.registry }}
+        repository: {{ .Values.images.nubusOpendeskExtension.repository }}
+        tag: {{ .Values.images.nubusOpendeskExtension.tag }}
         imagePullPolicy: "IfNotPresent"
-        tag: "1.1.0"
 
   # -- Allows to configure the system extensions to load. This is intended for
   # internal usage, prefer to use `global.extensions` for user configured
