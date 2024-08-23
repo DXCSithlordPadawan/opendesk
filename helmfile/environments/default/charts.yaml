@@ -254,7 +254,7 @@ charts:
     registry: "artifacts.software-univention.de"
     repository: "nubus-dev/charts"
     name: "nubus"
-    version: "0.39.0-post-jlohmer-manual-deploy-jobs"
+    version: "0.39.1-post-jlohmer-manual-deploy-jobs"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
