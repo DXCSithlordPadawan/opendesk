@@ -52,6 +52,8 @@ global:
         imagePullPolicy: "IfNotPresent"
 
 ingress:
+  certManager:
+    enabled: false
   tls:
     secretName: {{ .Values.ingress.tls.secretName | quote }}
 
@@ -98,6 +100,8 @@ nubusGuardian:
           name: "ums-opendesk-guardian-client-secret"
           key: "managementApiClientSecret"
   ingress:
+    certManager:
+      enabled: false
     tls:
       secretName: {{ .Values.ingress.tls.secretName | quote }}
   postgresql:
@@ -121,6 +125,8 @@ nubusNotificationsApi:
       database: {{ .Values.databases.umsNotificationsApi.name | quote }}
       existingSecret: "ums-notifications-api-postgresql-opendesk-credentials"
   ingress:
+    certManager:
+      enabled: false
     tls:
       secretName: {{ .Values.ingress.tls.secretName | quote }}
 
@@ -147,6 +153,8 @@ nubusKeycloakExtensions:
           path: "/resources/"
         - pathType: "Prefix"
           path: "/fingerprintjs"
+      certManager:
+        enabled: false
       tls:
         secretName: {{ .Values.ingress.tls.secretName | quote }}
 
@@ -181,6 +189,8 @@ nubusKeycloakExtensions:
 
 nubusPortalFrontend:
   ingress:
+    certManager:
+      enabled: false
     tls:
       secretName: {{ .Values.ingress.tls.secretName | quote }}
 
@@ -205,11 +215,15 @@ nubusPortalServer:
       enabled: true
       authenticatorSecretName: "ums-opendesk-portal-server-central-navigation"
   ingress:
+    certManager:
+      enabled: false
     tls:
       secretName: {{ .Values.ingress.tls.secretName | quote }}
 
 nubusUdmRestApi:
   ingress:
+    certManager:
+      enabled: false
     tls:
       secretName: {{ .Values.ingress.tls.secretName | quote }}
 
@@ -293,6 +307,8 @@ nubusUmcServer:
     credentialSecret:
       name: "ums-umc-server-smtp-credentials-custom"
   ingress:
+    certManager:
+      enabled: false
     tls:
       secretName: {{ .Values.ingress.tls.secretName | quote }}
 
@@ -300,6 +316,8 @@ nubusUmcGateway:
   umcGateway:
     umcHtmlTitle: "openDesk Portal"
   ingress:
+    certManager:
+      enabled: false
     tls:
       secretName: {{ .Values.ingress.tls.secretName | quote }}
 
