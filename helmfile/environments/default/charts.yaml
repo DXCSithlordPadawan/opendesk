@@ -261,10 +261,11 @@ charts:
     # upstreamRepository: "nubus/charts/nubus"
     # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "19", "3"]
-    registry: "registry.opencode.de"
-    repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
+    # TODO: return back mirror registry and repository, set the correct version before merging
+    registry: "artifacts.software-univention.de"
+    repository: "nubus-dev/charts"
     name: "nubus"
-    version: "0.57.3"
+    version: "0.59.0-pre-acaceres-register-ox-connector"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
@@ -340,7 +341,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
     name: "ox-connector"
-    version: "0.4.2"
+    version: "0.14.2"
     verify: true
   postfix:
     # providerCategory: "Platform"
