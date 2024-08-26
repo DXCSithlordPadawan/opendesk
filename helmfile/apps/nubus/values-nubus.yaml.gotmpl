@@ -142,12 +142,6 @@ ingress:
   tls:
     secretName: {{ .Values.ingress.tls.secretName | quote }}
 
-ingress:
-  certManager:
-    enabled: false
-  tls:
-    secretName: {{ .Values.ingress.tls.secretName | quote }}
-
 # Nubus bundled services
 postgresql:
   enabled: false
