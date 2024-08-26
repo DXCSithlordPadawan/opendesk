@@ -196,7 +196,7 @@ nubusPortalFrontend:
 
 nubusPortalListener:
   portalListener:
-    objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
+    objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "http://%s:9000" .Values.global.hosts.minioApi) | quote }}
     objectStorageBucket: {{ .Values.objectstores.nubus.bucket | quote }}
     objectStorageCredentialSecret:
       name: "ums-portal-listener-minio-opendesk-credentials"
@@ -205,7 +205,7 @@ nubusPortalListener:
 
 nubusPortalServer:
   portalServer:
-    objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
+    objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "http://%s:9000" .Values.global.hosts.minioApi) | quote }}
     objectStorageBucket: {{ .Values.objectstores.nubus.bucket | quote }}
     objectStorageCredentialSecret:
       name: "ums-portal-server-minio-opendesk-credentials"
