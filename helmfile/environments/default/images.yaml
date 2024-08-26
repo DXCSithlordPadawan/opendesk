@@ -575,15 +575,6 @@ images:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/images-mirror/selfservice-listener"
     tag: "0.6.5@sha256:a9724fd41cb89a9bdf231ea8699126d2d3503dc894fe9510a1e080ab8408838d"
-  # TODO: Removed in Nubus
-  # nubusStackGateway:
-  #   # providerCategory: "Community"
-  #   # providerResponsible: "Univention"
-  #   # upstreamRegistry: "https://registry-1.docker.io"
-  #   # upstreamRepository: "bitnami/nginx"
-  #   registry: "registry-1.docker.io"
-  #   repository: "bitnami/nginx"
-  #   tag: "1.25.4@sha256:dd352b597f4c38ae24abec411710f4249fb5c793293c7ed04737db6b41d32d24"
   nubusUdmRestApi:
     # providerCategory: "Supplier"
     # providerResponsible: "Univention"
