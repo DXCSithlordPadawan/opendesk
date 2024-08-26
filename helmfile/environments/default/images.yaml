@@ -375,7 +375,6 @@ images:
     # repository: "bmi/opendesk/components/platform-development/images/temp-nubus-ldap-2.5-upgrade"
     # tag: "1.1.20@sha256:90f46b8817fa05e6e3ac3b2f053911198675805fb82db8240bfa41239d7e7c61"
     tag: "0.20.0@sha256:ad73addd9201378fd5c978ab6bfc64bbd23bb279fc065cade9cb2f8e48a9c85f"
-  # TODO: Is this at all in use? Did not find this in the 0.39.1 output of Nubus.
   nubusLdapServerDhInitContainer:
     # providerCategory: 'Community'
     # providerResponsible: 'Univention'
