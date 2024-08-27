@@ -471,6 +471,20 @@ resources:
     requests:
       cpu: 0.1
       memory: "256Mi"
+  umsPortalListener:
+    limits:
+      cpu: 99
+      memory: "1Gi"
+    requests:
+      cpu: 0.1
+      memory: "256Mi"
+  umsPortalListenerDependencies:
+    limits:
+      cpu: 99
+      memory: "1Gi"
+    requests:
+      cpu: 0.1
+      memory: "256Mi"
   umsPortalConsumer:
     limits:
       cpu: 99
