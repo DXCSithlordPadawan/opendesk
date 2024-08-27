@@ -95,7 +95,7 @@ replicas:
   umsPortalFrontend: 1
   # -- scalable: false
   umsPortalListener: 1
-  # -- scalable: False
+  # -- scalable: false
   umsPortalConsumer: 1
   # -- scalable: true
   umsPortalServer: 1
