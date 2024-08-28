@@ -9,6 +9,9 @@ global:
     cookieHashSalt: {{ .Values.secrets.oxAppsuite.cookieHashSalt }}
     shareCryptKey: {{ .Values.secrets.oxAppsuite.shareCryptKey }}
     sessiondEncryptionKey: {{ .Values.secrets.oxAppsuite.sessiondEncryptionKey }}
+  extras:
+    monitoring:
+      enabled: {{ .Values.monitoring.prometheus.serviceMonitors.enabled }}
   mysql:
     host: {{ .Values.databases.oxAppsuite.host | quote }}
     database: {{ .Values.databases.oxAppsuite.name | quote }}
@@ -77,6 +80,11 @@ public-sector-ui:
 appsuite:
   appsuite-toolkit:
     enabled: false
+  extras:
+    monitoring:
+      serviceMonitor:
+        additionalLabels:
+          {{ .Values.monitoring.prometheus.serviceMonitors.labels | toYaml | nindent 10 }}
   switchboard:
     enabled: false
   istio:
