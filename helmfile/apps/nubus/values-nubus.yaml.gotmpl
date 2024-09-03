@@ -377,6 +377,7 @@ nubusKeycloakBootstrap:
       group: "2fa-users"
   ldap:
     auth:
+      bindDn: {{ printf "uid=ldapsearch_keycloak,cn=users,%s" .Values.ldap.baseDn }}
       credentialSecret:
         name: "ums-keycloak-bootstrap-ldap-opendesk-credentials"
 
