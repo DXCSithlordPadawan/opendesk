@@ -33,9 +33,6 @@ global:
         secretKey: {{ .Values.objectstores.nubus.secretKey | default .Values.secrets.minio.umsUser | quote }}
       provisioningApi:
         password: {{ .Values.secrets.nubus.portalConsumer.provisioningApiPassword | quote}}
-    portalListener:
-      minio:
-        secretKey: {{ .Values.objectstores.nubus.secretKey | default .Values.secrets.minio.umsUser | quote }}
     provisioning:
       api:
         adminPassword: {{ .Values.secrets.nubus.provisioning.api.adminPassword | quote}}
@@ -314,16 +311,6 @@ nubusPortalListener:
 
 nubusPortalConsumer:
   enabled: true
-  portalConsumer:
-    logLevel: {{ if .Values.debug.enabled }}"DEBUG"{{ else }}"INFO"{{ end }}
-    objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
-    objectStorageBucket: {{ .Values.objectstores.nubus.bucket | quote }}
-  provisioningApi:
-    auth:
-      username: "portal-consumer"
-
-nubusPortalConsumer:
-  enabled: false
   portalConsumer:
     logLevel: {{ if .Values.debug.enabled }}"DEBUG"{{ else }}"INFO"{{ end }}
     objectStorageEndpoint: {{ .Values.objectstores.nubus.endpoint | default (printf "https://%s.%s" .Values.global.hosts.minioApi .Values.global.domain) | quote }}
