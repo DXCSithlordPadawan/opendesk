@@ -256,7 +256,9 @@ nubusProvisioning:
     annotations:
       intended.usage: "compliance"
   nats:
-    resources:
+    persistence:
+      size: {{ .Values.persistence.size.nubus.provisioningNats }}
+      resources:
       {{ .Values.resources.nubusProvisioning.nats | toYaml | nindent 6 }}
     additionalAnnotations:
       intents.otterize.com/service-name: "ums-provisioning-nats"

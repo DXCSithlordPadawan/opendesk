@@ -214,7 +214,7 @@ charts:
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
     name: "nubus"
-    version: "0.59.0"
+    version: "0.59.1"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
