@@ -266,7 +266,7 @@ charts:
     registry: "artifacts.software-univention.de"
     repository: "nubus-dev/charts"
     name: "nubus"
-    version: "0.58.1-post-jbornhold-plain-nubus-3"
+    version: "0.61.0-post-jbornhold-plain-nubus-3"
     verify: true
   opendeskKeycloakBootstrap:
     # providerCategory: "Platform"
