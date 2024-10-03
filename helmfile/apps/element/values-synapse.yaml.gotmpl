@@ -91,7 +91,7 @@ configuration:
         {{- end }}
 
     guestModule:
-      enabled: true
+      enabled: false
       image:
         imagePullPolicy: {{ .Values.global.imagePullPolicy | quote }}
         registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.synapseGuestModule.registry | quote }}
