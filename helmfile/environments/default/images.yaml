@@ -211,7 +211,7 @@ images:
     # upstreamRepository: "bmi/opendesk/components/platform-development/images/opendesk-migrations"
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/images/opendesk-migrations"
-    tag: "1.3.16@sha256:663c4038831d814f67153d73255d2663bb7130680f9b2b9c125b4aca115ec25f"
+    tag: "1.3.18@sha256:d7f13322cc9cc7ab157f926280070850b0dfc6169c93a306ec4c3cf7c21eff69"
   milter:
     # providerCategory: "Community"
     # providerResponsible: "openDesk"
