@@ -235,7 +235,7 @@ images:
     # upstreamRepository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud"
     registry: "registry.opencode.de"
     repository: "bmi/opendesk/components/platform-development/images/opendesk-nextcloud"
-    tag: "2.2.2@sha256:90f8e64ef9156c87dbd9befef99c6e3222f87daa393231d393d728c5b64506ee"
+    tag: "2.2.3-fix-dynamic-ipv6@sha256:9b266d2536f5df8b3c7cde0994794bcddec0daf98883bc2d16e60f98f7532b8a"
   nextcloudExporter:
     # providerCategory: "Platform"
     # providerResponsible: "openDesk"
