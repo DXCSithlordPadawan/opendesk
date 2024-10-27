@@ -238,6 +238,7 @@ nubusUmcServer:
         Ihr {domainname} Passwort-Service
 
 nubusKeycloakExtensions:
+  enabled: true
   handler:
     imagePullSecrets:
       {{ .Values.global.imagePullSecrets | toYaml | nindent 6 }}
