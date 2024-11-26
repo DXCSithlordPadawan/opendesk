@@ -1,0 +1,73 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-License-Identifier: Apache-2.0
+---
+annotations:
+  collabora:
+    ingress: ~
+    pod: ~
+  cryptpad:
+    ingress: ~
+    pod: ~
+  element:
+    ingress: ~
+    pod: ~
+    service: ~
+    serviceAccount: ~
+  elementWellKnown:
+    ingress: ~
+    pod: ~
+    service: ~
+    serviceAccount: ~
+  jicofo:
+    pod: ~
+  jitsi:
+    ingress: ~
+    pod: ~
+    serviceAccount: ~
+  jitsiKeycloakAdapter:
+    pod: ~
+  jitsiPatchJVB:
+    serviceAccount: ~
+  jvb:
+    pod: ~
+  prosody:
+    pod: ~
+  matrixUserVerificationService:
+    pod: ~
+    service: ~
+    serviceAccount: ~
+  migrationsPre:
+    pod: ~
+    serviceAccount: ~
+  migrationsPost:
+    pod: ~
+    serviceAccount: ~
+  nextcloudManagement:
+    all: ~
+    serviceAccount: ~
+  nextcloud:
+    all: ~
+    ingress: ~
+    serviceAccount: ~
+  openproject:
+    ingress: ~
+    pod: ~
+    serviceAccount: ~
+  openprojectBootstrap:
+    all: ~
+    pod: ~
+  synapse:
+    ingress: ~
+    pod: ~
+    service: ~
+    serviceAccount: ~
+  synapseWeb:
+    ingress: ~
+    pod: ~
+    service: ~
+    serviceAccount: ~
+  # XWiki has no annotation support.
+  # xwiki:
+  #   pod: ~
+
+...

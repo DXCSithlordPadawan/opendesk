@@ -3,7 +3,12 @@
 SPDX-License-Identifier: Apache-2.0
 */}}
 ---
-podAnnotations: {}
+podAnnotations:
+  {{ .Values.annotations.migrationsPost.pod | toYaml | nindent 2 }}
+
+serviceAccount:
+  annotations:
+    {{ .Values.annotations.migrationsPost.serviceAccount | toYaml | nindent 4 }}
 
 migrations:
   stage: "POST"
