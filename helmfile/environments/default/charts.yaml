@@ -357,10 +357,10 @@ charts:
     # upstreamRepository: "nubus/charts/ox-connector"
     # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["0", "4", "2"]
-    registry: "registry.opencode.de"
-    repository: "bmi/opendesk/components/supplier/univention/charts-mirror"
+    registry: "artifacts.software-univention.de"
+    repository: "nubus-dev/charts"
     name: "ox-connector"
-    version: "0.14.5"
+    version: "0.14.8-pre-cgarcia-kyverno"
     verify: true
   postfix:
     # providerCategory: "Platform"

@@ -77,9 +77,9 @@ images:
     # upstreamRepository: "nubus/images/intercom-service"
     # upstreamMirrorTagFilterRegEx: '^(\d+)\.(\d+)\.(\d+)$'
     # upstreamMirrorStartFrom: ["2", "1", "0"]
-    registry: "registry.opencode.de"
-    repository: "bmi/opendesk/components/supplier/univention/images-mirror/intercom-service"
-    tag: "2.4.0@sha256:df743b7ea30077dc941815ccc60198820d67bbba94853fa7a6f939c0f36af335"
+    registry: "artifacts.software-univention.de"
+    repository: "nubus-dev/images/intercom-service"
+    tag: "2.4.4-pre-cgarcia-kyverno@sha256:e3cade137ee0cf5a3d36898fe9e274a49996360842e81f11239ebf41df0b2449"
   jibri:
     # providerCategory: "Supplier"
     # providerResponsible: "Nordeck"
