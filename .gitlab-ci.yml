@@ -198,7 +198,6 @@ variables:
   extends: ".environments"
   environment:
     name: "${NAMESPACE}"
-    url: "${DOMAIN}"
   image: "registry.opencode.de/bmi/opendesk/components/platform-development/images/helm:1.1.0\
           @sha256:74f349066ac5d20e3afaa6abd28781b4c8dc086f67e3d3c1b8345e4a9c3371b1"
   script:
@@ -244,6 +243,8 @@ env-cleanup:
 
 env-start:
   extends: ".deploy-common"
+  environment:
+    url: "https://${DOMAIN}"
   image: "${CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX}/alpine/k8s:1.25.6"
   rules:
     - if: >
