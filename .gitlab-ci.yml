@@ -313,6 +313,8 @@ migrations-pre:
 migrations-post:
   stage: "090-migrations-post"
   extends: ".deploy-common"
+  environment:
+    url: "https://${DOMAIN}"
   rules:
     - if: >
           $CI_PIPELINE_SOURCE =~ "web|schedules|trigger|api" &&
@@ -321,6 +323,8 @@ migrations-post:
       when: "on_success"
   variables:
     COMPONENT: "opendesk-migrations-post"
+  after_script:
+    - echo ${DOMAIN}
 
 services-external-deploy:
   stage: "030-services"
