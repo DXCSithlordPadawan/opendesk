@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+# SPDX-License-Identifier: Apache-2.0
+---
+databases:
+  defaults:
+    userConnectionLimit: 100
+  dovecot:
+    name: "dovecot"
+    host: "cassandra"
+    port: 9042
+    username: "dovecot_user"
+    password: ""
+    connectionLimit: ~
+...

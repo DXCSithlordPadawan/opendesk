@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-License-Identifier: Apache-2.0
+#
+# To disable components, it is recommended to check the settings from `opendesk_main.yaml.gotmpl` rather than
+# setting the `replicas` value of a component to 0.
+---
+replicas:
+  # -- component: Cassandra
+  # -- scalable: tbd
+  cassandra: 1
+  # -- component: Groupware (OX Appsuite)
+  # -- scalable: tbd
+  openxchangePluginsUI: 1
+  # -- component: Weboffice (Collabora)
+  # -- scalable: yes
+  # -- comment: If Collabora Controller is enabled, Collabora is autoscaling and the value below will be ignored.
+  # Please check `enterpriseFeatures.collabora.autoscaling` for autoscaling settings.
+  collabora: 1
+  # -- scalable: yes
+  # -- comment: Load between Collabora Controller Pods is going to one Pod (the leader) only, therefore raise the number
+  # e.g. to `2` for high availability of the Collabora Controller.
+  collaboraController: 1
+...
