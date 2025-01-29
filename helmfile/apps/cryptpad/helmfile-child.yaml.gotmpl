@@ -21,7 +21,7 @@ releases:
       {{- range .Values.customization.release.cryptpad }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.cryptpad.enabled }}
+    installed: {{ .Values.apps.cryptpad.enabled }}
 
 commonLabels:
   deployStage: "050-components"

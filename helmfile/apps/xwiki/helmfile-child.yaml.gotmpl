@@ -22,7 +22,7 @@ releases:
       {{- range .Values.customization.release.xwiki }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.xwiki.enabled }}
+    installed: {{ .Values.apps.xwiki.enabled }}
     timeout: 1800
 
 commonLabels:

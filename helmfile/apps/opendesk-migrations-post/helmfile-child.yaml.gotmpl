@@ -24,7 +24,7 @@ releases:
       {{- range .Values.customization.release.migrationsPost }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.migrations.enabled }}
+    installed: {{ .Values.apps.migrations.enabled }}
     timeout: 900
 
 commonLabels:

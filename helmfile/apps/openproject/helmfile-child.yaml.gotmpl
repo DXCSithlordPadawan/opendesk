@@ -23,7 +23,7 @@ releases:
       {{- range .Values.customization.release.openproject }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.openproject.enabled }}
+    installed: {{ .Values.apps.openproject.enabled }}
     timeout: 1800
 
 commonLabels:

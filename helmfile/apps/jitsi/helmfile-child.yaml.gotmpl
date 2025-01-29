@@ -21,7 +21,7 @@ releases:
       {{- range .Values.customization.release.jitsi }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.jitsi.enabled }}
+    installed: {{ .Values.apps.jitsi.enabled }}
     timeout: 900
 
 commonLabels:

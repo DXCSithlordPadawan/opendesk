@@ -48,7 +48,7 @@ releases:
       {{- range .Values.customization.release.dovecot }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.dovecot.enabled }}
+    installed: {{ .Values.apps.dovecot.enabled }}
     timeout: 900
 
   - name: "open-xchange"
@@ -63,7 +63,7 @@ releases:
       {{- range .Values.customization.release.openxchange }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.oxAppSuite.enabled }}
+    installed: {{ .Values.apps.oxAppSuite.enabled }}
     timeout: 900
 
   - name: "opendesk-open-xchange-bootstrap"
@@ -74,7 +74,7 @@ releases:
       {{- range .Values.customization.release.opendeskOpenxchangeBootstrap }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.oxAppSuite.enabled }}
+    installed: {{ .Values.apps.oxAppSuite.enabled }}
     timeout: 900
 
   - name: "ox-connector"
@@ -85,7 +85,7 @@ releases:
       {{- range .Values.customization.release.oxConnector }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.oxAppSuite.enabled }}
+    installed: {{ .Values.apps.oxAppSuite.enabled }}
     needs:
       - "open-xchange"
 

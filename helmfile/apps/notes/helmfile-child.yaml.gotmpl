@@ -22,7 +22,7 @@ releases:
       {{- range .Values.customization.release.notes }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.notes.enabled }}
+    installed: {{ .Values.apps.notes.enabled }}
     timeout: 1800
 
 commonLabels:

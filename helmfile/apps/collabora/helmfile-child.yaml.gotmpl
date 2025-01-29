@@ -34,7 +34,7 @@ releases:
       {{- range .Values.customization.release.collaboraOnline }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.collabora.enabled }}
+    installed: {{ .Values.apps.collabora.enabled }}
   - name: "collabora-controller"
     chart: "collabora-controller-repo/{{ .Values.charts.collaboraController.name }}"
     version: "{{ .Values.charts.collaboraController.version }}"
@@ -45,7 +45,7 @@ releases:
       {{- range .Values.customization.release.collaboraController }}
       - {{ . }}
       {{- end }}
-    installed: {{ .Values.collaboraController.enabled }}
+    installed: {{ .Values.apps.collaboraController.enabled }}
 
 commonLabels:
   deployStage: "050-components"
