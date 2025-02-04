@@ -32,7 +32,7 @@ global:
   extensions:
     - name: "ox"
       image:
-        registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusOxExtension.registry | quote }}
+        registry: {{ .Values.images.nubusOxExtension.registry | quote }}
         repository: {{ .Values.images.nubusOxExtension.repository }}
         tag: {{ .Values.images.nubusOxExtension.tag }}
         imagePullPolicy: {{ .Values.global.imagePullPolicy }}
@@ -1175,6 +1175,8 @@ nubusStackDataUms:
     # executes a list of UDM commands as step `97-custom-finalizer.yaml` of the opendesk-nubus customization
     # Ref. https://gitlab.opencode.de/bmi/opendesk/components/platform-development/images/opendesk-nubus/-/tree/main/udm/udm-data-loader
     udmCustomFinalizer: []
+    oxSystemUserPassword: "password"
+    portalOxLinkBase: {{ printf "https://%s.%s" .Values.global.hosts.openxchange .Values.global.domain }}
 
 nubusUmcServer:
   additionalAnnotations:

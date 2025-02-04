@@ -331,8 +331,8 @@ appsuite:
         SERVER_NAME: "oxserver"
       /opt/open-xchange/etc/ldapauth.properties:
         java.naming.provider.url: "ldap://{{ .Values.ldap.host }}:389/{{ .Values.ldap.baseDn }}"
-        bindDN: "uid=ldapsearch_ox,cn=users,{{ .Values.ldap.baseDn }}"
-        bindDNPassword: {{ .Values.secrets.nubus.ldapSearch.ox | quote }}
+        bindDN: "uid=oxSystemUser,cn=users,{{ .Values.ldap.baseDn }}"
+        bindDNPassword: "password"
         bindOnly: "false"
       /opt/open-xchange/etc/antivirus.properties:
         com.openexchange.antivirus.enabled: "true"
