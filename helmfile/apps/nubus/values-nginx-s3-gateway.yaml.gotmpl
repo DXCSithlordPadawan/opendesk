@@ -10,7 +10,10 @@ image:
   tag: {{ .Values.images.nginxS3Gateway.tag | quote }}
 
 ingress:
-  enabled: {{ .Values.ingress.enabled }}
+  favicon:
+    enabled: {{ .Values.ingress.enabled }}
+  minio:
+    enabled: {{ .Values.ingress.enabled }}
   ingressClassName: {{ .Values.ingress.ingressClassName | quote }}
   host: "{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}"
   annotations:
