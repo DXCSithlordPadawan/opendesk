@@ -127,6 +127,8 @@ ingress:
   tls:
     enabled: {{ .Values.ingress.tls.enabled }}
     secretName: {{ .Values.ingress.tls.secretName | quote }}
+  minio:
+    enabled: false
 
 # Nubus bundled services
 postgresql:
