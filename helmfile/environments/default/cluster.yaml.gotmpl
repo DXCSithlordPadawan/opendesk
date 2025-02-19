@@ -2,6 +2,11 @@
 # SPDX-License-Identifier: Apache-2.0
 ---
 cluster:
+  # Specify a label to prefer for scheduling of CPU heavy workloads that don't support horizontal scaling.
+  computeNodeLabel: {}
+#    key: key-of-nodeselector-label
+#    value: value-of-nodeselector-label
+
   service:
     # Based on the available Implementations of your cluster, choose the type of Service.
     # Choose out of "ClusterIP", "NodePort" or "LoadBalancer.
