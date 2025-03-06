@@ -28,6 +28,15 @@ repositories:
     password: {{ env "OD_PRIVATE_REGISTRY_PASSWORD" | quote }}
     oci: true
     url: "{{ coalesce .Values.repositories.helm.registryOpencodeDe .Values.global.helmRegistry | default .Values.charts.opendeskKeycloakBootstrap.registry }}/{{ .Values.charts.opendeskKeycloakBootstrap.repository }}"
+  # openDesk 2FA Helpdesk Chart
+  - name: "opendesk-2fa-helpdesk-repo"
+    keyring: "../../files/gpg-pubkeys/opencode.gpg"
+    verify: {{ .Values.charts.opendesk2FAHelpdesk.verify }}
+    username: {{ env "OD_PRIVATE_REGISTRY_USERNAME" | quote }}
+    password: {{ env "OD_PRIVATE_REGISTRY_PASSWORD" | quote }}
+    oci: true
+    # url: "{{ coalesce .Values.repositories.helm.registryOpencodeDe .Values.global.helmRegistry | default .Values.charts.opendesk2FAHelpdesk.registry }}/{{ .Values.charts.opendesk2FAHelpdesk.repository }}"
+    url: "{{ .Values.charts.opendesk2FAHelpdesk.registry }}/{{ .Values.charts.opendesk2FAHelpdesk.repository }}"
   # NGINX S3 Gateway Chart
   - name: "nginx-s3-gateway-repo"
     keyring: "../../files/gpg-pubkeys/opencode.gpg"
@@ -71,6 +80,18 @@ releases:
       {{- end }}
     needs:
       - "ums"
+    installed: {{ .Values.apps.nubus.enabled }}
+    timeout: 900
+
+  # openDesk 2FA Helpdesk Chart
+  - name: "opendesk-2fa-helpdesk-backend"
+    chart: "opendesk-2fa-helpdesk-repo/{{ .Values.charts.opendesk2FAHelpdesk.name }}"
+    version: "{{ .Values.charts.opendesk2FAHelpdesk.version }}"
+    values:
+      - "values-opendesk-2fa-helpdesk.yaml.gotmpl"
+      {{- range .Values.customization.release.opendesk2FAHelpdesk}}
+      - {{ . }}
+      {{- end }}
     installed: {{ .Values.apps.nubus.enabled }}
     timeout: 900
 
