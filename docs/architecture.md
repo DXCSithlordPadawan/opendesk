@@ -433,6 +433,10 @@ In openDesk, OX App Suite is used for email, calendar, address book and personal
 
 [XWiki](https://www.xwiki.org) is an open-source wiki platform for knowledge management and collaboration.
 
+## Jitsi Phone Dial-in
+
+[Dial-in architecture notes](phone-dial-in/notes.md) describes the infrastructure to integrate an ability to participate in Jitsi calls. 
+
 # Application specific user accounts
 
 While the IAM managed users centrally, some applications come with local accounts for administrative purposes.
