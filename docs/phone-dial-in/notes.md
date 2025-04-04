@@ -128,10 +128,9 @@ They support a `/conferenceMapper` api endpoint that can search by `id` (pin) or
 
 ## ovc-backend SIP config
 
-Used in "Copy Info" functionality.
+Used in "Copy Info" button functionality.
 ```properties
 sip.phone.number=+49 40 3003 5005
-jibri.link=112233@sip.opendesk.domain
 ```
 
 ## ovc-backend JWT token api 
