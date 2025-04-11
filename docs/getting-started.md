@@ -231,7 +231,7 @@ ingress:
 ```
 
 Currently, the only supported ingress controller is `ingress-nginx` (see
-[requirements.md](requirements.md)) for reference).
+[requirements.md](./docs/requirements.md)) for reference).
 
 ### Container runtime
 
@@ -266,7 +266,7 @@ cluster:
 
 ## Customize deployment
 
-While openDesk configures the applications with meaningful defaults, you can check [functional.md](functional.md) if you want to change these defaults to better match your use case.
+While openDesk configures the applications with meaningful defaults, you can check [functional.md](./docs/functional.md) if you want to change these defaults to better match your use case.
 
 ## Connectivity
 
