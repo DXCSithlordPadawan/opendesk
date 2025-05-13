@@ -810,6 +810,10 @@ nubusPortalConsumer:
     {{- with .Values.annotations.nubusPortalConsumer.pod }}
     {{ . | toYaml | nindent 4 }}
     {{- end }}
+  provisioningApi:
+    auth:
+      username: "portal-consumer"
+      password: {{ .Values.secrets.nubus.portalConsumer.provisioningApiPassword | quote }}
   replicaCount: {{ .Values.replicas.umsPortalConsumer }}
   resources:
     {{ .Values.resources.umsPortalConsumer | toYaml | nindent 4 }}
