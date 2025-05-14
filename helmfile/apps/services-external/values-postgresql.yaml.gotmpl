@@ -48,6 +48,9 @@ image:
 
 job:
   users:
+    - username: {{ .Values.databases.dovecotACL.username | quote }}
+      password: {{ .Values.secrets.postgresql.dovecotACLUser | quote }}
+      connectionLimit: {{ .Values.databases.dovecotACL.connectionLimit | default .Values.databases.defaults.userConnectionLimit }}
     - username: {{ .Values.databases.keycloak.username | quote }}
       password: {{ .Values.secrets.postgresql.keycloakUser | quote }}
       connectionLimit: {{ .Values.databases.keycloak.connectionLimit | default .Values.databases.defaults.userConnectionLimit }}
@@ -83,6 +86,8 @@ job:
       connectionLimit: {{ .Values.databases.xwiki.connectionLimit | default .Values.databases.defaults.userConnectionLimit }}
 {{ end }}
   databases:
+    - name: {{ .Values.databases.dovecotACL.name | quote }}
+      user: {{ .Values.databases.dovecotACL.username | quote }}
     - name: {{ .Values.databases.keycloak.name | quote }}
       user: {{ .Values.databases.keycloak.username | quote }}
     - name: {{ .Values.databases.keycloakExtension.name | quote }}

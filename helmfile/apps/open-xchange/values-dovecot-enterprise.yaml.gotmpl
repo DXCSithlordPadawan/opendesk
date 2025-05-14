@@ -27,15 +27,8 @@ dovecot:
     password:
       value: {{ .Values.secrets.cassandra.dovecotDictmapUser | quote }}
     keyspace: {{ .Values.databases.dovecotDictmap.name | quote }}
-  sharedMailboxes:
-    enabled: false
-    host: {{ .Values.databases.dovecotACL.host | quote }}
-    port: {{ .Values.databases.dovecotACL.port }}
-    username: {{ .Values.databases.dovecotACL.username | quote }}
-    password:
-      value: {{ .Values.secrets.cassandra.dovecotACLUser | quote }}
-    keyspace: {{ .Values.databases.dovecotACL.name | quote }}
   objectStorage:
+    bucket: {{ .Values.objectstores.dovecot.bucket | quote }}
     encryption:
       privateKey:
         value: {{ env "DOVECOT_CRYPT_PRIVATE_KEY" | quote }}
