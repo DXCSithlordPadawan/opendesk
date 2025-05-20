@@ -381,6 +381,21 @@ To prevent others from using your openDesk instance, you must set your individua
 export MASTER_PASSWORD="your_individual_master_password"
 ```
 
+|⚠ CAUTION|
+|---------|
+|Currently a [documented](https://docs.software-univention.de/nubus-kubernetes-operation/1.x/en/configuration/nats.html#configure-the-secrets) upstream [bug](https://forge.univention.org/bugzilla/show_bug.cgi?id=58357) causes a failure for generated passwords that begin with a number.|
+
+To ensure that your deployment will succeed you can replace `testPasswordSeed` with your chosen seed and verify that it doesn't start with a number.
+
+Utilising the following Helm snippet:
+
+```yaml
+passwordTest: {{ derivePassword 1 "long" "testPasswordSeed" "admin" "nats" | sha1sum | quote }}
+```
+or the tool [helm-playground.com]().
+
+This is already described in the issue [opendesk#185](https://gitlab.opencode.de/bmi/opendesk/deployment/opendesk/-/issues/?sort=created_date&state=opened&search=nats&first_page_size=20&show=eyJpaWQiOiIxODUiLCJmdWxsX3BhdGgiOiJibWkvb3BlbmRlc2svZGVwbG95bWVudC9vcGVuZGVzayIsImlkIjoyODA3MX0%3D).
+
 ## Install
 
 After setting your environment-specific values in `dev` environment, you can start deployment by:
