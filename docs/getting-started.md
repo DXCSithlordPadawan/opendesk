@@ -381,6 +381,34 @@ To prevent others from using your openDesk instance, you must set your individua
 export MASTER_PASSWORD="your_individual_master_password"
 ```
 
+| ⚠ CAUTION |
+|-----------|
+| Currently a [documented](https://docs.software-univention.de/nubus-kubernetes-operation/1.x/en/configuration/nats.html#configure-the-secrets) upstream [bug](https://forge.univention.org/bugzilla/show_bug.cgi?id=58357) causes a failure for generated passwords in Nubus that begin with a number. |
+
+With the openDesk version _**`insertVersionNumberHere`**_ there is a workaround implemented that for now prefixes those passwords that can cause problems.
+
+To ensure that your deployment will succeed you can replace `testPasswordSeed` with your chosen seed and verify that it doesn't start with a number.
+
+Utilising the following snippet in Helm:
+
+```yaml
+passwordTest: {{ derivePassword 1 "long" "testPasswordSeed" "appAccountName" "appName" | sha1sum | quote }}
+```
+
+Or using the Go tool [`master-password-helper`](https://gitlab.opencode.de/bmi/opendesk-internal/platform-development/opendesk-env/-/tree/main/helper/master-password-helper).
+
+The table below shows which values for `appAccountName` and `appName` need to be substituted and tested against to ensure a functioning deployment:
+
+| appAccountName | appName |
+|----------------|---------|
+| api            | nats    |
+| dispatcher     | nats    |
+| prefill        | nats    |
+| udmListener    | nats    |
+| udmTransformer | nats    |
+| admin          | nats    |
+
+
 ## Install
 
 After setting your environment-specific values in `dev` environment, you can start deployment by:
