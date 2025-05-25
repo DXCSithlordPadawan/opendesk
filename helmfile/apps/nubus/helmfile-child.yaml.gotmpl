@@ -36,6 +36,14 @@ repositories:
     password: {{ env "OD_PRIVATE_REGISTRY_PASSWORD" | quote }}
     oci: true
     url: "{{ coalesce .Values.repositories.helm.registryOpencodeDe .Values.global.helmRegistry | default .Values.charts.nginxS3Gateway.registry }}/{{ .Values.charts.nginxS3Gateway.repository }}"
+  # Nubus Helpdesk Chart
+  - name: "twofa-helpdesk"
+    keyring: "../../files/gpg-pubkeys/opencode.gpg"
+    verify: {{ .Values.charts.twofaHelpdesk.verify }}
+    username: {{ env "OD_PRIVATE_REGISTRY_USERNAME" | quote }}
+    password: {{ env "OD_PRIVATE_REGISTRY_PASSWORD" | quote }}
+    oci: true
+    url: "{{ coalesce .Values.repositories.helm.registryOpencodeDe .Values.global.helmRegistry | default .Values.charts.twofaHelpdesk.registry }}/{{ .Values.charts.twofaHelpdesk.repository }}"
 
 releases:
   # Univention Management Stack Umbrella Chart
@@ -81,6 +89,18 @@ releases:
     values:
       - "values-nginx-s3-gateway.yaml.gotmpl"
       {{- range .Values.customization.release.nginxS3Gateway }}
+      - {{ . }}
+      {{- end }}
+    installed: {{ .Values.apps.nubus.enabled }}
+    timeout: 900
+
+  # 2FA helpdesk
+  - name: "twofa-helpdesk"
+    chart: "twofa-helpdesk/{{ .Values.charts.twofaHelpdesk.name }}"
+    version: "{{ .Values.charts.twofaHelpdesk.version }}"
+    values:
+      - "values-twofa-helpdesk.yaml.gotmpl"
+      {{- range .Values.customization.release.twofaHelpdesk }}
       - {{ . }}
       {{- end }}
     installed: {{ .Values.apps.nubus.enabled }}

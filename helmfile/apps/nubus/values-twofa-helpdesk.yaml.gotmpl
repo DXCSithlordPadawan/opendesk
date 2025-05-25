@@ -1,0 +1,21 @@
+{{/*
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+SPDX-License-Identifier: Apache-2.0
+*/}}
+---
+
+global:
+    keycloak:
+        realm: {{ .Values.platform.realm | quote }}
+
+nubusBaseUrl: {{ printf "%s.%s" .Values.global.hosts.nubus .Values.global.domain }}
+twofaHelpdeskBackend:
+    auth:
+        username: kcadmin
+    config:
+        keycloak_url: {{ printf "https://%s.%s" .Values.global.hosts.keycloak .Values.global.domain }}
+        oidc_host: {{ printf "%s.%s" .Values.global.hosts.keycloak .Values.global.domain }}
+        oidc_realm: {{ .Values.platform.realm | quote }}
+        twofa_admin_groups: ["/twofa_admins"]
+tls:
+    secretName: {{ .Values.ingress.tls.secretName | quote }}
