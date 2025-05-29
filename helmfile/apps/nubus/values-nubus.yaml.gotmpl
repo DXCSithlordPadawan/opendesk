@@ -1518,6 +1518,9 @@ nubusStackDataUms:
     oxContextHidden: true
     twofaSelfserviceTileCategory: self-service-profile
     twofaAdminTileCategory: od.applications
+    portalTwoFaAllowedGroups:
+      - 2fa-admins
+      - 2fa-admins-opendesk
     portalTwoFaLinkBase: {{ printf "https://%s.%s" .Values.global.hosts.nubus .Values.global.domain }}
     ldapSearchUsers:
       {{- range $username, $password := .Values.secrets.nubus.ldapSearch }}
