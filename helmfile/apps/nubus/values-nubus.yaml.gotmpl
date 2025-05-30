@@ -182,7 +182,8 @@ keycloak:
   commonAnnotations:
     {{ .Values.annotations.nubusKeycloak.common | toYaml | nindent 4 }}
   image:
-    registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusKeycloak.registry | quote }}
+#    registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusKeycloak.registry | quote }}
+    registry: {{ .Values.images.nubusKeycloak.registry | quote }}
     repository: {{ .Values.images.nubusKeycloak.repository }}
     tag: {{ .Values.images.nubusKeycloak.tag }}
     imagePullPolicy: {{ .Values.global.imagePullPolicy | quote }}
