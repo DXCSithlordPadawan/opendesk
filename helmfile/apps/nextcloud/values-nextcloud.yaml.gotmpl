@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-FileCopyrightText: 2024-2025 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 # SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
 # SPDX-License-Identifier: Apache-2.0
 ---
@@ -19,6 +19,9 @@ exporter:
     server: "http://opendesk-nextcloud-aio"
     token:
       value: {{ .Values.secrets.nextcloud.metricsToken | quote }}
+      secret:
+        name: {{ .Values.externalSecrets.nextcloud.metricsToken.name | quote }}
+        key: {{ .Values.externalSecrets.nextcloud.metricsToken.key | quote }}
   containerSecurityContext:
     allowPrivilegeEscalation: false
     capabilities:
@@ -71,8 +74,14 @@ aio:
         enabled: true
         username:
           value: {{ .Values.cache.nextcloud.username }}
+          secret:
+            name: {{ .Values.externalSecrets.cache.nextcloudUsername.name | quote }}
+            key: {{ .Values.externalSecrets.cache.nextcloudUsername.key | quote }}
         password:
           value: {{ .Values.cache.nextcloud.password | default .Values.secrets.redis.password | quote }}
+          secret:
+            name: {{ .Values.externalSecrets.cache.nextcloudPassword.name | quote }}
+            key: {{ .Values.externalSecrets.cache.nextcloudPassword.key | quote }}
       host: {{ .Values.cache.nextcloud.host | quote }}
       port: {{ .Values.cache.nextcloud.port | quote }}
       tls: {{ .Values.cache.nextcloud.tls }}
@@ -90,11 +99,20 @@ aio:
       auth:
         username:
           value: {{ .Values.databases.nextcloud.username | quote }}
+          secret:
+            name: {{ .Values.externalSecrets.databases.nextcloud.username.name | quote }}
+            key: {{ .Values.externalSecrets.databases.nextcloud.username.key | quote }}
         password:
           {{- if or (eq .Values.databases.nextcloud.type "mariadb") (eq .Values.databases.nextcloud.type "mysql") }}
           value: {{ .Values.databases.nextcloud.password | default .Values.secrets.mariadb.nextcloudUser | quote }}
+          secret:
+            name: {{ .Values.externalSecrets.mariadb.nextcloudUser.name | quote }}
+            key: {{ .Values.externalSecrets.mariadb.nextcloudUser.key | quote }}
           {{- else if or (eq .Values.databases.nextcloud.type "postgresql") (eq .Values.databases.nextcloud.type "psql") }}
           value: {{ .Values.databases.nextcloud.password | default .Values.secrets.postgresql.nextcloudUser | quote }}
+          secret:
+            name: {{ .Values.externalSecrets.postgresql.nextcloudUser.name | quote }}
+            key: {{ .Values.externalSecrets.postgresql.nextcloudUser.key | quote }}
           {{- else }}
           value: {{ .Values.databases.nextcloud.password | quote }}
           {{- end }}
