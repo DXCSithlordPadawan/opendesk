@@ -35,6 +35,13 @@ collabora:
     {{- end }}
   username: "collabora-internal-admin"
   password: {{ .Values.secrets.collabora.adminPassword | quote }}
+  {{- if .Values.externalSecrets.collabora.existingSecret.name }}
+  existingSecret:
+    enabled: true
+    secretName: {{ .Values.externalSecrets.collabora.existingSecret.name | quote }}
+    usernameKey: {{ .Values.externalSecrets.collabora.existingSecret.usernameKey | quote }}
+    passwordKey: {{ .Values.externalSecrets.collabora.existingSecret.passwordKey | quote }}
+  {{- end }}
 
 fullnameOverride: "collabora"
 
