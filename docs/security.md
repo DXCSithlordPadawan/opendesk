@@ -1,4 +1,5 @@
 <!--
+SPDX-FileCopyrightText: 2024-2025 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
 SPDX-License-Identifier: Apache-2.0
 -->
@@ -11,6 +12,7 @@ This document covers the current status of security measures.
 * [Helm Chart Trust Chain](#helm-chart-trust-chain)
 * [Kubernetes Security Enforcements](#kubernetes-security-enforcements)
 * [NetworkPolicies](#networkpolicies)
+* [External Secrets](#external-secrets)
 <!-- TOC -->
 
 # Helm Chart Trust Chain
@@ -49,3 +51,9 @@ security:
   otterizeIntents:
     enabled: true
 ```
+
+# External Secrets
+
+We urge you to use external secrets for your confidential credentials.
+
+For further explanation and documentation please visit [External Secrets](./docs/external-secrets.md).
