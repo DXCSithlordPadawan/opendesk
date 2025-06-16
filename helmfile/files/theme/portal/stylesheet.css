@@ -97,19 +97,6 @@
   --login-logo: url("/static-files/login/logo.svg") no-repeat center;
 }
 
-/* Beta overlay for Notes */
-.portal-tile[target="tab_notes"]:before {
-  position: absolute;
-  content: "Beta";
-  color: #571EFA;
-  transform: rotate(45deg);
-  top: 8px;
-  right: 0px;
-  font-size: var(--font-size-5);
-  font-weight: bold;
-  z-index: 1;
-}
-
 @media screen and (max-width: 748px) {
   .portal-tile[target="tab_notes"]:before {
       top: 5px;
