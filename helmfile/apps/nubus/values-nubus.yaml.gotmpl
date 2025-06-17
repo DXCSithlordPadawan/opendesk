@@ -945,7 +945,7 @@ nubusPortalServer:
       centered_layout: true
       newsfeed: {{ and .Values.apps.xwiki.enabled .Values.functional.portal.newsfeed.enabled }}
       umc_session_refresh: true
-      welcome_message: true
+      welcome_message: {{ .Values.functional.portal.welcomeMessage.enabled }}
     newsfeed:
       feedType: "xwiki"
       feedUrl:
