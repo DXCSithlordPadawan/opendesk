@@ -803,6 +803,7 @@ nubusUdmRestApi:
     {{ .Values.resources.umsUdmRestApiInit | toYaml | nindent 4 }}
   ldapUpdateUniventionObjectIdentifier:
     enabled: true
+    suspend: false
     image:
       registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusLdapUpdateUniventionObjectIdentifier.registry | quote }}
       repository: {{ .Values.images.nubusLdapUpdateUniventionObjectIdentifier.repository }}
