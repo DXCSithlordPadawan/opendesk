@@ -44,6 +44,7 @@ releases:
     version: "{{ .Values.charts.nubus.version }}"
     values:
       - "values-nubus.yaml.gotmpl"
+      - "values-nubus-custom.yaml.gotmpl"
       {{- range .Values.customization.release.ums }}
       - {{ . }}
       {{- end }}
