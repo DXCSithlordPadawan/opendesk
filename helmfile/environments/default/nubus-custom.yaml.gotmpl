@@ -1,0 +1,15 @@
+---
+customization:
+  release:
+    ums:
+      nubusUmcServer:
+#        extraVolumes:
+#          - name: custom-liveness-probe
+#        extraVolumeMoints:
+#          - name: custom-liveness-probe
+        probes:
+          liveness:
+            tcpSocket: ~
+            exec:
+              command:
+                - "true"
