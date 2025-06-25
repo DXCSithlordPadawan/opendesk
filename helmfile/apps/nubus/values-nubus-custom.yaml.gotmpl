@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+# SPDX-License-Identifier: Apache-2.0
+nubusUmcServer:
+#        extraVolumes:
+#          - name: custom-liveness-probe
+#        extraVolumeMounts:
+#          - name: custom-liveness-probe
+  probes:
+    liveness:
+      tcpSocket: ~
+      exec:
+        command:
+          - "python3"
+          - "-c"
+          - import requests; requests.post("http://localhost:8090/command/passwordreset/send_token", json={"options": {"username": "b1-pw-test", "method": "email" } }).raise_for_status()
