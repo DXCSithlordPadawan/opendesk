@@ -9,6 +9,7 @@ Expected MR Title and git commit message:
 - [ ] Upstream release notes: `[link]`
 - [ ] No breaking changes (or listed below)
 - [ ] Relevant changes communicated (if needed)
+- [ ] OP#<work package ID from release work package in opendesk.family> 
 
 ---
 
