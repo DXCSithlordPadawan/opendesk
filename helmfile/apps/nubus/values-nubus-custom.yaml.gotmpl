@@ -11,4 +11,9 @@ nubusUmcServer:
       tcpSocket: ~
       exec:
         command:
-          - "true"
+          - "python3"
+          - "-c"
+          - |
+            import requests
+            data = {"options": {"username": "b1-pw-test", "method": "email" }}
+            requests.post("http://localhost:8090/command/passwordreset/send_token", json=data).raise_for_status()
