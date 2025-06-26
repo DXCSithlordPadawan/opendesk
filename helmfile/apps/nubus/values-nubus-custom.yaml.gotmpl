@@ -5,6 +5,7 @@ nubusUmcServer:
   probes:
     liveness: &probe
       periodSeconds: 600  # every 10 minutes
+      failureThreshold: 1 # trigger restart after the first probe failure
       tcpSocket: ~
       exec:
         command:
