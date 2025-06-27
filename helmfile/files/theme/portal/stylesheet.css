@@ -97,6 +97,11 @@
   --login-logo: url("/static-files/login/logo.svg") no-repeat center;
 }
 
+/* Speed of flyout mennu */
+.flyout-wrapper, .flyout-wrapper--isVisible {
+    transition: transform .5s cubic-bezier(0,0,.2,1);
+}
+
 /* Keycloak user screens begin */
 #kc-login,
 #kc-logout,
@@ -552,7 +557,7 @@ textarea {
 
 .portal-tile__box {
   box-shadow: none;
-  border: 1px solid #d9d9d9; 
+  border: 1px solid #d9d9d9;
   margin-bottom: calc(var(--layout-spacing-unit) * 1);
 }
 
@@ -577,7 +582,7 @@ textarea {
   color: #fff;
 }
 
-.portal-corner__link:focus-visible, 
+.portal-corner__link:focus-visible,
 .portal-corner__link:hover {
   color: hsla(0, 0%, 100%, .7);
   outline: none;
@@ -594,7 +599,7 @@ textarea {
   background-color: var(--color-opendesk-white);
 }
 
-.newsfeed-meta__btn:focus, 
+.newsfeed-meta__btn:focus,
 .newsfeed-meta__btn:hover {
   border-color: var(--newsfeed-link-hover-color);
 }
