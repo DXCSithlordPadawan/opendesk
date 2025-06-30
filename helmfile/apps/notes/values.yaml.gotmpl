@@ -99,9 +99,10 @@ frontend:
     PORT: 8080
     NEXT_PUBLIC_API_ORIGIN: {{ printf "https://%s.%s" .Values.global.hosts.notes .Values.global.domain | quote }}
     NEXT_PUBLIC_MEDIA_URL: {{ printf "https://%s" (.Values.objectstores.notes.endpoint | default (printf "%s.%s" .Values.global.hosts.minioApi .Values.global.domain)) | quote }}
+    NEXT_PUBLIC_PUBLISH_AS_MIT: 0
   runtimeEnvs:
     ICS_BASE_URL: {{ printf "https://%s.%s" .Values.global.hosts.intercomService .Values.global.domain | quote }}
-    PORTAL_BASE_URL: {{ printf "https://%s.%s" .Values.global.hosts.nubus .Values.global.domain | quote }}
+    PORTAL_BASE_URL: {{ printf "https://%s.%s" .Values.global.hosts.nubus .Values.global.domain | quote }}    
   replicas: {{ .Values.replicas.notesFrontend }}
   resources:
     {{ .Values.resources.notesFrontend | toYaml | nindent 4 }}
@@ -239,8 +240,8 @@ backend:
     COLLABORATION_SERVER_ORIGIN: {{ printf "https://%s.%s" .Values.global.hosts.notes .Values.global.domain | quote }}
     COLLABORATION_SERVER_SECRET: {{ .Values.secrets.notes.collaborationSecret | quote }}
     COLLABORATION_WS_URL:  {{ printf "wss://%s.%s/collaboration/ws/" .Values.global.hosts.notes .Values.global.domain | quote }}
-    FRONTEND_HOMEPAGE_FEATURE_ENABLED: False
-    FRONTEND_FOOTER_FEATURE_ENABLED: False
+    FRONTEND_HOMEPAGE_FEATURE_ENABLED: 0
+    FRONTEND_FOOTER_FEATURE_ENABLED: 0
   migrate:
     command:
       - "/bin/sh"
