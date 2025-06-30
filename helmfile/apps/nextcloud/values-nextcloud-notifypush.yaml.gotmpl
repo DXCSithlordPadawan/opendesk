@@ -66,8 +66,19 @@ containerSecurityContext:
   runAsNonRoot: true
   seLinuxOptions:
     {{ .Values.seLinuxOptions.nextcloud | toYaml | nindent 6 }}
-# debug:
-#   loglevel: {{ if .Values.debug.enabled }}"0"{{ else }}"2"{{ end }}
+logging:
+  {{ if .Values.debug.enabled }}
+  # Includes "debug" and is the most verbose output
+  level: "trace"
+  backtrace: 1
+  {{ else }}
+  # Default value for logging is "error" we bump it to "info" for better information in logs
+  # https://docs.rs/env_logger/latest/env_logger/#enabling-logging
+  level: "info"
+  # Any other value than 0 enables backtrace
+  # https://doc.rust-lang.org/std/backtrace/index.html#environment-variables
+  backtrace: 0
+  {{ end }}
 # {{- if .Values.certificate.selfSigned }}
 # extraEnvVars:
 #   - name: "FS_IMPORT_CA_CERTIFICATES"
