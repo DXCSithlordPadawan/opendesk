@@ -12,7 +12,7 @@ additionalAnnotations:
   {{- end }}
 
 cleanup:
-  deletePodsOnSuccess: {{ .Values.debug.cleanup.deletePodsOnSuccess }}
+  deletePodsOnSuccess: false # {{ .Values.debug.cleanup.deletePodsOnSuccess }}
   deletePodsOnSuccessTimeout: {{ .Values.debug.cleanup.deletePodsOnSuccessTimeout }}
 
 containerSecurityContext:
@@ -42,4 +42,16 @@ serviceAccount:
   annotations:
     {{ .Values.annotations.openxchangeBootstrap.serviceAccount | toYaml | nindent 4 }}
 
+filestore:
+  {{- if .Values.objectstores.oxAppSuite }}
+  objectstore: true
+  # identifier must match identifier in /opt/open-xchange/etc/filestore-s3.properties
+  identifier: "ox-filestore-s3"
+  legacy: false
+  {{- else }}
+  objectstore: false
+  legacy: true
+  {{- end }}
+  # Size in MB
+  size: "100000"
 ...
