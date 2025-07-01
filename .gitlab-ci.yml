@@ -278,14 +278,14 @@ external-services-cleanup:
       export PGDATABASE="postgres"
       export PGHOST=""
       export PGPORT=""
-      export PGUSER=""
+      export PGADMINUSER=""
       export PGPASSWORD=""
       export PGPARAMS=""
         # Get admin ('opendesk' user) credentials for postgres
         for FILE in ${FILES[@]}; do
           if [ -f $FILE ]; then
             if [[ $(tail -n +5 $FILE | yq '.databases.pgAdmin') != "null" ]]; then
-              PGUSER=$(tail -n +5 $FILE | yq '.databases.pgAdmin')
+              PGADMINUSER=$(tail -n +5 $FILE | yq '.databases.pgAdmin')
               PGPASSWORD=$(tail -n +5 $FILE | yq '.databases.pgAdminPassword')
             fi;
           fi;
@@ -308,15 +308,14 @@ external-services-cleanup:
         done;
 
         echo "[psql] [${ENV_DATABASE}] DROP ${POSTGRES_DATABASE} on ${PGHOST}"
-        psql -c "DROP DATABASE ${POSTGRES_DATABASE}" || true;
+        psql -U ${PGADMINUSER} -c "DROP DATABASE ${POSTGRES_DATABASE}" || true;
         if [ "${PGPARAMS}" = "null" ]; then
-        psql -c "CREATE DATABASE \"${POSTGRES_DATABASE}\";"
+        psql -U ${PGADMINUSER} -d ${POSTGRES_DATABASE} -c "CREATE DATABASE \"${POSTGRES_DATABASE}\";"
         else
-        psql -c "CREATE DATABASE \"${POSTGRES_DATABASE}\" ${PGPARAMS};"
+        psql -U ${PGADMINUSER} -d ${POSTGRES_DATABASE} -c "CREATE DATABASE \"${POSTGRES_DATABASE}\" ${PGPARAMS};"
         fi;
-        psql -c "ALTER DATABASE \"${POSTGRES_DATABASE}\" OWNER TO \"${PG_DB_USER}\"";
-        psql -c "GRANT ALL PRIVILEGES ON DATABASE \"${POSTGRES_DATABASE}\" TO \"${PG_DB_USER}\"";
-        psql -c "GRANT ALL ON SCHEMA public TO \"${POSTGRES_DATABASE}\" TO \"${PG_DB_USER}\"";
+        psql -U ${PGADMINUSER} -d ${POSTGRES_DATABASE} -c "GRANT ALL PRIVILEGES ON DATABASE \"${POSTGRES_DATABASE}\" TO \"${PG_DB_USER}\"";
+        psql -U ${PGADMINUSER} -d ${POSTGRES_DATABASE} -c "GRANT ALL ON SCHEMA public TO \"${PG_DB_USER}\"";
       done;
     # Cleanup Objectstore
     - |
