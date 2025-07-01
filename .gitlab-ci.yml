@@ -310,7 +310,7 @@ external-services-cleanup:
         echo "[psql] [${ENV_DATABASE}] DROP ${POSTGRES_DATABASE} on ${PGHOST}"
         psql -U ${PGADMINUSER} -c "DROP DATABASE ${POSTGRES_DATABASE}" || true;
         if [ "${PGPARAMS}" = "null" ]; then
-        psql -U ${PGADMINUSER} -d ${POSTGRES_DATABASE} -c "CREATE DATABASE \"${POSTGRES_DATABASE}\";"
+        psql -U ${PGADMINUSER} -d template1 -c "CREATE DATABASE \"${POSTGRES_DATABASE}\";"
         else
         psql -U ${PGADMINUSER} -d ${POSTGRES_DATABASE} -c "CREATE DATABASE \"${POSTGRES_DATABASE}\" ${PGPARAMS};"
         fi;
