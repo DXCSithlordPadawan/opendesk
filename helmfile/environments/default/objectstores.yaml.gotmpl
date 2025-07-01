@@ -6,12 +6,12 @@ objectstores:
   dovecot:
     bucket: "dovecot"
     endpoint: ""
-    region: "eu-west-1"
+    region: ""
     secretKey: ""
     username: "dovecot_user"
     storageClass: "STANDARD"
     useSSL: true
-    pathStyle: true
+    #pathStyle: true
     port: 443
   migrations:
     bucket: "migrations"
@@ -55,4 +55,13 @@ objectstores:
     username: "openproject_user"
     pathStyle: true
     useIamProfile: false
+  oxAppSuite:
+    bucket: "openxchange"
+    endpoint: ""
+    region: "eu-west-1"
+    secretKey: ""
+    username: "openxchange_user"
+    storageClass: "STANDARD"
+    useSSL: true
+    pathStyle: false
 ...
