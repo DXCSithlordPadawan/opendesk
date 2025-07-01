@@ -157,12 +157,12 @@ Continued from the [related pre-upgrade section](#ox-app-suite-fix-up-using-s3-a
 kubectl cp -n ${NAMESPACE} ${ATTACHMENT_TEMP_DIR} open-xchange-core-mw-default-0:/opt/open-xchange/ox-filestore
 ```
 2. All the following commands will be executed from within the `open-xchange-core-mw-default-0` Pod.
-3. Get the ID of the new object storage based OX filestore [...TBD... update example output and how to identify the new filestore]:
+3. Get the ID of the new object storage based OX filestore:
 ```shell
 /opt/open-xchange/sbin/listfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW
 id path                             size reserved used max-entities cur-entities
  3 /opt/open-xchange/ox-filestore 100000      200    5         5000            1
-[...TBD...Update with both filestores...]
+10 s3://ox-filestore-s3           100000        0    0         5000            0
 ```
 4. Get the list of your OX contexts IDs (`cid` column in the output of the `listcontext` command), as the next step needs to be executed per OX context. Most installation will just have a single OX context (`1`).
 ```shell
@@ -172,7 +172,11 @@ cid fid fname       enabled qmax qused name lmappings
 ```
 5. For each of your OX contexts IDs run the final filestore migration command:
 ```shell
-/opt/open-xchange/sbin/movecontextfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW -f <your_filestore_id_from_step_3> -c <your_context_id_from_step_4>
+/opt/open-xchange/sbin/movecontextfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW -f <your_s3_filestore_id_from_step_3> -c <your_context_id_from_step_4>
+```
+6. Depending on the size of your filestore, moving the contexts will take some time. After `listfilestore` reports that the old filestore is not in use anymore, it can be unregistered:
+```
+unregisterfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW -i <your_old_filestore_id_from_step_3>
 ```
 
 ## v1.4.0+
