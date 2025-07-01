@@ -785,6 +785,12 @@ nubusUdmRestApi:
       repository: {{ .Values.images.nubusWaitForDependency.repository }}
       tag: {{ .Values.images.nubusWaitForDependency.tag }}
       pullPolicy: {{ .Values.global.imagePullPolicy | quote }}
+  blocklistCleanup:
+    image:
+      registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusBlocklistCleanup.registry | quote }}
+      repository: {{ .Values.images.nubusBlocklistCleanup.repository }}
+      tag: {{ .Values.images.nubusBlocklistCleanup.tag }}
+      pullPolicy: {{ .Values.global.imagePullPolicy | quote }}
   ldapUpdateUniventionObjectIdentifier:
     enabled: true
     suspend: false
