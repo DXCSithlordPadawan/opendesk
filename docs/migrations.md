@@ -11,7 +11,8 @@ SPDX-License-Identifier: Apache-2.0
 * [Manual checks/actions](#manual-checksactions)
   * [v1.6.0+](#v160)
     * [Pre-upgrade to v1.6.0+](#pre-upgrade-to-v160)
-      * [Helmfile new secret: `secrets.[...TBD...]`](#helmfile-new-secret-secretstbd)
+      * [Helmfile new secret: `secrets.minio.openxchangeUser`](#helmfile-new-secret-secretsminioopenxchangeuser)
+      * [Helmfile new object storage: `objectstores.openxchange.*`](#helmfile-new-object-storage-objectstoresopenxchange)
       * [OX App Suite fix-up: Using S3 as storage for non mail attachments (pre-upgrade)](#ox-app-suite-fix-up-using-s3-as-storage-for-non-mail-attachments-pre-upgrade)
     * [Post-upgrade to v1.6.0+](#post-upgrade-to-v160)
       * [OX App Suite fix-up: Using S3 as storage for non mail attachments (post-upgrade)](#ox-app-suite-fix-up-using-s3-as-storage-for-non-mail-attachments-post-upgrade)
@@ -111,13 +112,22 @@ If you would like more details about the automated migrations, please read secti
 
 ### Pre-upgrade to v1.6.0+
 
-#### Helmfile new secret: `secrets.[...TBD...]`
+#### Helmfile new secret: `secrets.minio.openxchangeUser`
 
-**Target group:** All existing deployments having OX App Suite enabled and using externally defined secrets.
+**Target group:** All existing deployments having OX App Suite enabled and using externally defined secrets in combination with openDesk provided MinIO object storage.
 
 For OX App Suite to access the object storage a new secret has been introduced.
 
-It is declared in [`secrets.yaml.gotmpl`](../helmfile/environments/default/secrets.yaml.gotmpl) by the key: `secrets.[...TBD...]`. If you define your own secrets, please ensure that you provide a value for this secret as well, otherwise the aforementioned secret will be derived from the `MASTER_PASSWORD`.
+It is declared in [`secrets.yaml.gotmpl`](../helmfile/environments/default/secrets.yaml.gotmpl) by the key: `secrets.minio.openxchangeUser`. If you define your own secrets, please ensure that you provide a value for this secret as well, otherwise the aforementioned secret will be derived from the `MASTER_PASSWORD`.
+
+#### Helmfile new object storage: `objectstores.openxchange.*`
+
+**Target group:** All deployments using an external object storage.
+
+For OX App Suite's newly introduced filestore you have to configure a new object storage (bucket). When you are using
+an external object storage you did this already for all the entries in
+[`objectstores.yaml.gotmpl`](../helmfile/environments/default/objectstores.yaml.gotmpl). Where we now introduced
+`objectstores.openxchange` section that you also need to provide you external configuration for.
 
 #### OX App Suite fix-up: Using S3 as storage for non mail attachments (pre-upgrade)
 
@@ -157,7 +167,7 @@ Continued from the [related pre-upgrade section](#ox-app-suite-fix-up-using-s3-a
 kubectl cp -n ${NAMESPACE} ${ATTACHMENT_TEMP_DIR} open-xchange-core-mw-default-0:/opt/open-xchange/ox-filestore
 ```
 2. All the following commands will be executed from within the `open-xchange-core-mw-default-0` Pod.
-3. Get the ID of the new object storage based OX filestore:
+3. Get the `id` of the new object storage based OX filestore, using the following command in the first line of the following block. In the shown example output the `id` for the new filestore would be `10` as the filestore can be identified by its path value `s3://ox-filestore-s3`, the `id` of the existing filestore would be `3` identified by the corresponding path `/opt/open-xchange/ox-filestore`:
 ```shell
 /opt/open-xchange/sbin/listfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW
 id path                             size reserved used max-entities cur-entities
@@ -175,7 +185,7 @@ cid fid fname       enabled qmax qused name lmappings
 /opt/open-xchange/sbin/movecontextfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW -f <your_s3_filestore_id_from_step_3> -c <your_context_id_from_step_4>
 ```
 6. Depending on the size of your filestore, moving the contexts will take some time. After `listfilestore` reports that the old filestore is not in use anymore, it can be unregistered:
-```
+```shell
 unregisterfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW -i <your_old_filestore_id_from_step_3>
 ```
 
