@@ -114,7 +114,7 @@ If you would like more details about the automated migrations, please read secti
 
 #### Helmfile new secret: `secrets.minio.openxchangeUser`
 
-**Target group:** All existing deployments having OX App Suite enabled and using externally defined secrets in combination with openDesk provided MinIO object storage.
+**Target group:** All existing deployments that have OX App Suite enabled and that use externally defined secrets in combination with openDesk provided MinIO object storage.
 
 For OX App Suite to access the object storage a new secret has been introduced.
 
@@ -122,7 +122,7 @@ It is declared in [`secrets.yaml.gotmpl`](../helmfile/environments/default/secre
 
 #### Helmfile new object storage: `objectstores.openxchange.*`
 
-**Target group:** All deployments using an external object storage.
+**Target group:** All deployments that use an external object storage.
 
 For OX App Suite's newly introduced filestore you have to configure a new object storage (bucket). When you are using
 an external object storage you did this already for all the entries in
@@ -131,7 +131,7 @@ an external object storage you did this already for all the entries in
 
 #### OX App Suite fix-up: Using S3 as storage for non mail attachments (pre-upgrade)
 
-**Target group:** All existing deployments having OX App Suite enabled.
+**Target group:** All existing deployments that have OX App Suite enabled.
 
 With openDesk 1.6.0 OX App Suite persists the attachments on contact, calendar or task objects in object storage.
 
@@ -139,7 +139,7 @@ To enable the use of this new filestore backend existing deployments must execut
 
 Preparation:
 - Ensure your `kubeconfig` is pointing to the cluster that is running your deployment.
-- Identify a e.g. local temporary directory that can keep the attachments while upgrading openDesk.
+- Identify/create a e.g. local temporary directory that can keep the attachments while upgrading openDesk.
 - Set some environment variables to prepare running the documented commands:
 
 ```shell
@@ -162,11 +162,11 @@ kubectl cp -n ${NAMESPACE} open-xchange-core-mw-default-0:/opt/open-xchange/ox-f
 
 Continued from the [related pre-upgrade section](#ox-app-suite-fix-up-using-s3-as-storage-for-non-mail-attachments-pre-upgrade).
 
-1. Copy the attachments back from your temporary directory into `open-xchange-core-mw-default-0`:
+1. Copy the attachments back from your temporary directory into `open-xchange-core-mw-default-0`.
 ```shell
-kubectl cp -n ${NAMESPACE} ${ATTACHMENT_TEMP_DIR} open-xchange-core-mw-default-0:/opt/open-xchange/ox-filestore
+kubectl cp -n ${NAMESPACE} ${ATTACHMENT_TEMP_DIR}/* open-xchange-core-mw-default-0:/opt/open-xchange/ox-filestore
 ```
-2. All the following commands will be executed from within the `open-xchange-core-mw-default-0` Pod.
+2. Ideally you verify the files have been copied as expected checking the target directory in the `open-xchange-core-mw-default-0` Pod. All the following commands are for execution within the aforementioned Pod.
 3. Get the `id` of the new object storage based OX filestore, using the following command in the first line of the following block. In the shown example output the `id` for the new filestore would be `10` as the filestore can be identified by its path value `s3://ox-filestore-s3`, the `id` of the existing filestore would be `3` identified by the corresponding path `/opt/open-xchange/ox-filestore`:
 ```shell
 /opt/open-xchange/sbin/listfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW
@@ -180,13 +180,19 @@ id path                             size reserved used max-entities cur-entities
 cid fid fname       enabled qmax qused name lmappings
   1   3 1_ctx_store true             5 1    1,context1
 ```
-5. For each of your OX contexts IDs run the final filestore migration command:
+5. For each of your OX contexts IDs run the final filestore migration command and you will get output like this: `context 1 to filestore 10 scheduled as job 1`:
 ```shell
 /opt/open-xchange/sbin/movecontextfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW -f <your_s3_filestore_id_from_step_3> -c <your_context_id_from_step_4>
 ```
-6. Depending on the size of your filestore, moving the contexts will take some time. After `listfilestore` reports that the old filestore is not in use anymore, it can be unregistered:
+6. Depending on the size of your filestore, moving the contexts will take some time. You can check the status of a context's jobs with the command below. When the job status is `Done` you can also doublecheck that everything worked as expected by running the `listfilestore` command from step #3 and should see that the filestore is no longer used.
 ```shell
-unregisterfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW -i <your_old_filestore_id_from_step_3>
+/opt/open-xchange/sbin/jobcontrol -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW -c <your_context_id_from_step_4> -l
+ID    Type of Job                              Status     Further Information
+1     movefilestore                            Done       move context 1 to filestore 10
+```
+7. Finally you can unregister the old filestore:
+```shell
+/opt/open-xchange/sbin/unregisterfilestore -A $MASTER_ADMIN_USER -P $MASTER_ADMIN_PW -i <your_old_filestore_id_from_step_3>
 ```
 
 ## v1.4.0+
