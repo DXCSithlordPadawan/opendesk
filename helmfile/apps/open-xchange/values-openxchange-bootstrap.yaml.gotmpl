@@ -45,6 +45,5 @@ serviceAccount:
 filestore:
   # identifier must match identifier in /opt/open-xchange/etc/filestore-s3.properties
   identifier: "ox-filestore-s3"
-  # Size in MB
-  size: "100000"
+  size: {{ .Values.objectstores.openxchange.maxSize }}
 ...
