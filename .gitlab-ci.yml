@@ -260,10 +260,14 @@ db-cleanup:
   extends: ".deploy-common"
   image: "registry.opencode.de/bmi/opendesk/components/platform-development/images/opendesk-ci-toolbox:1.0.0\
           @sha256:8c00f96cbfca32e4a724c552143c7172980dd03c573fb097e57a2351db6421ab"
+  needs:
+    - job: "env-cleanup"
+      optional: true
   rules:
     - if: >
           $CI_PIPELINE_SOURCE =~ "web|schedules|trigger|api" &&
           $NAMESPACE =~ /.+/ &&
+          $ENV_STOP_BEFORE != "no" &&
           $FLUSH_EXTERNAL_SERVICES_BEFORE != "no"
       when: "on_success"
   script:
