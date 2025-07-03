@@ -1,0 +1,46 @@
+---
+ingress:
+  ingressClassName: nginx
+functional:
+  authentication:
+    twoFactor:
+      groups:
+        - foo
+  externalServices:
+    nubus:
+      udmRestApi:
+        enabled: true
+certificate:
+  issuerRef:
+    name: letsencrypt-prod-http
+  wildcard: "false"
+apps:
+  cassandra:
+    enabled: false
+  clamavSimple:
+    enabled: false
+  collabora:
+    enabled: false
+  cryptpad:
+    enabled: false
+  dovecot:
+    enabled: false
+  element:
+    enabled: false
+  mariadb:
+    enabled: false
+  memcached:
+    enabled: false
+  migrations:
+    enabled: false
+  nextcloud:
+    enabled: false
+  openproject:
+    enabled: false
+  oxAppSuite:
+    enabled: false
+  postfix:
+    enabled: false
+  xwiki:
+    enabled: false
+...

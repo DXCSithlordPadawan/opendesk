@@ -5,10 +5,10 @@
 .yamllint
 
 # Ignore changes to sample environments
-helmfile/environments/dev/*.yaml.gotmpl
+!helmfile/environments/dev/*.yaml.gotmpl
 helmfile/environments/test/*.yaml.gotmpl
 helmfile/environments/prod/*.yaml.gotmpl
-helmfile/environments/dev/*/
+!helmfile/environments/dev/*/
 helmfile/environments/test/*/
 helmfile/environments/prod/*/
 !helmfile/environments/dev/sample.yaml.gotmpl

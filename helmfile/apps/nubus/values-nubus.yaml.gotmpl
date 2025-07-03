@@ -46,7 +46,13 @@ global:
         repository: {{ .Values.images.nubusOpendeskExtensionA2gMapper.repository }}
         imagePullPolicy: {{ .Values.global.imagePullPolicy }}
         tag: {{ .Values.images.nubusOpendeskExtensionA2gMapper.tag }}
-
+    - name: "custom-dap-schule-bw"
+      image:
+        registry: "registry.opencode.de"
+        repository: "zendis/opendesk-enterprise/components/supplier/univention/images/custom-bawue-idam-extensions"
+        tag: "1.1.0-thollwed-business-logic@sha256:a1638203bdb00ecbfb4ec7c38dccb98282d2fdb7aa59bfa51a2a1f358e891584"
+        #tag: "BRANCH-WITH-HOOKS@sha256:a1638203bdb00ecbfb4ec7c38dccb98282d2fdb7aa59bfa51a2a1f358e891584"
+        imagePullPolicy: "IfNotPresent"
   # -- Allows to configure the system extensions to load. This is intended for
   # internal usage, prefer to use `global.extensions` for user configured
   # extensions.

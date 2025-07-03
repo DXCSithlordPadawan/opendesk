@@ -1,0 +1,65 @@
+---
+global:
+  configUcr:
+    bw-schule:
+      oxcontextid:
+        upper_limit: "999999999"
+        lower_limit: "1000"
+    maildomain: "bw.schule"
+    opendesk-bw:
+      userlifecycle:
+        purge_mail_alias: "90"
+
+nubusStackDataUms:
+  templateContext:
+    ea_base: "cn=custom attributes,cn=univention,dc=swp-ldap,dc=internal"
+    opendeskAdminAttributes: false
+    opendeskGroupAttributes: false
+    opendeskUserAttributes: false
+    portaltileGroupGroupware: []
+    portaltileGroupFileshare: []
+    udmCustomInitializer:
+    #### Can following entries can be removed after inital migration ####
+      # we need a maildomain
+      - action: "create_or_modify"
+        module: "mail/domain"
+        position: "cn=domain,cn=mail,dc=swp-ldap,dc=internal"
+        properties:
+          name: "univention.dev"
+      - action: "create_or_modify"
+        module: "mail/domain"
+        position: "cn=domain,cn=mail,dc=swp-ldap,dc=internal"
+        properties:
+          name: "bw.schule"
+    udmCustomFinalizer:
+      # On empty LDAP (dev deployment) the OX module does not exist yet, so
+      # we moved it to the finalizer
+      - action: "create_or_modify"
+        module: "oxmail/accessprofile"
+        position: "cn=accessprofiles,cn=open-xchange,dc=swp-ldap,dc=internal"
+        properties:
+          name: custom_dap_globalcontacts
+          displayName: custom_dap_globalcontacts
+          activesync: True
+          calendar: True
+          collectemailaddresses: True
+          contacts: True
+          delegatetask: True
+          deniedportal: True
+          editgroup: False
+          editpassword: False
+          editpublicfolders: True
+          editresource: False
+          globaladdressbookdisabled: False
+          ical: True
+          multiplemailaccounts: True
+          readcreatesharedfolders: True
+          subscription: True
+          syncml: True
+          tasks: True
+          usm: True
+          vcard: True
+          webdav: True
+          webmail: True
+
+...
