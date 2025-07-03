@@ -12,8 +12,6 @@ SPDX-License-Identifier: Apache-2.0
   * [v1.6.0+](#v160)
     * [Pre-upgrade to v1.6.0+](#pre-upgrade-to-v160)
       * [Upstream contraint: Nubus' external secrets](#upstream-contraint-nubus-external-secrets)
-    * [Post-upgrade to v1.6.0+](#post-upgrade-to-v160)
-      * [Upstream contraint: Nubus' initialization of `univentionObjectIdentifier`](#upstream-contraint-nubus-initialization-of-univentionobjectidentifier)
   * [v1.4.0+](#v140)
     * [Pre-upgrade to v1.4.0+](#pre-upgrade-to-v140)
       * [Helmfile new feature: `functional.authentication.ssoFederation`](#helmfile-new-feature-functionalauthenticationssofederation)
@@ -90,8 +88,7 @@ To upgrade existing deployments, you cannot skip any version mentioned in the co
 
 | Mandatory version |
 | ----------------- |
-<!--| v1.2+             | add the entry to the table as soon as we get new migration requiring the set version (range) to be deployed first -->
-| v1.5.x            |
+<!--| v1.6+             | add the entry to the table as soon as we get new migration requiring the set version (range) to be deployed first -->
 | v1.1.x            |
 | v1.0.0            |
 | v0.9.0            |
@@ -116,16 +113,6 @@ If you would like more details about the automated migrations, please read secti
 **Target group:** Operators that use external secrets for Nubus.
 
 Please ensure you read the [Nubus 1.10.0 "Migration steps" section](https://docs.software-univention.de/nubus-kubernetes-release-notes/1.x/en/changelog.html#v1-10-0-migration-steps) with focus on the paragraph "Operators that make use of the following UDM Listener secrets variables" and act accordingly.
-
-### Post-upgrade to v1.6.0+
-
-#### Upstream contraint: Nubus' initialization of `univentionObjectIdentifier`
-
-**Target group:** All upgrades.
-
-We try to address this issue with the automated upgrades already, see [v1.6.0+ migrations-post](#v160-migrations-post) for reference. But it is best to ensure that the job `ums-udm-rest-api-1-update-univention-object-identifier` was triggered successfully. If that is not the case you might want to start the job manually, see [Nubus 1.10.0 "Migration steps" section](https://docs.software-univention.de/nubus-kubernetes-release-notes/1.x/en/changelog.html#v1-10-0-migration-steps) for reference.
-
-Once completed successfully all jobs from that naming scheme spawned by later deployments can be removed. We will ensure the job is not rolled out on updates with a later openDesk release.
 
 ## v1.4.0+
 
@@ -722,7 +709,10 @@ kubectl -n ${NAMESPACE} delete pvc ox-connector-ox-contexts-ox-connector-0
 
 ### v1.6.0+ migrations-post
 
-- Triggering of the `ldapUpdateUniventionObjectIdentifier` job to fill the attribute `univentionObjectIdentifier` on existing objects. Please read [the products upstream documentation for reference](https://docs.software-univention.de/nubus-kubernetes-release-notes/latest/en/changelog.html#v1-10-0-migration-steps).
+Restarting the StatefulSet `ums-provisioning-nats` due to a workaround applied on the NATS secrets, see the "Notes" segment of the ["Password seed" heading in getting-started.md](./docs/getting-started.md#password-seed)
+
+> **Note**<br>
+> This should avoid some Pods failing in authenticating with NATS which will result in error messages like thi: `wait-for-nats Unavailable, waiting 2 seconds. Error: nats: 'Authorization Violation'
 
 ## v1.2.0+ (automated)
 
