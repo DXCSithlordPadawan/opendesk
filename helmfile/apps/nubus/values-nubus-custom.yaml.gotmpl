@@ -4,18 +4,20 @@
 nubusUmcServer:
   probes:
     liveness: &probe
+      periodSeconds: 600  # every 10 minutes
+      failureThreshold: 1 # trigger restart after the first probe failure
       tcpSocket: ~
-      httpGet:
-        path: /univention/management/
-        port: 443
-        scheme: HTTPS
-      initialDelaySeconds: 10
-      periodSeconds: 30
-      timeoutSeconds: 5
-      failureThreshold: 3
-    readiness:
+      exec:
+        command:
+          - "python3"
+          - "-c"
+          - |
+            import requests
+            data = {"options": {"username": "b1-pw-test", "method": "email" }}
+            requests.post("http://localhost:8090/command/passwordreset/send_token", json=data).raise_for_status()
+    startup:
       <<: *probe
-      initialDelaySeconds: 5
-      periodSeconds: 15
-      timeoutSeconds: 5
-      failureThreshold: 2
+      initialDelaySeconds: 30
+      periodSeconds: 30
+      failureThreshold: 5
+      successThreshold: 1
