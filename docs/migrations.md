@@ -798,10 +798,10 @@ kubectl -n ${NAMESPACE} delete pvc ox-connector-ox-contexts-ox-connector-0
 
 ### v1.6.0+ migrations-post
 
-Restarting the StatefulSet `ums-provisioning-nats` due to a workaround applied on the NATS secrets, see the "Notes" segment of the ["Password seed" heading in getting-started.md](./docs/getting-started.md#password-seed)
+Restarting the StatefulSets `ums-provisioning-nats` and `ox-connector` due to a workaround applied on the NATS secrets, see the "Notes" segment of the ["Password seed" heading in getting-started.md](./docs/getting-started.md#password-seed)
 
 > **Note**<br>
-> This should avoid some Pods failing in authenticating with NATS which will result in error messages like thi: `wait-for-nats Unavailable, waiting 2 seconds. Error: nats: 'Authorization Violation'
+> This change aims to prevent authentication failures with NATS in some Pods, which can lead to errors such as: `wait-for-nats Unavailable, waiting 2 seconds. Error: nats: 'Authorization Violation'`.
 
 ## v1.2.0+ (automated)
 
