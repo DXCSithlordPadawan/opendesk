@@ -51,6 +51,18 @@ configuration:
         value: {{ .Values.databases.nextcloud.password | quote }}
         {{- end }}
   trustedProxy: {{ join " " .Values.cluster.networking.cidr | quote }}
+  # Nextcloud connection
+  # FIXME: Dynamically get the service name of the `opendesk-nextcloud-aio` chart
+  # IDEA: helmfile > service-names.yaml.gotmpl with service names (external/internal)
+  # So this is controller on a more "global" level
+  # TODO: Find a sensible default
+  nextcloudUrl: "http://opendesk-nextcloud-aio"
+  logging:
+    # Default value for logging is "error" we bump it to "info" for better information in logs
+    # NOTE: "trace", which includes "debug" might be too verbose
+    # https://docs.rs/env_logger/latest/env_logger/#enabling-logging
+    level: {{ if .Values.debug.enabled }}"debug"{{ else }}"info"{{ end }}
+
 containerSecurityContext:
   allowPrivilegeEscalation: false
   capabilities:
@@ -66,11 +78,6 @@ containerSecurityContext:
   runAsNonRoot: true
   seLinuxOptions:
     {{ .Values.seLinuxOptions.nextcloud | toYaml | nindent 6 }}
-logging:
-  # Default value for logging is "error" we bump it to "info" for better information in logs
-  # "trace" is the most verbose value and includes "debug"
-  # https://docs.rs/env_logger/latest/env_logger/#enabling-logging
-  level: {{ if .Values.debug.enabled }}"trace"{{ else }}"info"{{ end }}
 # {{- if .Values.certificate.selfSigned }}
 # extraEnvVars:
 #   - name: "FS_IMPORT_CA_CERTIFICATES"
