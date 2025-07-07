@@ -25,14 +25,26 @@ config:
     admin:
       username:
         value: {{ .Values.secrets.openproject.apiAdminUsername | quote }}
+        secret:
+          name: {{ .Values.externalSecrets.openproject.apiAdminUsername.name | quote }}
+          key: {{ .Values.externalSecrets.openproject.apiAdminUsername.key | quote }}
       password:
         value: {{ .Values.secrets.openproject.apiAdminPassword | quote }}
+        secret:
+          name: {{ .Values.externalSecrets.openproject.apiAdminPassword.name | quote }}
+          key: {{ .Values.externalSecrets.openproject.apiAdminPassword.key | quote }}
   nextcloud:
     admin:
       username:
         value: "nextcloud"
+        secret:
+          name: {{ .Values.externalSecrets.nextcloud.adminUsername.name | quote }}
+          key: {{ .Values.externalSecrets.nextcloud.adminUsername.key | quote }}
       password:
         value: {{ .Values.secrets.nextcloud.adminPassword | quote }}
+        secret:
+          name: {{ .Values.externalSecrets.nextcloud.adminPassword.name | quote }}
+          key: {{ .Values.externalSecrets.nextcloud.adminPassword.key | quote }}
 
 containerSecurityContext:
   allowPrivilegeEscalation: false
