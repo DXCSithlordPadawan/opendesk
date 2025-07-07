@@ -118,20 +118,22 @@ annotations:
     additional: ~
     pod: ~
     serviceAccount: ~
-  notes:
-    ingressAdmin: ~
-    ingressCollaborationWS: ~
-    ingressCollaborationAPI: ~
-    ingressMedia: ~
-    serviceMedia: ~
   notesBackend:
+    createUserJob: ~
+    ingress:
+      "nginx.org/proxy-body-size": "100M"
+    ingressAdmin: ~
     migrateJob: ~
     pod: ~
     service: ~
   notesFrontend:
+    ingressMedia: ~
     pod: ~
     service: ~
+    serviceMedia: ~
   notesYProvider:
+    ingressCollaborationAPI: ~
+    ingressCollaborationWS: ~
     pod: ~
     service: ~
   nubus:
