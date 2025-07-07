@@ -19,6 +19,9 @@ backend:
     tag: {{ .Values.images.notesBackend.tag | quote }}
   ingress:
     annotations:
+      nginx.ingress.kubernetes.io/proxy-body-size: "{{ .Values.ingress.parameters.bodySize.notes }}"
+      nginx.ingress.kubernetes.io/proxy-read-timeout: "{{ .Values.ingress.parameters.bodyTimeout.notes }}"
+      nginx.ingress.kubernetes.io/proxy-send-timeout: "{{ .Values.ingress.parameters.bodyTimeout.notes }}"
       {{ .Values.annotations.notesBackend.ingress | toYaml | nindent 6 }}
   ingressAdmin:
     enabled: true
