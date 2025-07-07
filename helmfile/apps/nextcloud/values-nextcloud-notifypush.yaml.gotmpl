@@ -78,24 +78,22 @@ containerSecurityContext:
   runAsNonRoot: true
   seLinuxOptions:
     {{ .Values.seLinuxOptions.nextcloud | toYaml | nindent 6 }}
-# {{- if .Values.certificate.selfSigned }}
-# extraEnvVars:
-#   - name: "FS_IMPORT_CA_CERTIFICATES"
-#     value: "true"
-# {{- end }}
-# {{- if .Values.certificate.selfSigned }}
-# extraVolumes:
-#   - name: "trusted-cert-secret-volume"
-#     secret:
-#       secretName: "opendesk-certificates-ca-tls"
-#       items:
-#         - key: "ca.crt"
-#           path: "ca-certificates.crt"
-# extraVolumeMounts:
-#   - name: "trusted-cert-secret-volume"
-#     mountPath: "/etc/ssl/certs/ca-certificates.crt"
-#     subPath: "ca-certificates.crt"
-# {{- end }}
+{{- if .Values.certificate.selfSigned }}
+extraEnvVars:
+  - name: "FS_ENV_CA_CERTIFICATE_PATH"
+    value: "/etc/ssl/certs/ca-certificates.crt"
+extraVolumes:
+  - name: "trusted-cert-secret-volume"
+    secret:
+      secretName: "opendesk-certificates-ca-tls"
+      items:
+        - key: "ca.crt"
+          path: "ca-certificates.crt"
+extraVolumeMounts:
+  - name: "trusted-cert-secret-volume"
+    mountPath: "/etc/ssl/certs/ca-certificates.crt"
+    subPath: "ca-certificates.crt"
+{{- end }}
 image:
   registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nextcloud.registry | quote }}
   repository: {{ .Values.images.nextcloud.repository | quote }}
