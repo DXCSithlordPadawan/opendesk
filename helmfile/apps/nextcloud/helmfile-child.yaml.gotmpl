@@ -55,6 +55,9 @@ releases:
     version: "{{ .Values.charts.nextcloudNotifyPush.version }}"
     values:
       - "values-nextcloud-notifypush.yaml.gotmpl"
+      {{- if eq (env "OPENDESK_ENTERPRISE") "true" }}
+      - "values-nextcloud-notifypush-ee.yaml.gotmpl"
+      {{- end }}
       {{- range .Values.customization.release.opendeskNextcloudNotifyPush }}
       - {{ . }}
       {{- end }}
