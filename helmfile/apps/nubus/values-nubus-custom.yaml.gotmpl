@@ -19,3 +19,8 @@ nubusUmcServer:
       periodSeconds: 15
       timeoutSeconds: 5
       failureThreshold: 2
+    startup:
+      <<: *probe
+      # allow startup to take up to 5 minutes
+      periodSeconds: 10
+      failureThreshold: 30
