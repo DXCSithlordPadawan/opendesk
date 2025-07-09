@@ -3,30 +3,21 @@
 # SPDX-License-Identifier: Apache-2.0
 nubusUmcServer:
   probes:
-#    liveness: &probe
-#      tcpSocket: ~
-#      httpGet:
-#        path: /univention/management/
-#        port: 443
-#        scheme: HTTPS
-#      initialDelaySeconds: 10
-#      periodSeconds: 30
-#      timeoutSeconds: 5
-#      failureThreshold: 3
+    liveness:
+      tcpSocket: ~
+      httpGet:
+        path: /univention/management/
+        port: http
+      initialDelaySeconds: 10
+      periodSeconds: 30
+      timeoutSeconds: 5
+      failureThreshold: 3
     readiness:
       tcpSocket: ~
       httpGet:
-        path: /management/
+        path: /univention/management/
         port: http
       initialDelaySeconds: 5
       periodSeconds: 15
       timeoutSeconds: 5
       failureThreshold: 2
-#    startup:
-#      # use a simpler probe for startup and allow it to take up to 5 minutes
-#      tcpSocket:
-#        port: http
-#      initialDelaySeconds: 10
-#      periodSeconds: 10
-#      failureThreshold: 30
-#      successThreshold: 1
