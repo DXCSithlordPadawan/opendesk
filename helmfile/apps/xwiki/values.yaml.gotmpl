@@ -46,17 +46,12 @@ externalDB:
   user: {{ .Values.databases.xwiki.username | quote }}
   host: {{ printf "%s:%d" .Values.databases.xwiki.host .Values.databases.xwiki.port | quote }}
   customKeyRef:
-    {{- if or (.Values.externalSecrets.mariadb.rootPassword.name) (.Values.externalSecrets.postgresql.xwikiUser.name) }}
+    {{- if .Values.externalSecrets.databases.xwiki.password.name }}
     enabled: true
+    name: {{ .Values.externalSecrets.databases.xwiki.password.name | quote }}
+    key: {{ .Values.externalSecrets.databases.xwiki.password.key | quote }}
     {{- else }}
     enabled: false
-    {{- end }}
-    {{- if eq .Values.databases.xwiki.type "mariadb" }}
-    name: {{ .Values.externalSecrets.mariadb.rootPassword.name | quote }}
-    key: {{ .Values.externalSecrets.mariadb.rootPassword.key | quote }}
-    {{- else }}
-    name: {{ .Values.externalSecrets.postgresql.xwikiUser.name | quote }}
-    key: {{ .Values.externalSecrets.postgresql.xwikiUser.key | quote }}
     {{- end }}
 
 securityContext:
