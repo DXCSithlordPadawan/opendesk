@@ -111,17 +111,14 @@ configuration:
       password:
         {{- if or (eq .Values.databases.nextcloud.type "mariadb") (eq .Values.databases.nextcloud.type "mysql") }}
         value: {{ .Values.databases.nextcloud.password | default .Values.secrets.mariadb.nextcloudUser | quote }}
-        secret:
-          name: {{ .Values.externalSecrets.mariadb.nextcloudUser.name | quote }}
-          key: {{ .Values.externalSecrets.mariadb.nextcloudUser.key | quote }}
         {{- else if or (eq .Values.databases.nextcloud.type "postgresql") (eq .Values.databases.nextcloud.type "psql") }}
         value: {{ .Values.databases.nextcloud.password | default .Values.secrets.postgresql.nextcloudUser | quote }}
-        secret:
-          name: {{ .Values.externalSecrets.postgresql.nextcloudUser.name | quote }}
-          key: {{ .Values.externalSecrets.postgresql.nextcloudUser.key | quote }}
         {{- else }}
         value: {{ .Values.databases.nextcloud.password | quote }}
         {{- end }}
+        secret:
+          name: {{ .Values.externalSecrets.databases.nextcloud.password.name | quote }}
+          key: {{ .Values.externalSecrets.databases.nextcloud.password.key | quote }}
 
   ldap:
     base: {{ .Values.ldap.baseDn | quote }}
