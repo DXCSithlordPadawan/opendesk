@@ -16,9 +16,8 @@ nubusUmcServer:
     readiness:
       tcpSocket: ~
       httpGet:
-        path: /univention/management/
-        port: 443
-        scheme: HTTPS
+        path: /management/
+        port: http
       initialDelaySeconds: 5
       periodSeconds: 15
       timeoutSeconds: 5
