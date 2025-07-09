@@ -16,6 +16,7 @@ SPDX-License-Identifier: Apache-2.0
       * [Helmfile new secret: `secrets.minio.openxchangeUser`](#helmfile-new-secret-secretsminioopenxchangeuser)
       * [Helmfile new object storage: `objectstores.openxchange.*`](#helmfile-new-object-storage-objectstoresopenxchange)
       * [OX App Suite fix-up: Using S3 as storage for non mail attachments (pre-upgrade)](#ox-app-suite-fix-up-using-s3-as-storage-for-non-mail-attachments-pre-upgrade)
+      * [Notes upgrade: Uninstall old chart first](#notes-uninstall-old-chart)
     * [Post-upgrade to v1.6.0+](#post-upgrade-to-v160)
       * [OX App Suite fix-up: Using S3 as storage for non mail attachments (post-upgrade)](#ox-app-suite-fix-up-using-s3-as-storage-for-non-mail-attachments-post-upgrade)
   * [v1.4.0+](#v140)
@@ -171,6 +172,14 @@ kubectl cp -n ${NAMESPACE} open-xchange-core-mw-default-0:/opt/open-xchange/ox-f
 ```
 2. Run the upgrade.
 3. Continue with the [related post-upgrade steps](#ox-app-suite-fix-up-using-s3-as-storage-for-non-mail-attachments-post-upgrade)
+
+#### Notes: Uninstall old chart
+
+Before upgrading to the new Notes chart, you have to manually uninstall the old chart:
+
+```shell
+helm uninstall -n <your_namespace> impress
+```
 
 ### Post-upgrade to v1.6.0+
 
