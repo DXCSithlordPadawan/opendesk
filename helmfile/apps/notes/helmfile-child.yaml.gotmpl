@@ -2,6 +2,16 @@
 # SPDX-License-Identifier: Apache-2.0
 ---
 repositories:
+  # Notes customization
+  # Source: https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-notes-config
+  - name: "notes-customization-repo"
+    keyring: "../../files/gpg-pubkeys/opencode.gpg"
+    verify: {{ .Values.charts.notesCustomization.verify }}
+    username: {{ env "OD_PRIVATE_REGISTRY_USERNAME" | quote }}
+    password: {{ env "OD_PRIVATE_REGISTRY_PASSWORD" | quote }}
+    oci: true
+    url: "{{ coalesce .Values.repositories.helm.registryOpencodeDe .Values.global.helmRegistry | default .Values.charts.notesCustomization.registry }}/{{ .Values.charts.notesCustomization.repository }}"
+
   # Notes
   # Source: https://github.com/numerique-gouv/impress
   - name: "notes-repo"
@@ -13,6 +23,17 @@ repositories:
     url: "{{ coalesce .Values.repositories.helm.registryOpencodeDe .Values.global.helmRegistry | default .Values.charts.notes.registry }}/{{ .Values.charts.notes.repository }}"
 
 releases:
+  - name: "notes-customization"
+    chart: "notes-customization-repo/{{ .Values.charts.notesCustomization.name }}"
+    version: "{{ .Values.charts.notesCustomization.version }}"
+    wait: true
+    values:
+      - "values.yaml.gotmpl"
+      {{- range .Values.customization.release.notesCustomization }}
+      - {{ . }}
+      {{- end }}
+    installed: {{ .Values.apps.notes.enabled }}
+    timeout: 1800
   - name: "impress"
     chart: "notes-repo/{{ .Values.charts.notes.name }}"
     version: "{{ .Values.charts.notes.version }}"
