@@ -4,7 +4,7 @@
 monitoring:
   prometheus:
     serviceMonitors:
-      enabled: false
+      enabled: true
       labels:
         release: "kube-prometheus-stack"
     podMonitors:
@@ -16,6 +16,11 @@ monitoring:
       annotations: {}
       labels:
         release: "kube-prometheus-stack"
+
+    # toggles for deploying additional prometheus exporters as part of openDesk
+    exporters:
+      # whether a prometheus-nats-exporter should be deployed to allow monitoring of the internal nats server
+      nats: true
 
   grafana:
     dashboards:
