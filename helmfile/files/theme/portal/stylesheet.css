@@ -65,12 +65,12 @@
   --font-color-warning-light: #ffeeca;
   --font-color-success: #92d625;
   --font-color-success-light: #ebffca;
-  --button-primary-bgc: #571EFA;
-  --button-primary-bgc-hover: #1b1d18;
-  --button-primary-bgc-active: rgba(79, 114, 24, 1);
+  --button-primary-bgc: #c2aefb;
+  --button-primary-bgc-hover: #ffffff;
+  --button-primary-bgc-active: rgba(80, 80, 77, 1);
   --button-primary-bgc-disabled: #5f5f5c;
-  --button-bgc: var(--color-opendesk-secondary);
-  --button-bgc-hover: #575755;
+  --button-bgc: #c2aefb;
+  --button-bgc-hover: #ffffff;
   --button-bgc-active: rgba(80, 80, 77, 1);
   --button-bgc-disabled: #5f5f5c;
   --button-text-bgc: transparent;
