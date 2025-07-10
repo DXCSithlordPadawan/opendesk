@@ -281,5 +281,18 @@ backend:
   service:
     annotations:
       {{ .Values.annotations.notesBackend.service | toYaml | nindent 6 }}
+  
+  extraVolumes:
+    - name: "notes-customization-theme"
+      configMap:
+        name: "notes-customization"
+        items:
+          - key: theme.json
+            path: default.json
 
+  extraVolumeMounts:
+    - name: "notes-customization-theme"
+      mountPath: "/app/impress/configuration/theme/default.json"
+      subPath: "default.json"
+      readOnly: true
 ...
