@@ -71,6 +71,9 @@ selfSigned:
       enabled: true
       password:
         value: {{ .Values.secrets.certificates.password | quote }}
+        secret:
+          name: {{ .Values.externalSecrets.certificates.password.name | quote }}
+          key: {{ .Values.externalSecrets.certificates.password.key | quote }}
 
 wildcard: {{ .Values.certificate.wildcard }}
 ...
