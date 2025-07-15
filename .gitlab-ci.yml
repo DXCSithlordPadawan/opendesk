@@ -17,7 +17,7 @@ include:
   - local: "/.gitlab/lint/lint-reuse.yml"
   - project: "${PROJECT_PATH_CUSTOM_ENVIRONMENT_CONFIG}"
     file: "gitlab/environments.yaml"
-    ref: "main"
+    ref: "gaberb1/ci-od-customization"
   - local: "/.gitlab/lint/lint-opendesk.yml"
     rules:
       - if: >
