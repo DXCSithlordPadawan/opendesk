@@ -292,9 +292,16 @@ db-cleanup:
           exit 1
           ;;
       esac
-    # Gather all files that contain the "database:" keyword
-    # Because of the fact that default < dev, this behaves like the statement before (overwrite)
-    - "export FILES=$(grep -r \"databases:\" \"${CI_PROJECT_DIR}/helmfile/environments/\" | awk -F ':' '{print $1}')"
+    # First: Gather all files that contain the "database:" keyword in the default environment
+    - |
+      export FILES="$(grep -r 'databases:' "${CI_PROJECT_DIR}/helmfile/environments/default" |
+                      awk -F ':' '{print $1}')"
+    # Second: Gather all files that contain the "database:" keyword in the dev environment
+    # where the adjustments from opendesk-env are placed
+    - |
+      export FILES="${FILES} $(grep -r 'databases:' "${CI_PROJECT_DIR}/helmfile/environments/dev" |
+                               awk -F ':' '{print $1}')"
+    - echo "${FILES[@]}"
     # Cleanup MariaDB
     - "export MARIADB_HOST=\"\""
     - "export MARIADB_PORT=\"\""
