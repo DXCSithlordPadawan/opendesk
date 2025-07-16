@@ -49,7 +49,7 @@ oxConnector:
   oxMasterAdmin: "admin"
   oxMasterPassword: {{ .Values.secrets.oxAppSuite.adminPassword | quote }}
   oxSmtpServer: "smtp://127.0.0.1:587"
-  oxSoapServer: "https://{{ .Values.global.hosts.openxchange }}.{{ .Values.global.domain }}"
+  oxSoapServer: {{ if .Values.technical.groupware.provisioning.dedicatedInternalPod }}"http://open-xchange-core-mw-admin"{{ else }}"https://{{ .Values.global.hosts.openxchange }}.{{ .Values.global.domain }}"{{ end }}
 
 provisioningApi:
   connection:
