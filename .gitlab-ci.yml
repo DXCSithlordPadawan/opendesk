@@ -301,7 +301,7 @@ db-cleanup:
     - |
       export FILES="${FILES} $(grep -r 'databases:' "${CI_PROJECT_DIR}/helmfile/environments/dev" |
                                awk -F ':' '{print $1}')"
-    - echo "${FILES[@]}"
+    - "echo \"${FILES[@]}\""
     # Cleanup MariaDB
     - "export MARIADB_HOST=\"\""
     - "export MARIADB_PORT=\"\""
