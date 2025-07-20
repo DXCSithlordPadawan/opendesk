@@ -386,7 +386,7 @@ db-cleanup:
             echo "[psql] [${ENV_DATABASE}] DROP OWNED BY ${PGUSER} in ${POSTGRES_DATABASE} on ${PGHOST}"
             psql -c "DROP OWNED BY ${PGUSER}" || true;
             ;;
-          *)
+          "RUN")
             # Usually, e.g. in "RUN" cluster, databases can simply be dropped and recreated
             echo "[psql] [${ENV_DATABASE}] DROP ${POSTGRES_DATABASE} on ${PGHOST}"
             psql -c "DROP DATABASE ${POSTGRES_DATABASE}" || true;
@@ -398,6 +398,9 @@ db-cleanup:
             psql -c "ALTER DATABASE \"${POSTGRES_DATABASE}\" OWNER TO \"${PGUSER}\"";
             psql -c "GRANT ALL PRIVILEGES ON DATABASE \"${POSTGRES_DATABASE}\" TO \"${PGUSER}\"";
             ;;
+          *)
+            echo "Unsupported FLUSH_EXTERNAL_SERVICES_TYPE: ${$FLUSH_EXTERNAL_SERVICES_TYPE}"
+            return 1
         esac
       done;
     # Cleanup Objectstore
