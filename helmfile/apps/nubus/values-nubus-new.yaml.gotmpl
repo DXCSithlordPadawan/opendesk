@@ -1,0 +1,23 @@
+# Enable metrics exposition
+# https://www.keycloak.org/observability/configuration-metrics
+# https://www.keycloak.org/observability/event-metrics
+keycloak:
+  keycloak:
+    features:
+      enabled:
+        - "admin-fine-grained-authz"   # default value
+        - "token-exchange"             # default value
+        - "user-event-metrics"         # added by us
+  extraEnvVars:
+    - name: KC_EVENT_METRICS_USER_ENABLED
+      value: "true"
+    - name: KC_HTTP_METRICS_HISTOGRAMS_ENABLED
+      value: "true"
+    - name: KC_EVENT_METRICS_USER_TAGS
+      value: "realm,clientId"
+  service:
+    ports:
+      mgmt:
+        port: 9000
+        containerPort: 9000
+        protocol: "TCP"
