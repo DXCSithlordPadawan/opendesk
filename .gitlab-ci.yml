@@ -377,7 +377,7 @@ db-cleanup:
           "STACKIT")
             # In case of STACKIT resources the db content should just be dropped
             echo "[psql] [${ENV_DATABASE}] DROP OWNED BY ${PGUSER} in ${POSTGRES_DATABASE} on ${PGHOST}"
-            psql -c "DROP OWNED BY ${PGUSER}" || true;
+            psql -c "DROP OWNED BY ${PGUSER};" || true;
             ;;
           *)
             # Usually, e.g. in "RUN" cluster, databases can simply be dropped and recreated
