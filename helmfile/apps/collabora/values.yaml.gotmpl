@@ -35,7 +35,8 @@ collabora:
     {{- end }}
   username: "collabora-internal-admin"
   password: {{ .Values.secrets.collabora.adminPassword | quote }}
-
+# wss://{{ .Values.global.hosts.collabora }}.{{ .Values.global.domain }}/controller/ws
+# ws://ingress-nginx-controller.ingress-nginx.svc.{{ .Values.cluster.networking.domain }}/controller/ws
 fullnameOverride: "collabora"
 
 image:
@@ -52,6 +53,8 @@ ingress:
   annotations:
     {{- if .Values.apps.collaboraController.enabled }}
     nginx.ingress.kubernetes.io/upstream-hash-by: "$arg_RouteToken"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
     {{- else }}
     nginx.ingress.kubernetes.io/upstream-hash-by: "$arg_WOPISrc"
     {{- end }}
