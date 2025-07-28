@@ -3,7 +3,7 @@
 ---
 controller:
   enableHashmapParallelization: true
-  ingressUrl: "https://{{ .Values.global.hosts.collabora }}.{{ .Values.global.domain }}"
+  ingressUrl: "http://ingress-nginx-controller.ingress-nginx.svc.{{ .Values.cluster.networking.domain }}"
   namespacedRole: true
   # CoolController uses `app.kubernetes.io/name` label to find deployment resource
   # openDesk uses `fullnameOverride` in Collabora Deployment that updates `metadata.name` not the `app.kubernetes.io/name`
@@ -32,13 +32,21 @@ imagePullSecrets:
 ingress:
   enabled: {{ .Values.ingress.enabled }}
   annotations:
-    {{ .Values.annotations.coco.ingress | toYaml | nindent 4 }}
+    {{- with .Values.annotations.coco.ingress }}
+    {{ . | toYaml | nindent 4 }}
+    {{- end }}
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
   className: {{ .Values.ingress.ingressClassName | quote }}
   hosts:
     - host: "{{ .Values.global.hosts.collabora }}.{{ .Values.global.domain }}"
       paths:
         - path: "/controller"
           pathType: "Prefix"
+    - host: {{ printf "ingress-nginx-controller.ingress-nginx.svc.%s" .Values.cluster.networking.domain | quote }}
+      paths:
+        - path: /controller/ws
+          pathType: Exact
   tls:
     - secretName: {{ .Values.ingress.tls.secretName | quote }}
       hosts:
