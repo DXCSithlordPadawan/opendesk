@@ -530,6 +530,9 @@ config:
           backchannel.logout.session.required: true
           backchannel.logout.revoke.offline.tokens: true
           backchannel.logout.url: "https://{{ .Values.global.hosts.intercomService }}.{{ .Values.global.domain }}/backchannel-logout"
+          standard.token.exchange.enabled: true
+          use.refresh.tokens: true
+          standard.token.exchange.enableRefreshRequestedTokenType: "SAME_SESSION"
         protocolMappers:
           - name: "intercom-audience"
             protocol: "openid-connect"
