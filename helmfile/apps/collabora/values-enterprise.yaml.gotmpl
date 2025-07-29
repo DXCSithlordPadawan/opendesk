@@ -10,4 +10,14 @@ autoscaling:
   targetMemoryUtilizationPercentage: {{ .Values.enterpriseFeatures.collabora.autoscaling.targetMemoryUtilizationPercentage }}
   targetCPUUtilizationPercentage: {{ .Values.enterpriseFeatures.collabora.autoscaling.targetCPUUtilizationPercentage }}
   scaleDownDisabled: {{ .Values.enterpriseFeatures.collabora.autoscaling.scaleDownDisabled }}
+#ingress:
+#  hosts:
+#    - host: "{{ .Values.global.hosts.collabora }}.{{ .Values.global.domain }}"
+#      paths:
+#        - path: "/"
+#          pathType: "Prefix"
+#    - host: {{ printf "ingress-nginx-controller.ingress-nginx.svc.%s" .Values.cluster.networking.domain | quote }}
+#      paths:
+#        - path: /hosting/capabilities
+#          pathType: Exact
 ...
