@@ -346,7 +346,7 @@ nubusPortalFrontend:
     seLinuxOptions:
       {{ .Values.seLinuxOptions.umsPortalFrontend | toYaml | nindent 6 }}
   image:
-    registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusPortalFrontend.registry | quote }}
+    registry: {{ .Values.images.nubusPortalFrontend.registry }}
     repository: {{ .Values.images.nubusPortalFrontend.repository }}
     tag: {{ .Values.images.nubusPortalFrontend.tag }}
   ingress:
@@ -709,6 +709,7 @@ nubusPortalServer:
       newsfeed: {{ and .Values.apps.xwiki.enabled .Values.functional.portal.newsfeed.enabled }}
       umc_session_refresh: true
       welcome_message: {{ .Values.functional.portal.welcomeMessage.enabled }}
+      api_me: true
     newsfeed:
       feedType: "xwiki"
       feedUrl:
