@@ -1546,6 +1546,7 @@ nubusKeycloakBootstrap:
     twoFactorAuthentication:
       enabled: true
       group: "2fa-users"
+      legacy: true
   config:
     debug:
       enabled: {{ .Values.debug.enabled }}
@@ -1564,7 +1565,7 @@ nubusKeycloakBootstrap:
     seLinuxOptions:
       {{ .Values.seLinuxOptions.umsKeycloakBootstrap | toYaml | nindent 6 }}
   image:
-    registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusKeycloakBootstrap.registry | quote }}
+    registry: {{ .Values.images.nubusKeycloakBootstrap.registry | quote }}
     repository: {{ .Values.images.nubusKeycloakBootstrap.repository }}
     tag: {{ .Values.images.nubusKeycloakBootstrap.tag }}
     # NOTE: The subchart does not yet fully support
