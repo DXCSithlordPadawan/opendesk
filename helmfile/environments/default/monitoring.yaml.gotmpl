@@ -17,12 +17,14 @@ monitoring:
       labels:
         release: "kube-prometheus-stack"
 
-    # toggles for deploying additional prometheus exporters as part of openDesk
+    # Prometheus exporter deployment toggles for openDesk
     exporters:
-      # general switch to enable all optional exporters
-      all: false
-      # overwrite for whether a prometheus-nats-exporter should be deployed to allow monitoring of the internal nats server
-      nats: ~
+      # Global switch for all optional exporters
+      global: false
+      # Per-exporter overrides (take precedence over "global")
+      overrides:
+        # prometheus-nats-exporter
+        nats: ~
 
   grafana:
     dashboards:

@@ -38,7 +38,7 @@ repositories:
     url: "{{ coalesce .Values.repositories.helm.registryOpencodeDe .Values.global.helmRegistry | default .Values.charts.nginxS3Gateway.registry }}/{{ .Values.charts.nginxS3Gateway.repository }}"
   # prometheus-nats-exporter chart
   - name: "prometheus-nats-exporter-repo"
-    keyring: "../../files/gpg-pubkeys/opencode.gpg"
+    # keyring: "no_verification"
     verify: {{ .Values.charts.prometheusNatsExporter.verify }}
     username: {{ env "OD_PRIVATE_REGISTRY_USERNAME" | quote }}
     password: {{ env "OD_PRIVATE_REGISTRY_PASSWORD" | quote }}
@@ -103,7 +103,7 @@ releases:
       {{- range .Values.customization.release.prometheusNatsExporter }}
       - {{ . }}
       {{- end }}
-    installed: {{ eq .Values.monitoring.prometheus.exporters.nats nil | ternary .Values.monitoring.prometheus.exporters.all .Values.monitoring.prometheus.exporters.nats }}
+    installed: {{ eq .Values.monitoring.prometheus.exporters.overrides.nats nil | ternary .Values.monitoring.prometheus.exporters.global .Values.monitoring.prometheus.exporters.overrides.nats }}
     timeout: 900
 
 commonLabels:
