@@ -44,9 +44,13 @@ persistence:
     nubusUdmListener:
       size: "1Gi"
       #storageClassName: ""
+    # This option was introduced with openDesk 1.7. For now we want to use the Helm charts default empty string
+    # to avoid issues during the upgrade modifying an existing PV.
+    # In a later openDesk release we will advise in the migrations.md to explicitly set this on existing deployments
+    # to the default storage class.
     oxConnector:
       size: "1Gi"
-      storageClassName: ~
+      #storageClassName: ~
     postfix:
       size: "1Gi"
       storageClassName: ~
