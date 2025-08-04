@@ -384,7 +384,7 @@ db-cleanup:
         case "$FLUSH_EXTERNAL_SERVICES_TYPE" in
           "STACKIT")
             # In case of STACKIT resources the db content should just be dropped
-            echo "[psql] [${ENV_DATABASE}] DROP OWNED BY ${PGUSER} in ${PGDATABASE} on ${PGHOST}"
+            echo "[psql] [${ENV_DATABASE}] DROP OWNED BY ${PGUSER} in ${PGDATABASE} on ${PGHOST}:${PGPORT}"
             psql -c "DROP OWNED BY ${PGUSER};" || true;
             ;;
           "RUN")
