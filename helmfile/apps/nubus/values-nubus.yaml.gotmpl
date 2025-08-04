@@ -113,6 +113,11 @@ global:
           token_validity_period: 172800
           blacklist:
             groups: __DELETE_KEY__
+          limit:
+            total:
+              day: {{ .Values.security.passwordResetLimits.day }}
+              hour: {{ .Values.security.passwordResetLimits.hour }}
+              minute: {{ .Values.security.passwordResetLimits.minute }}
 
 ingress:
   annotations:
@@ -257,6 +262,9 @@ keycloak:
   {{- end }}
 
 nubusGuardian:
+  enabled: false
+
+nubusTwofaHelpdesk:
   enabled: false
 
 nubusNotificationsApi:
@@ -1310,6 +1318,8 @@ nubusStackDataUms:
     portalLinkFeedback: {{ .Values.functional.portal.linkFeedback | quote }}
     oxDefaultContext: "1"
     oxContextHidden: true
+    oxSystemUserPassword: {{ .Values.secrets.nubus.ldapSearch.ox }}
+    portalOxLinkBase: {{ printf "https://%s.%s" .Values.global.hosts.openxchange .Values.global.domain }}
     ldapSearchUsers:
       {{- range $username, $password := .Values.secrets.nubus.ldapSearch }}
       - username: {{ printf "ldapsearch_%s" $username | quote }}
