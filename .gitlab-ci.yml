@@ -370,7 +370,7 @@ db-cleanup:
         for FILE in ${FILES[@]}; do
           if [ -f $FILE ]; then
             if [[ $(tail -n +1 $FILE | grep -v '{{' | yq '.databases.[env(ENV_DATABASE)]') != "null" ]]; then
-              PGDATABASE=$(tail -n +1 $FILE | grep -v '{{' | yq '.databases.[env(ENV_DATABASE)].name')
+              POSTGRES_DATABASE=$(tail -n +1 $FILE | grep -v '{{' | yq '.databases.[env(ENV_DATABASE)].name')
               PGUSER=$(tail -n +1 $FILE | grep -v '{{' | yq '.databases.[env(ENV_DATABASE)].username')
               PGPASSWORD=$(tail -n +1 $FILE | grep -v '{{' | yq '.databases.[env(ENV_DATABASE)].password')
               PGHOST=$(tail -n +1 $FILE | grep -v '{{' | yq '.databases.[env(ENV_DATABASE)].host')
@@ -384,20 +384,21 @@ db-cleanup:
         case "$FLUSH_EXTERNAL_SERVICES_TYPE" in
           "STACKIT")
             # In case of STACKIT resources the db content should just be dropped
-            echo "[psql] [${ENV_DATABASE}] DROP OWNED BY ${PGUSER} in ${PGDATABASE} on ${PGHOST}:${PGPORT}"
+            echo "[psql] [${ENV_DATABASE}] DROP OWNED BY ${PGUSER} in ${POSTGRES_DATABASE} on ${PGHOST}"
+            PGDATABASE=${POSTGRES_DATABASE} # env var PGDATABASE is interpreted by psql
             psql -c "DROP OWNED BY ${PGUSER};" || true;
             ;;
           "RUN")
             # Usually, e.g. in "RUN" cluster, databases can simply be dropped and recreated
-            echo "[psql] [${ENV_DATABASE}] DROP ${PGDATABASE} on ${PGHOST}"
-            psql -c "DROP DATABASE ${PGDATABASE}" || true;
+            echo "[psql] [${ENV_DATABASE}] DROP ${POSTGRES_DATABASE} on ${PGHOST}"
+            psql -c "DROP DATABASE ${POSTGRES_DATABASE}" || true;
             if [ "${PGPARAMS}" = "null" ]; then
-              psql -c "CREATE DATABASE \"${PGDATABASE}\";"
+              psql -c "CREATE DATABASE \"${POSTGRES_DATABASE}\";"
             else
-              psql -c "CREATE DATABASE \"${PGDATABASE}\" ${PGPARAMS};"
+              psql -c "CREATE DATABASE \"${POSTGRES_DATABASE}\" ${PGPARAMS};"
             fi;
-            psql -c "ALTER DATABASE \"${PGDATABASE}\" OWNER TO \"${PGUSER}\"";
-            psql -c "GRANT ALL PRIVILEGES ON DATABASE \"${PGDATABASE}\" TO \"${PGUSER}\"";
+            psql -c "ALTER DATABASE \"${POSTGRES_DATABASE}\" OWNER TO \"${PGUSER}\"";
+            psql -c "GRANT ALL PRIVILEGES ON DATABASE \"${POSTGRES_DATABASE}\" TO \"${PGUSER}\"";
             ;;
         esac
       done;
