@@ -302,6 +302,11 @@ jitsi:
   {{- end }}
 
 patchJVB:
+  {{- if index .Values "patchJVB" }}
+  {{- if index .Values.patchJVB "backoffLimit" }}
+  backoffLimit: {{ .Values.patchJVB.backoffLimit }}
+  {{- end }}
+  {{- end }}
   configuration:
     staticLoadbalancerIP: {{ .Values.cluster.networking.ingressGatewayIP | quote }}
     loadbalancerStatusField: {{ .Values.cluster.networking.loadBalancerStatusField | quote }}
