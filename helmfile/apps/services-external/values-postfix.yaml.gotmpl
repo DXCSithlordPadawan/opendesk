@@ -66,8 +66,14 @@ postfix:
     authentication:
       username:
         value: {{ .Values.smtp.username }}
+        existingSecret:
+          name: {{ .Values.externalSecrets.smtp.username.name | quote }}
+          key: {{ .Values.externalSecrets.smtp.username.key | quote }}
       password:
         value: {{ .Values.smtp.password }}
+        existingSecret:
+          name: {{ .Values.externalSecrets.smtp.password.name | quote }}
+          key: {{ .Values.externalSecrets.smtp.password.key | quote }}
   {{- end }}
   # Warning: This setting allows unauthenticated mail relay from relayNets!
   allowRelayNets: true
