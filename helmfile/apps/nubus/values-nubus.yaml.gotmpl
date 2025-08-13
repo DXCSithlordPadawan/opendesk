@@ -1129,12 +1129,6 @@ nubusProvisioning:
 nubusUdmListener:
   enabled: true
   # Temporary local liveness probe, should be removed once available in the upstream Nubus Helm chart
-  livenessProbe:
-    exec:
-      command:
-        - sh
-        - -c
-        - 'grep -E "^[13]$" /var/lib/univention-directory-listener/handlers/ldap_listener'
   containerSecurityContext:
     allowPrivilegeEscalation: false
     capabilities:
@@ -1150,9 +1144,9 @@ nubusUdmListener:
     seLinuxOptions:
       {{ .Values.seLinuxOptions.umsUdmListener | toYaml | nindent 6 }}
   image:
-    registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusProvisioningUdmListener.registry | quote }}
-    repository: {{ .Values.images.nubusProvisioningUdmListener.repository }}
-    tag: {{ .Values.images.nubusProvisioningUdmListener.tag }}
+    registry: artifacts.software-univention.de
+    repository: nubus-dev/images/provisioning-udm-listener
+    tag: 0.60.3-pre-mmeschter-stuck-provisioning@sha256:ef7daa5bc56adac7314e99dbed90eed93b0717b203cfceab51a98d5c6f3440a
   waitForDependency:
     image:
       registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusWaitForDependency.registry | quote }}
