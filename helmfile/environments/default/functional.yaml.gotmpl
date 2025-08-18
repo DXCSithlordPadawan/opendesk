@@ -152,6 +152,14 @@ functional:
       # - https://<.Values.global.hosts.openxchangeDav>.<.Values.global.domain>/carddav/[folderId]"
       # Can be switched off using the below feature toggle.
       enabled: true
+    # Quota rules for Dovecot
+    # Ref.: https://doc.dovecot.org/2.3/configuration_manual/quota/
+    quotaRules:
+      - "*:storage=1000M"
+      - "Trash:storage=+200M"
+      - "LAZY_EXPUNGE:ignore"
+    # -- quotaGrace allows message deliveries to exceed quota by this value
+    quotaGrace: "100M"
 
   migration:
     oxAppSuite:
