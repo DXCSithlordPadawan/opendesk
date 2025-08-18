@@ -44,4 +44,8 @@ dovecot:
     username: {{ .Values.objectstores.dovecot.username | quote }}
     password:
       value: {{ .Values.objectstores.dovecot.secretKey | default .Values.secrets.minio.dovecotUser | quote }}
+  quotaRules:
+    - "*:storage=1002M"
+    - "Trash:storage=+200M"
+    - "LAZY_EXPUNGE:ignore"
 ...
