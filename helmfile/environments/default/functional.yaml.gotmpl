@@ -152,6 +152,11 @@ functional:
       # - https://<.Values.global.hosts.openxchangeDav>.<.Values.global.domain>/carddav/[folderId]"
       # Can be switched off using the below feature toggle.
       enabled: true
+    quotaRules:
+      - "*:storage=1003M"
+      - "Trash:storage=+200M"
+      - "LAZY_EXPUNGE:ignore"
+    quotaGrace: "100M"
 
   migration:
     oxAppSuite:
