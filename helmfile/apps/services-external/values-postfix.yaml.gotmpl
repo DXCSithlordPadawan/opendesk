@@ -66,8 +66,14 @@ postfix:
     authentication:
       username:
         value: {{ .Values.smtp.username }}
+        existingSecret:
+          name: {{ .Values.externalSecrets.smtp.username.name | quote }}
+          key: {{ .Values.externalSecrets.smtp.username.key | quote }}
       password:
         value: {{ .Values.smtp.password }}
+        existingSecret:
+          name: {{ .Values.externalSecrets.smtp.password.name | quote }}
+          key: {{ .Values.externalSecrets.smtp.password.key | quote }}
   {{- end }}
   # Warning: This setting allows unauthenticated mail relay from relayNets!
   allowRelayNets: true
@@ -91,8 +97,14 @@ postfix:
     enabled: true
     username:
       value: "opendesk-system"
+      existingSecret:
+        name: {{ .Values.externalSecrets.postfix.opendeskSystemUsername.name | quote }}
+        key: {{ .Values.externalSecrets.postfix.opendeskSystemUsername.key | quote }}
     password:
       value: {{ .Values.secrets.postfix.opendeskSystemPassword | quote }}
+      existingSecret:
+        name: {{ .Values.externalSecrets.postfix.opendeskSystemPassword.name | quote }}
+        key: {{ .Values.externalSecrets.postfix.opendeskSystemPassword.key | quote }}
 
   {{- if .Values.antivirus.milter.host }}
   smtpdMilters: "inet:{{ .Values.antivirus.milter.host }}:{{ .Values.antivirus.milter.port }}"
