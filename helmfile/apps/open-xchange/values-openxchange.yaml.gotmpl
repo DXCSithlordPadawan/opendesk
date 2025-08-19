@@ -380,6 +380,7 @@ appsuite:
         {{- if .Values.functional.groupware.davSupport.enabled }}
         open-xchange-authentication-application-storage-rdb: "enabled"
         {{- end }}
+        open-xchange-mail-categories: "enabled"
     properties:
       com.openexchange.hostname: {{ printf "%s.%s" .Values.global.hosts.openxchange .Values.global.domain }}
       com.openexchange.UIWebPath: "/appsuite/"
@@ -465,6 +466,26 @@ appsuite:
       com.openexchange.capability.share_links: "false"
       com.openexchange.capability.invite_guests: "false"
       com.openexchange.capability.document_preview: "true"
+      # Mail Categories
+      com.openexchange.mail.categories: "true"
+      com.openexchange.mail.categories.general.name.de_DE: "Allgemein"
+      com.openexchange.mail.categories.identifiers: "predefined"
+      com.openexchange.mail.user.categories.identifiers: "uc1,uc2,uc3"
+      com.openexchange.mail.categories.predefined.flag: "$predefined"
+      com.openexchange.mail.categories.predefined.name.fallback: "Predefined"
+      com.openexchange.mail.categories.predefined.name.de_DE: "Vordefiniert"
+      com.openexchange.mail.categories.predefined.description: "Example of a predefined category"
+      com.openexchange.mail.categories.predefined.description.de_DE: "Beispiel einer vordefinierten Kategorie"
+      com.openexchange.mail.categories.predefined.icon: "briefcase"
+      com.openexchange.mail.categories.uc1.flag: "$uc1"
+      com.openexchange.mail.categories.uc1.name.fallback: "Your 1"
+      com.openexchange.mail.categories.uc1.name.de_DE: "Ihre 1"
+      com.openexchange.mail.categories.uc2.flag: "$uc2"
+      com.openexchange.mail.categories.uc2.name.fallback: "Your 2"
+      com.openexchange.mail.categories.uc2.name.de_DE: "Ihre 2"
+      com.openexchange.mail.categories.uc3.flag: "$uc3"
+      com.openexchange.mail.categories.uc3.name.fallback: "your 3"
+      com.openexchange.mail.categories.uc3.name.de_DE: "Ihre 3"
       # Secondary Accounts
       com.openexchange.mail.secondary.authType: "XOAUTH2"
       com.openexchange.mail.transport.secondary.authType: "xoauth2"
