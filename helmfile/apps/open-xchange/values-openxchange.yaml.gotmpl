@@ -365,6 +365,8 @@ appsuite:
         open-xchange-documents-templates: "disabled"
         # Required for the central contacts integration
         open-xchange-oauth-provider: "enabled"
+        # Required for push notifications from Dovecot
+        open-xchange-push-dovecot: "enabled"
         # Needed to set com.openexchange.hostname
         open-xchange-hostname-config-cascade: "enabled"
         # Enable s3 storage
@@ -545,6 +547,10 @@ appsuite:
         MASTER_ACCOUNT_OVERRIDE: "true"
       /opt/open-xchange/etc/AdminUser.properties:
         USERNAME_CHANGEABLE: "true"
+      /opt/open-xchange/etc/doveadm.properties:
+        com.openexchange.dovecot.doveadm.enabled: "true"
+        com.openexchange.dovecot.doveadm.endpoints: "http://dovecot:8080/doveadm/v1"
+        com.openexchange.dovecot.doveadm.apiSecret: {{ printf "X-Dovecot-API %s" (.Values.secrets.dovecot.doveadm | b64enc ) | quote }}
       /opt/open-xchange/etc/system.properties:
         SERVER_NAME: "oxserver"
       /opt/open-xchange/etc/ldapauth.properties:
