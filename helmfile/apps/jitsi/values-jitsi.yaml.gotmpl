@@ -302,9 +302,9 @@ jitsi:
   {{- end }}
 
 patchJVB:
-  {{- if index .Values "patchJVB" }}
-  {{- if index .Values.patchJVB "backoffLimit" }}
-  backoffLimit: {{ .Values.patchJVB.backoffLimit }}
+  {{- with .Values.patchJVB }}
+  {{- if hasKey . "backoffLimit" }}
+  backoffLimit: {{ .backoffLimit }}
   {{- end }}
   {{- end }}
   configuration:
