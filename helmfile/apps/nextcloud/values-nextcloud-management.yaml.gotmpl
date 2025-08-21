@@ -27,13 +27,13 @@ configuration:
     username:
       value: "nextcloud"
       secret:
-        name: {{ .Values.externalSecrets.nextcloud.adminUsername.name | quote }}
-        key: {{ .Values.externalSecrets.nextcloud.adminUsername.key | quote }}
+        name: {{ .Values.externalSecrets.nextcloud.admin.username.name | quote }}
+        key: {{ .Values.externalSecrets.nextcloud.admin.username.key | quote }}
     password:
       value: {{ .Values.secrets.nextcloud.adminPassword | quote }}
       secret:
-        name: {{ .Values.externalSecrets.nextcloud.adminPassword.name | quote }}
-        key: {{ .Values.externalSecrets.nextcloud.adminPassword.key | quote }}
+        name: {{ .Values.externalSecrets.nextcloud.admin.password.name | quote }}
+        key: {{ .Values.externalSecrets.nextcloud.admin.password.key | quote }}
 
   antivirus:
     {{- if .Values.antivirus.icap.host }}
@@ -54,13 +54,13 @@ configuration:
       username:
         value: {{ .Values.cache.nextcloud.username }}
         secret:
-          name: {{ .Values.externalSecrets.cache.nextcloudUsername.name | quote }}
-          key: {{ .Values.externalSecrets.cache.nextcloudUsername.key | quote }}
+          name: {{ .Values.externalSecrets.cache.nextcloud.username.name | quote }}
+          key: {{ .Values.externalSecrets.cache.nextcloud.username.key | quote }}
       password:
         value: {{ .Values.cache.nextcloud.password | default .Values.secrets.redis.password | quote }}
         secret:
-          name: {{ .Values.externalSecrets.cache.nextcloudPassword.name | quote }}
-          key: {{ .Values.externalSecrets.cache.nextcloudPassword.key | quote }}
+          name: {{ .Values.externalSecrets.cache.nextcloud.password.name | quote }}
+          key: {{ .Values.externalSecrets.cache.nextcloud.password.key | quote }}
     host: {{ .Values.cache.nextcloud.host | quote }}
     port: {{ .Values.cache.nextcloud.port | quote }}
     tls: {{ .Values.cache.nextcloud.tls }}
@@ -136,13 +136,13 @@ configuration:
       accessKey:
         value: {{ .Values.objectstores.nextcloud.username | quote }}
         secret:
-          name: {{ .Values.externalSecrets.objectstores.nextcloudAccessKey.name | quote }}
-          key: {{ .Values.externalSecrets.objectstores.nextcloudAccessKey.key | quote }}
+          name: {{ .Values.externalSecrets.objectstores.nextcloud.accessKey.name | quote }}
+          key: {{ .Values.externalSecrets.objectstores.nextcloud.accessKey.key | quote }}
       secretKey:
         value: {{ .Values.objectstores.nextcloud.secretKey | default .Values.secrets.minio.nextcloudUser | quote }}
         secret:
-          name: {{ .Values.externalSecrets.objectstores.nextcloudSecretKey.name | quote }}
-          key: {{ .Values.externalSecrets.objectstores.nextcloudSecretKey.key | quote }}
+          name: {{ .Values.externalSecrets.objectstores.nextcloud.secretKey.name | quote }}
+          key: {{ .Values.externalSecrets.objectstores.nextcloud.secretKey.key | quote }}
     bucket: {{ .Values.objectstores.nextcloud.bucket | quote }}
     host: {{ .Values.objectstores.nextcloud.endpoint | quote }}
     region: {{ .Values.objectstores.nextcloud.region | quote }}
@@ -157,8 +157,8 @@ configuration:
     password:
       value: {{ .Values.secrets.keycloak.clientSecret.ncoidc | quote }}
       secret:
-        name: {{ .Values.externalSecrets.keycloak.clientSecretNcoidc.name | quote }}
-        key: {{ .Values.externalSecrets.keycloak.clientSecretNcoidc.key | quote }}
+        name: {{ .Values.externalSecrets.keycloak.clientSecret.nextcloudOidc.name | quote }}
+        key: {{ .Values.externalSecrets.keycloak.clientSecret.nextcloudOidc.key | quote }}
 
   opendeskIntegration:
     centralNavigation:
