@@ -55,6 +55,13 @@ dovecot:
   sieve:
     notify:
       mailtoEnvelopeFrom: "orig_recipient"
+  pushNotification:
+    enabled: true
+    host: "open-xchange-core-mw-http-api"
+    username:
+      value: "oxlogin"
+    password:
+      value: {{ .Values.secrets.oxAppSuite.basicAuthPassword | quote }}
   submission:
     enabled: true
     ssl: "no"
