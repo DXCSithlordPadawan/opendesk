@@ -38,13 +38,13 @@ config:
       username:
         value: "nextcloud"
         secret:
-          name: {{ .Values.externalSecrets.nextcloud.adminUsername.name | quote }}
-          key: {{ .Values.externalSecrets.nextcloud.adminUsername.key | quote }}
+          name: {{ .Values.externalSecrets.nextcloud.admin.username.name | quote }}
+          key: {{ .Values.externalSecrets.nextcloud.admin.username.key | quote }}
       password:
         value: {{ .Values.secrets.nextcloud.adminPassword | quote }}
         secret:
-          name: {{ .Values.externalSecrets.nextcloud.adminPassword.name | quote }}
-          key: {{ .Values.externalSecrets.nextcloud.adminPassword.key | quote }}
+          name: {{ .Values.externalSecrets.nextcloud.admin.password.name | quote }}
+          key: {{ .Values.externalSecrets.nextcloud.admin.password.key | quote }}
 
 containerSecurityContext:
   allowPrivilegeEscalation: false
