@@ -11,6 +11,7 @@ This document covers how to utilise external secrets and special requirements.
 * [General](#general)
 * [Components](#components)
   * [Cassandra](#cassandra)
+  * [Keycloak](#keycloak)
   * [MinIO](#minio)
   * [XWiki](#xwiki)
 <!-- TOC -->
@@ -44,6 +45,17 @@ Cassandra is pre-populated with information regarding Dovecot with a `cql` scrip
 ```
 
 This has to be adapted into a secret that also holds a `cql` script and is named in `initDBSecret`.
+
+## Keycloak
+
+The Keycloak bootstrap chart exepcts a special format for the admin credentials. The following example shows the format with the openDesk default values:
+
+```yaml
+stringData:
+  admin.yaml: |
+    username: "kcadmin"
+    password: "{{ .Values.secrets.keycloak.adminPassword }}"
+```
 
 ## MinIO
 

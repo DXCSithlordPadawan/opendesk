@@ -92,6 +92,8 @@ config:
       values:
         username: "kcadmin"
         password: {{ .Values.secrets.keycloak.adminPassword | quote }}
+      secret:
+        name: {{ .Values.externalSecrets.keycloak.adminSecret | quote }}
     realm: {{ .Values.platform.realm | quote }}
     intraCluster:
       enabled: true

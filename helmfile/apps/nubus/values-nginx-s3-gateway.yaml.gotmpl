@@ -38,8 +38,14 @@ configuration:
   credentials:
     accessKey:
       value: {{ .Values.objectstores.nubus.username | quote }}
+      existingSecret:
+        name: {{ .Values.externalSecrets.objectstores.nubus.accessKey.name | quote }}
+        key: {{ .Values.externalSecrets.objectstores.nubus.accessKey.key | quote }}
     secretKey:
       value: {{ .Values.objectstores.nubus.secretKey | default .Values.secrets.minio.umsUser | quote }}
+      existingSecret:
+        name: {{ .Values.externalSecrets.objectstores.nubus.secretKey.name | quote }}
+        key: {{ .Values.externalSecrets.objectstores.nubus.secretKey.key | quote }}
 
 podAnnotations:
   {{ .Values.annotations.nubusNginxS3Gateway.pod | toYaml | nindent 2 }}
