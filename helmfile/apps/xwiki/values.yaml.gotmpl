@@ -7,10 +7,12 @@ commonAnnotations:
 
 image:
   {{- if eq .Values.databases.xwiki.type "mariadb" }}
-  name: "{{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.xwikiMariadb.registry }}/{{ .Values.images.xwikiMariadb.repository }}"
+  # TODO: name: "{{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.xwikiMariadb.registry }}/{{ .Values.images.xwikiMariadb.repository }}"
+  name: "{{ coalesce .Values.images.xwikiMariadb.registry }}/{{ .Values.images.xwikiMariadb.repository }}"
   tag: {{ .Values.images.xwikiMariadb.tag | quote }}
   {{- else if eq .Values.databases.xwiki.type "postgresql" }}
-  name: "{{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.xwikiPostgres.registry }}/{{ .Values.images.xwikiPostgres.repository }}"
+  # TODO: name: "{{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.xwikiPostgres.registry }}/{{ .Values.images.xwikiPostgres.repository }}"
+  name: "{{ coalesce .Values.images.xwikiPostgres.registry }}/{{ .Values.images.xwikiPostgres.repository }}"
   tag: {{ .Values.images.xwikiPostgres.tag | quote }}
   {{- else }}
   {{- fail "Unsupported value for .Values.databases.xwiki.type, supported values are 'mariadb' or 'postgresql'" }}
