@@ -200,25 +200,25 @@ nubusGuardian:
       username: {{ .Values.databases.umsGuardianManagementApi.username | quote }}
       database: {{ .Values.databases.umsGuardianManagementApi.name | quote }}
       existingSecret:
-        name: "ums-guardian-postgresql-opendesk-credentials"
+        name: {{ .Values.externalSecrets.databases.umsGuardianManagementApi.password.name | default "ums-guardian-postgresql-opendesk-credentials" | quote }}
         keyMapping:
-          password: "guardianDatabasePassword"
+          password: {{ .Values.externalSecrets.databases.umsGuardianManagementApi.password.key | default "guardianDatabasePassword" | quote }}
   provisioning:
     enabled: false
     config:
       nubusBaseUrl: {{ printf "https://%s.%s" .Values.global.hosts.nubus .Values.global.domain }}
       keycloak:
         credentialSecret:
-          name: "ums-opendesk-keycloak-credentials"
-          key: "admin_password"
+          name: {{ .Values.externalSecrets.keycloak.adminPassword.name | default "ums-opendesk-keycloak-credentials" | quote }}
+          key: {{ .Values.externalSecrets.keycloak.adminPassword.key | default "admin_password" | quote }}
       realm: {{ .Values.platform.realm | quote }}
       username: "kcadmin"
     keycloak:
       auth:
         existingSecret:
-          name: "ums-opendesk-guardian-client-secret"
-          keyMapping:
-            password: "managementApiClientSecret"
+        name: {{ .Values.externalSecrets.keycloak.clientSecret.guardian.name | default "ums-opendesk-guardian-client-secret" | quote }}
+        keyMapping:
+          password: {{ .Values.externalSecrets.keycloak.clientSecret.guardian.key | default "managementApiClientSecret" | quote }}
       connection:
         host: "{{ .Values.global.hosts.keycloak }}.{{ .Values.global.domain }}"
         baseUrl: "http://ums-keycloak:8080"
