@@ -49,7 +49,7 @@ This has to be adapted into a secret that also holds a `cql` script and is named
 
 ## Keycloak
 
-The Keycloak bootstrap chart exepcts a special format for the admin credentials. The following example shows the format with the openDesk default values:
+The Keycloak bootstrap chart expects a special format for the admin credentials. The following example shows the format with the openDesk default values:
 
 ```yaml
 stringData:
@@ -57,6 +57,15 @@ stringData:
     username: "kcadmin"
     password: "{{ .Values.secrets.keycloak.adminPassword }}"
 ```
+
+The secret `openxchangeConnector.provisioningApiPassword` has to provide a JSON file. The value `.Values.secrets.oxConnector.provisioningApiPassword` is taken from the default openDesk install without external secrets and has to be replaced by some secret value. The following format is expected:
+
+```yaml
+    stringData:
+      ox-connector.json: "{ \"name\": \"ox-connector\", \"realms_topics\": [{\"realm\": \"udm\", \"topic\": \"oxmail/oxcontext\"}, {\"realm\": \"udm\", \"topic\": \"oxmail/accessprofile\"}, {\"realm\": \"udm\", \"topic\": \"users/user\"}, {\"realm\": \"udm\", \"topic\": \"oxresources/oxresources\"}, {\"realm\": \"udm\", \"topic\": \"groups/group\"}, {\"realm\": \"udm\", \"topic\": \"oxmail/functional_account\"}], \"request_prefill\": true, \"password\": \"{{ .Values.secrets.oxConnector.provisioningApiPassword }}\" }"
+```
+
+The secret `nubus.ldapSearch.keycloak` has to contain `password` as key.
 
 ## MinIO
 
