@@ -365,6 +365,10 @@ appsuite:
         open-xchange-documents-templates: "disabled"
         # Required for the central contacts integration
         open-xchange-oauth-provider: "enabled"
+        # Required for push notifications from Dovecot
+        open-xchange-push-dovecot: "enabled"
+        open-xchange-rest: "enabled"
+        open-xchange-pns-impl: "enabled"
         # Needed to set com.openexchange.hostname
         open-xchange-hostname-config-cascade: "enabled"
         # Enable s3 storage
@@ -422,6 +426,15 @@ appsuite:
       com.openexchange.oauth.provider.mode: "expect_jwt"
       com.openexchange.oauth.provider.userLookupNamePart: "full"
       com.openexchange.oauth.provider.userLookupClaim: "opendesk_username"
+      # PUSH
+      com.openexchange.pns.transport.webhooks.enabled: "true"
+      com.openexchange.pns.transport.webhooks.allowLocalWebhooks: "true"
+      com.openexchange.pns.transport.webhooks.httpsOnly: "false"
+      com.openexchange.pns.transport.webhooks.allowTrustAll: "true"
+      com.openexchange.webhooks.enabledIds: switchboard
+      com.openexchange.push.credstorage.enabled: "true"
+      com.openexchange.push.dovecot.enabled: "true"
+      #com.openexchange.push.dovecot.preferDoveadmForMetadata: "true"
       # MAIL
       com.openexchange.mail.authType: "xoauth2"
       com.openexchange.mail.loginSource: "name"
@@ -548,6 +561,12 @@ appsuite:
         MASTER_ACCOUNT_OVERRIDE: "true"
       /opt/open-xchange/etc/AdminUser.properties:
         USERNAME_CHANGEABLE: "true"
+      #/opt/open-xchange/etc/doveadm.properties:
+      #  #com.openexchange.dovecot.doveadm.enabled: "true"
+      #  #com.openexchange.dovecot.doveadm.endpoints: "http://dovecot:8080/doveadm/v1"
+      #  #com.openexchange.dovecot.doveadm.endpoints: "https://www.kaltenbrunner.it/doveadm/v1/"
+      #  #com.openexchange.dovecot.doveadm.apiSecret: {{ printf "X-Dovecot-API %s" (.Values.secrets.dovecot.doveadm | b64enc ) | quote }}
+      #  #com.openexchange.dovecot.doveadm.apiSecret: {{ .Values.secrets.dovecot.doveadm | quote }}
       /opt/open-xchange/etc/antivirus.properties:
         com.openexchange.antivirus.enabled: "true"
         {{- if .Values.antivirus.icap.host }}
@@ -572,6 +591,12 @@ appsuite:
         bindDN: "uid=ldapsearch_ox,cn=users,{{ .Values.ldap.baseDn }}"
         bindDNPassword: {{ .Values.secrets.nubus.ldapSearch.ox | quote }}
         bindOnly: "false"
+      /opt/open-xchange/etc/mail-push.properties:
+        com.openexchange.push.allowPermanentPush: "true"
+        com.openexchange.push.allowedClients: "USM-EAS*, open-xchange-mobile-api-facade*, open-xchange-appsuite*"
+        com.openexchange.push.credstorage.enabled: "true"
+        com.openexchange.push.credstorage.passcrypt: "abcd123"
+        com.openexchange.push.dovecot.enabled: "true"
       /opt/open-xchange/etc/noreply.properties:
         com.openexchange.noreply.address: "{{ .Values.smtp.localpartNoReply }}@{{ .Values.global.mailDomain | default .Values.global.domain }}"
         com.openexchange.noreply.login: {{ printf "%s@%s" "opendesk-system" ( .Values.global.mailDomain | default .Values.global.domain ) }}
@@ -587,6 +612,8 @@ appsuite:
       # Show the Enterprise Picker in the top right corner instead of the launcher drop-down
       io.ox/core//features/enterprisePicker/showLauncher: "false"
       io.ox/core//features/enterprisePicker/showTopRightLauncher: "true"
+      # Push
+      io.ox/core//features/pns: "true"
       # Text and icon color in the topbar
       io.ox/dynamic-theme//topbarColor: "#000"
       io.ox/dynamic-theme//logoWidth: "82"
