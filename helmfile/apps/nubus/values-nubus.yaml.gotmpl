@@ -1661,8 +1661,8 @@ extraSecrets:
     stringData:
       umcKeycloakExtensionsDatabasePassword: {{ .Values.databases.keycloakExtension.password | default .Values.secrets.postgresql.keycloakExtensionUser | quote }}
   {{- end }}
-  {{- if and (not .Values.externalSecrets.postfix.opendeskSystemPassword.name)
-             (not .Values.externalSecrets.postfix.opendeskSystemPassword.key) }}
+  {{- if and (not .Values.externalSecrets.postfix.opendeskSystem.password.name)
+             (not .Values.externalSecrets.postfix.opendeskSystem.password.key) }}
   - name: "ums-keycloak-extensions-smtp-opendesk-credentials"
     stringData:
       umcKeycloakExtensionsSmtpPassword: {{ .Values.secrets.postfix.opendeskSystemPassword | quote }}

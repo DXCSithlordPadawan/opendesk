@@ -26,13 +26,13 @@ config:
       username:
         value: {{ .Values.secrets.openproject.apiAdminUsername | quote }}
         secret:
-          name: {{ .Values.externalSecrets.openproject.apiAdminUsername.name | quote }}
-          key: {{ .Values.externalSecrets.openproject.apiAdminUsername.key | quote }}
+          name: {{ .Values.externalSecrets.openproject.apiAdmin.username.name | quote }}
+          key: {{ .Values.externalSecrets.openproject.apiAdmin.username.key | quote }}
       password:
         value: {{ .Values.secrets.openproject.apiAdminPassword | quote }}
         secret:
-          name: {{ .Values.externalSecrets.openproject.apiAdminPassword.name | quote }}
-          key: {{ .Values.externalSecrets.openproject.apiAdminPassword.key | quote }}
+          name: {{ .Values.externalSecrets.openproject.apiAdmin.password.name | quote }}
+          key: {{ .Values.externalSecrets.openproject.apiAdmin.password.key | quote }}
   nextcloud:
     admin:
       username:
