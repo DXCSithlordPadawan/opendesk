@@ -195,8 +195,8 @@ configuration:
       password:
         value: {{ .Values.secrets.postfix.opendeskSystemPassword | quote }}
         secret:
-          name: {{ .Values.externalSecrets.postfix.opendeskSystemPassword.name | quote }}
-          key: {{ .Values.externalSecrets.postfix.opendeskSystemPassword.key | quote }}
+          name: {{ .Values.externalSecrets.postfix.opendeskSystem.password.name | quote }}
+          key: {{ .Values.externalSecrets.postfix.opendeskSystem.password.key | quote }}
     host: {{ printf "%s.%s.svc.%s" "postfix" (.Values.apps.postfix.namespace | default .Release.Namespace) .Values.cluster.networking.domain | quote }}
     port: 587
     fromAddress: {{ .Values.smtp.localpartNoReply | quote }}

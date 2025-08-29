@@ -95,13 +95,13 @@ postfix:
     username:
       value: "opendesk-system"
       existingSecret:
-        name: {{ .Values.externalSecrets.postfix.opendeskSystemUsername.name | quote }}
-        key: {{ .Values.externalSecrets.postfix.opendeskSystemUsername.key | quote }}
+        name: {{ .Values.externalSecrets.postfix.opendeskSystem.username.name | quote }}
+        key: {{ .Values.externalSecrets.postfix.opendeskSystem.username.key | quote }}
     password:
       value: {{ .Values.secrets.postfix.opendeskSystemPassword | quote }}
       existingSecret:
-        name: {{ .Values.externalSecrets.postfix.opendeskSystemPassword.name | quote }}
-        key: {{ .Values.externalSecrets.postfix.opendeskSystemPassword.key | quote }}
+        name: {{ .Values.externalSecrets.postfix.opendeskSystem.password.name | quote }}
+        key: {{ .Values.externalSecrets.postfix.opendeskSystem.password.key | quote }}
 
   {{- if .Values.antivirus.milter.host }}
   smtpdMilters: "inet:{{ .Values.antivirus.milter.host }}:{{ .Values.antivirus.milter.port }}"
