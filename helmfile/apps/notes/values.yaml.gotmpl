@@ -197,6 +197,14 @@ frontend:
   serviceMedia:
     annotations:
       {{ .Values.annotations.notesFrontend.service | toYaml | nindent 6 }}
+  extraVolumes:
+    - name: "runtime-env-volume"
+      configMap:
+        name: "impress-customization"
+  extraVolumeMounts:
+    - name: "runtime-env-volume"
+      mountPath: "/usr/share/nginx/html/runtime-env.js"
+      subPath: "runtime-env.js"
 
 y-provider:
   image:
