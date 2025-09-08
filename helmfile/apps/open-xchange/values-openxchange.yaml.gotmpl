@@ -210,6 +210,10 @@ appsuite:
           {{ .Values.annotations.openxchangeAppsuiteIngress.wopiServerRoute | toYaml | nindent 10 }}
       trailslash:
         enabled: false
+    switchboard:
+      enabled: true
+      hosts:
+        - "switchboard.{{ .Values.global.domain }}"
   core-mw:
     enabled: true
     asConfig:
@@ -604,10 +608,17 @@ appsuite:
         com.openexchange.noreply.port: "25"
         com.openexchange.noreply.secureMode: "plain"
       /opt/open-xchange/etc/settings/switchboard.properties:
-        io.ox/switchboard//host: open-xchange-core-mw-http-api
+        io.ox/switchboard//host: "switchboard.{{ .Values.global.domain }}"
         io.ox/switchboard//apiRoot: /switchboard/
+      /opt/open-xchange/etc/switchboard.properties:
+        com.openexchange.capability.switchboard: "true"
       /opt/open-xchange/etc/system.properties:
         SERVER_NAME: "oxserver"
+    switchboard:
+      uri: "https://switchboard.{{ .Values.global.domain }}/api/v1/webhook"
+      webhookSecret: "secret1"
+      signatureSecret: "secret2"
+      signatureHeaderName: "X-OX-Signature"
     uiSettings:
       io.ox.nextcloud//server: "https://{{ .Values.global.hosts.intercomService }}.{{ .Values.global.domain }}/fs/"
       io.ox.public-sector//ics/url: "https://{{ .Values.global.hosts.intercomService }}.{{ .Values.global.domain }}/"
@@ -658,6 +669,8 @@ appsuite:
       oxguardpass: |
         {{ .Values.secrets.oxAppSuite.oxguardMC }}
         {{ .Values.secrets.oxAppSuite.oxguardRC }}
+      tokenlogin-secrets: |-
+        verysecret1234
     redis: &redisConfiguration
       enabled: true
       mode: "standalone"
@@ -994,6 +1007,11 @@ appsuite:
       create: false
 
   switchboard:
+    appsuite:
+      apiSecret: |-
+        verysecret1234
+      webhookSecret: "secret1"
+      signatureSecret: "secret2"
     image:
       registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.openxchangeSwitchboard.registry | quote }}
       repository: {{ .Values.images.openxchangeSwitchboard.repository | quote }}
@@ -1001,4 +1019,28 @@ appsuite:
       pullPolicy: {{ .Values.global.imagePullPolicy | quote }}
     jwt:
       sharedSecret: "asdf123123!"
+    mysql:
+      enabled: true
+      #existingSecret: ""
+      host: {{ .Values.databases.oxAppSuiteSwitchboard.host | quote }}
+      database: {{ .Values.databases.oxAppSuiteSwitchboard.name | quote }}
+      connections: 10
+      auth:
+        user: {{ .Values.databases.oxAppSuiteSwitchboard.username | quote }}
+        password: {{ .Values.databases.oxAppSuiteSwitchboard.password | default .Values.secrets.mariadb.openxchangeSwitchboardUser | quote }}
+    redis:
+      auth:
+        enabled: true
+        username: {{ .Values.cache.oxAppSuitePush.username }}
+        password: {{ .Values.cache.oxAppSuitePush.password | default .Values.secrets.redis.password | quote }}
+      hosts:
+        - {{ printf "%s:%d" .Values.cache.oxAppSuitePush.host .Values.cache.oxAppSuitePush.port | quote }}
+      tls:
+        enabled: {{ .Values.cache.oxAppSuitePush.tls }}
+      db: {{ .Values.cache.oxAppSuitePush.db }}
+    vapid:
+      enabled: true
+      publicKey: "BHfm5XB7dUKsWhOjTK5NJ9ELkU7lzMfwvvbDIvhZXl4mPPAJpXyKzakrsh0KDp55fE7I1IviIw67RDfweipirHw"
+      privateKey: "GSLaxOqm2INskLnwq2lmFSUMjE6Jkg7ioA-64xQZOIE"
+      subject: "mailto:switchboard@kaltenbrunner.it"
 ...

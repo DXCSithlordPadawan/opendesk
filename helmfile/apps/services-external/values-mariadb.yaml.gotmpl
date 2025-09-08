@@ -43,6 +43,9 @@ job:
     - username: "openxchange_user"
       password: {{ .Values.secrets.mariadb.openxchangeUser | quote }}
       connectionLimit: {{ .Values.databases.oxAppSuite.connectionLimit | default .Values.databases.defaults.userConnectionLimit }}
+    - username: "openxchange_switchboard_user"
+      password: {{ .Values.secrets.mariadb.openxchangeSwitchboardUser | quote }}
+      connectionLimit: {{ .Values.databases.oxAppSuiteSwitchboard.connectionLimit | default .Values.databases.defaults.userConnectionLimit }}
 {{ if or (eq .Values.databases.nextcloud.type "mariadb") (eq .Values.databases.nextcloud.type "mysql") }}
     - username: {{ .Values.databases.nextcloud.username | quote }}
       password: {{ .Values.secrets.mariadb.nextcloudUser | quote}}
