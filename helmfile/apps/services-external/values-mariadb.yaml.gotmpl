@@ -43,6 +43,9 @@ job:
     - username: "openxchange_user"
       password: {{ .Values.secrets.mariadb.openxchangeUser | quote }}
       connectionLimit: {{ .Values.databases.oxAppSuite.connectionLimit | default .Values.databases.defaults.userConnectionLimit }}
+    - username: "openxchange_switchboard_user"
+      password: {{ .Values.secrets.mariadb.openxchangeSwitchboardUser | quote }}
+      connectionLimit: {{ .Values.databases.oxAppSuiteSwitchboard.connectionLimit | default .Values.databases.defaults.userConnectionLimit }}
 {{ if or (eq .Values.databases.nextcloud.type "mariadb") (eq .Values.databases.nextcloud.type "mysql") }}
     - username: {{ .Values.databases.nextcloud.username | quote }}
       password: {{ .Values.secrets.mariadb.nextcloudUser | quote}}
@@ -57,6 +60,8 @@ job:
     # OX uses root user and auto automanages the database, we add a dummy user and create a dummy/empty database.
     - name: "openxchange_dummy"
       user: "openxchange_user"
+    - name: {{ .Values.databases.oxAppSuiteSwitchboard.name | quote }}
+      user: {{ .Values.databases.oxAppSuiteSwitchboard.username | quote }}
 {{ if or (eq .Values.databases.nextcloud.type "mariadb") (eq .Values.databases.nextcloud.type "mysql") }}
     - name: {{ .Values.databases.nextcloud.name | quote }}
       user: {{ .Values.databases.nextcloud.username | quote }}
