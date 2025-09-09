@@ -128,6 +128,12 @@ functional:
       enabled: true
 
   filestore:
+    # Settings related to directory and filenames
+    nameing:
+      # Characters that are not allowed to use, this is especially important when it comes to clients on certain OS that do not support these
+      # characters, as they would not be able to sync the files.
+      # Define the characters blank separated in a quoted string and ensure you escape them where needed (e.g. `\"` and `\\`)
+      forbiddenChars: "* \" | ? ; : \\ / ~ < >"
     quota:
       # Set the default quota for all users in gigabyte
       default: 1
