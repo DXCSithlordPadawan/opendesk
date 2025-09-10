@@ -46,8 +46,9 @@ oxConnector:
   oxImapServer: "imap://127.0.0.1:143"
   oxLocalTimezone: "Europe/Berlin"
   oxLanguage: "de_DE"
-  oxMasterAdmin: "admin"
-  oxMasterPassword: {{ .Values.secrets.oxAppSuite.adminPassword | quote }}
+  auth:
+    username: "admin"
+    password: {{ .Values.secrets.oxAppSuite.adminPassword | quote }}
   oxSmtpServer: "smtp://127.0.0.1:587"
   oxSoapServer: "http://open-xchange-core-mw-admin"
 
