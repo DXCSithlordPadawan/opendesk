@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2025 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-License-Identifier: Apache-2.0
+---
+persistence:
+  storages:
+    dovecot:
+      # Dovecot EE uses persistence for metacache only
+      sizeGi: 1
+      storageClassName: ~
+...
