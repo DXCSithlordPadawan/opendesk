@@ -129,11 +129,26 @@ functional:
 
   filestore:
     # Settings related to directory and filenames
-    nameing:
+    naming:
       # Characters that are not allowed to use, this is especially important when it comes to clients on certain OS that do not support these
       # characters, as they would not be able to sync the files.
       # Define the characters blank separated in a quoted string and ensure you escape them where needed (e.g. `\"` and `\\`)
-      forbiddenChars: "* \" | ? ; : \\ / ~ < >"
+      #
+      # Note: If you change the settings below and redeploy Nextcloud you might want to ensure that the `aio` Pod(s) are restarted as well, to
+      # let Nextcloud know about the changes.
+      forbiddenChars:
+        - '*'
+        - '"'
+        - '|'
+        - '?'
+        - ';'
+        - ':'
+        - '''' # REMOVE ME THIS IS JUST A TEST
+        - '\'
+        - '/'
+        - '~'
+        - '<'
+        - '>'
     quota:
       # Set the default quota for all users in gigabyte
       default: 1

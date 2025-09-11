@@ -176,7 +176,8 @@ configuration:
     token:
       value: {{ .Values.secrets.nextcloud.metricsToken | quote }}
 
-  forbiddenChars: {{ .Values.functional.filestore.naming.forbiddenChars | quote }}
+  forbiddenChars: '{{ join " " .Values.functional.filestore.naming.forbiddenChars }}'
+  # {{ .Values.functional.filestore.naming.forbiddenChars | quote }}
 
 containerSecurityContext:
   allowPrivilegeEscalation: false

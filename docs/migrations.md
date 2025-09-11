@@ -146,13 +146,26 @@ This change was introduced because desktop clients cannot reliably handle certai
 
 For existing deployments, any files or directories containing restricted characters must be renamed—typically by the user—before updates can succeed.
 
+Nextcloud provides tooling for renaming affected files using an [`occ command`](https://docs.nextcloud.com/server/latest/admin_manual/occ_command.html#sanitize-filenames) that can be executed by the operator, the command also supports a dry-run mode.
+
 You can customize the default restriction settings in `functional.yaml.gotmpl`:
 
 ```
 functional:
   filestore:
-    nameing:
-      forbiddenChars: "* \" | ? ; : \\ / ~ < >"
+    naming:
+      forbiddenChars:
+        - '*'
+        - '"'
+        - '|'
+        - '?'
+        - ';'
+        - ':'
+        - '\'
+        - '/'
+        - '~'
+        - '<'
+        - '>'
 ```
 
 ## v1.7.0+
