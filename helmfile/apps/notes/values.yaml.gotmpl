@@ -27,7 +27,7 @@ backend:
       {{- end }}
     ingressClassName: {{ .Values.ingress.ingressClassName }}
   ingressAdmin:
-    enabled: true
+    enabled: false
     annotations:
       {{ .Values.annotations.notesBackend.ingressAdmin | toYaml | nindent 6 }}
     ingressClassName: {{ .Values.ingress.ingressClassName }}
