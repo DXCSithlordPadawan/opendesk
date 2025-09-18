@@ -1,0 +1,187 @@
+# SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+# SPDX-License-Identifier: Apache-2.0
+---
+# global:
+#   helmRegistry: "registry.open-de.sk/registry.opencode.de"
+#   imagePullSecrets:
+#     - "enterprise-registry"
+
+global:
+  domain: b1-sschmidt.opendesk.qa
+
+apps:
+  notes:
+    enabled: true
+
+ai:
+  endpoint: "https://ollama.zendis.dev/v1"
+  apiKey: "zz7WRe6o7z242MlYefd"
+  model: "llama3.1:8b-instruct-fp16"
+
+monitoring:
+  grafana:
+    dashboards:
+      enabled: true
+      annotations:
+        "grafana-dashboard-folder": "openDesk: {{ env "NAMESPACE" | default "Main" }}"
+  prometheus:
+    serviceMonitors:
+      enabled: true
+    podMonitors:
+      enabled: true
+    prometheusRules:
+      enabled: true
+
+functional:
+  externalServices:
+    nubus:
+      udmRestApi:
+        enabled: true
+  authentication:
+    twoFactor:
+      groups: ['2FA Testing']
+
+certificate:
+  issuerRef:
+    name: "letsencrypt-prod-dns"
+  wildcard: true
+
+ingress:
+  ingressClassName: "nginx"
+
+resources:
+  jvb:
+    limits:
+      cpu: 99
+      memory: "4Gi"
+    requests:
+      cpu: 0.1
+      memory: "384Mi"
+
+persistence:
+  storageClassNames:
+    RWX: "csi-cephfs-sc"
+    RWO: "csi-rbd-sc"
+
+smtp:
+  host: "mail.brained.io"
+  username: "qa-relay@open-de.sk"
+  port: 587
+  password: password
+turn:
+  server:
+    host: "turn.gaia.souvap-univention.de"
+    port: "3478"
+  tls:
+    host: "turn.gaia.souvap-univention.de"
+    port: "5349"
+
+cluster:
+  service:
+    type: "NodePort"
+  api:
+    domain: "k8s.opendesk.qa"
+    port: 6443
+  networking:
+    ingressGatewayIP: "213.181.122.69"
+
+security:
+  otterizeIntents:
+    enabled: true
+  clusterPostfix:
+    enabled: true
+    namespace: "mail"
+
+debug:
+  enabled: false
+  cleanup:
+    deletePodsOnSuccess: true
+    deletePodsOnSuccessTimeout: 300
+
+repositories:
+  image:
+    dockerHub: "registry.open-de.sk/docker.io"
+    registryOpencodeDe: "registry.open-de.sk/registry.opencode.de"
+    registryOpencodeDeEnterprise: "registry.opencode.de"
+  helm:
+    registryOpencodeDe: "registry.open-de.sk/registry.opencode.de"
+    registryOpencodeDeEnterprise: "registry.opencode.de"
+  clamav:
+    mirror:
+      scheme: "https"
+      url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main"
+    customURLs:
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/badmacro.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/blurl.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/bofhland_cracked_URL.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/bofhland_malware_attach.hdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/bofhland_malware_URL.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/bofhland_phishing_URL.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/foxhole_filename.cdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/foxhole_generic.cdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/foxhole_js.cdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/foxhole_js.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/hackingteam.hsb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/junk.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/jurlbl.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/jurlbla.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/lott.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/malwarehash.hsb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/phish.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/phishtank.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/porcupine.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/rogue.hdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/scam.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/shelter.ldb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/spamattach.hdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/spamimg.hdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/spear.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/spearl.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/winnow.attachments.hdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/winnow_bad_cw.hdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/winnow_extended_malware.hdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/winnow_extended_malware_links.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/winnow_malware.hdb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/winnow_malware_links.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/winnow_phish_complete_url.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/winnow_spam_complete.ndb"
+      - scheme: "https"
+        url: "gitlab.opencode.de/bmi/opendesk/tooling/clamav-db-mirror/-/raw/main/urlhaus.ndb"
+...
+
+
+
