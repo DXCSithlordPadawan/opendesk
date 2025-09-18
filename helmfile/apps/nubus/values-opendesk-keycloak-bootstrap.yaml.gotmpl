@@ -769,7 +769,7 @@ additionalAnnotations:
   {{- end }}
 
 podAnnotations:
-  intents.otterize.com/service-name: "ums-keycloak-bootstrap"
+  intents.otterize.com/service-name: "opendesk-keycloak-bootstrap"
   {{- with .Values.annotations.nubusKeycloakBootstrap.pod }}
   {{. | toYaml | nindent 2 }}
   {{- end }}
