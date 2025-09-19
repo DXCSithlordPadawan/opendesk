@@ -1614,7 +1614,7 @@ nubusKeycloakBootstrap:
   oidc:
     rp:
       umcServer:
-        password: {{ .Values.secrets.nubus.oidcClientAuth | quote }}
+        password: {{ .Values.secrets.keycloak.clientSecret.portal | quote }}
   podAnnotations:
     intents.otterize.com/service-name: "ums-keycloak-bootstrap"
     {{- with .Values.annotations.nubusKeycloakBootstrapNubus.pod }}
