@@ -723,7 +723,7 @@ nubusPortalServer:
       # Also enable adjustments in helmfile/files/theme/portal/stylesheet.css when enabling left_sidebar
       left_sidebar: false
       newsfeed: {{ and .Values.apps.xwiki.enabled .Values.functional.portal.newsfeed.enabled }}
-      umc_session_refresh: false
+      umc_session_refresh: true
       welcome_message: {{ .Values.functional.portal.welcomeMessage.enabled }}
     newsfeed:
       feedType: "xwiki"
