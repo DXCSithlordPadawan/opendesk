@@ -86,12 +86,16 @@ global:
                       visible: "False"
             wizard:
               disabled: "No"
-
     ucs:
       web:
         theme: "light"
 
     umc:
+      # Configures that login redirects point to OIDC and not SAML. Does not disable the saml endpoint.
+      web:
+        sso:
+          enabled: false
+
       cookie-banner:
         show: "false"
       login:
