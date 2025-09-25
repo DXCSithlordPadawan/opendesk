@@ -112,8 +112,6 @@ postfix:
   virtualTransport: "lmtps:dovecot:24"
   {{- end }}
 
-podAnnotations: {}
-
 replicaCount: {{ .Values.replicas.postfix }}
 
 resources:
