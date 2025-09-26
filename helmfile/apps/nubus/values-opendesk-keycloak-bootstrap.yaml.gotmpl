@@ -12,7 +12,7 @@ image:
   registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.opendeskKeycloakBootstrap.registry | quote }}
   repository: {{ .Values.images.opendeskKeycloakBootstrap.repository | quote }}
   tag: {{ .Values.images.opendeskKeycloakBootstrap.tag | quote }}
-  imagePullPolicy: {{ .Values.global.imagePullPolicy | quote }}
+  imagePullPolicy: Always
 
 cleanup:
   deletePodsOnSuccess: {{ .Values.debug.cleanup.deletePodsOnSuccess }}
@@ -97,7 +97,7 @@ config:
         username: "kcadmin"
         password: {{ .Values.secrets.keycloak.adminPassword | quote }}
       secret:
-        name: {{ .Values.externalSecrets.keycloak.adminSecret | quote }}
+        name: {{ .Values.externalSecrets.keycloak.adminSecret.name | quote }}
     realm: {{ .Values.platform.realm | quote }}
     intraCluster:
       enabled: true
@@ -119,12 +119,10 @@ config:
   ssoFederation:
     enabled: {{ .Values.functional.authentication.ssoFederation.enabled }}
     enforceFederatedLogin: {{ .Values.functional.authentication.ssoFederation.enforceFederatedLogin }}
-    name: {{ .Values.functional.authentication.ssoFederation.name | quote }}
-    idpDetails:
-      value: {{ .Values.functional.authentication.ssoFederation.idpDetails | toYaml | nindent 8 }}
-      existingSecret:
-        name : {{ .Values.externalSecrets.functional.authentication.ssoFederation.idpDetails.name | quote }}
-        key : {{ .Values.externalSecrets.functional.authentication.ssoFederation.idpDetails.key | quote }}
+    value: {{ .Values.functional.authentication.ssoFederation.idpDict | toYaml | nindent 8 }}
+    existingSecret:
+      name : {{ .Values.externalSecrets.functional.authentication.ssoFederation.name | quote }}
+      key : {{ .Values.externalSecrets.functional.authentication.ssoFederation.key | quote }}
   twoFactorSettings:
     additionalGroups: {{ .Values.functional.authentication.twoFactor.groups | toYaml | nindent 6 }}
   precreateGroups: [ 'Domain Admins', 'Domain Users', 'IAM API - Full Access',
@@ -528,7 +526,8 @@ config:
       {{ end }}
     clients:
       value:
-        "opendesk-intercom":
+        opendesk-intercom:
+          name: "opendesk-intercom"
           clientId: "opendesk-intercom"
           protocol: "openid-connect"
           clientAuthenticatorType: "client-secret"
@@ -580,7 +579,8 @@ config:
           defaultClientScopes:
             - "offline_access"
         {{ if .Values.apps.notes.enabled }}
-        "opendesk-notes":
+        opendesk-notes:
+          name: "opendesk-notes"
           clientId: "opendesk-notes"
           protocol: "openid-connect"
           clientAuthenticatorType: "client-secret"
@@ -619,7 +619,8 @@ config:
             - "opendesk-notes-scope"
         {{ end }}
         {{ if .Values.apps.oxAppSuite.enabled }}
-        "opendesk-dovecot":
+        opendesk-dovecot:
+          name: "opendesk-dovecot"
           clientId: "opendesk-dovecot"
           protocol: "openid-connect"
           clientAuthenticatorType: "client-secret"
@@ -632,7 +633,8 @@ config:
             backchannel.logout.session.required: false
           defaultClientScopes:
             - "opendesk-dovecot-scope"
-        "opendesk-oxappsuite":
+        opendesk-oxappsuite:
+          name: "opendesk-oxappsuite"
           clientId: "opendesk-oxappsuite"
           protocol: "openid-connect"
           clientAuthenticatorType: "client-secret"
@@ -654,7 +656,8 @@ config:
             - "write_contacts"
         {{ end }}
         {{ if .Values.apps.jitsi.enabled }}
-        "opendesk-jitsi":
+        opendesk-jitsi:
+          name: "opendesk-jitsi"
           clientId: "opendesk-jitsi"
           protocol: "openid-connect"
           clientAuthenticatorType: "client-secret"
@@ -669,7 +672,8 @@ config:
             - "opendesk-jitsi-scope"
         {{ end }}
         {{ if .Values.apps.element.enabled }}
-        "opendesk-matrix":
+        opendesk-matrix:
+          name: "opendesk-matrix"
           clientId: "opendesk-matrix"
           protocol: "openid-connect"
           clientAuthenticatorType: "client-secret"
@@ -693,7 +697,8 @@ config:
             - "opendesk-matrix-scope"
         {{ end }}
         {{ if .Values.apps.nextcloud.enabled }}
-        "opendesk-nextcloud":
+        opendesk-nextcloud:
+          name: "opendesk-nextcloud"
           clientId: "opendesk-nextcloud"
           protocol: "openid-connect"
           clientAuthenticatorType: "client-secret"
@@ -715,7 +720,8 @@ config:
             - "write_contacts"
         {{ end }}
         {{ if .Values.apps.openproject.enabled }}
-        "opendesk-openproject":
+        opendesk-openproject:
+          name: "opendesk-openproject"
           clientId: "opendesk-openproject"
           protocol: "openid-connect"
           clientAuthenticatorType: "client-secret"
@@ -736,7 +742,8 @@ config:
             - "opendesk-openproject-scope"
         {{ end }}
         {{ if .Values.apps.xwiki.enabled }}
-        "opendesk-xwiki":
+        opendesk-xwiki:
+          name: "opendesk-xwiki"
           clientId: "opendesk-xwiki"
           protocol: "openid-connect"
           clientAuthenticatorType: "client-secret"
