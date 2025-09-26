@@ -151,10 +151,9 @@ provisioning:
       auth:
         username: "kcadmin"
         existingSecret:
-        name: {{ .Values.externalSecrets.keycloak.adminPassword.name | default "ums-opendesk-keycloak-credentials" | quote }}
-        keyMapping:
-          adminPassowrd: {{ .Values.externalSecrets.keycloak.adminPassword.key | default "admin_password" | quote }}
-        key: "admin_password"
+          name: {{ .Values.externalSecrets.keycloak.adminPassword.name | default "ums-opendesk-keycloak-credentials" | quote }}
+          keyMapping:
+            passowrd: {{ .Values.externalSecrets.keycloak.adminPassword.key | default "admin_password" | quote }}
   image:
     imagePullPolicy: {{ .Values.global.imagePullPolicy | quote }}
     registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.nubusWaitForDependency.registry | quote }}

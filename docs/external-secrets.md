@@ -75,16 +75,15 @@ The secret `nubus.ldapSearch.keycloak` has the requirement to use `password` as 
 
 ### SSOFederation and Clients
 
-Values taken from those external secrets will supersede secret values that are already present for the `client` in the configuration or add them accordingly. Further the secrets for the clients have to provide a `yaml` file in a special format. The expected format for each configuration can be ssen in the as referenced in the table below:
+Values taken from those external secrets will supersede secret values that are already present for the `client`/`IdP` in the configuration or add them accordingly. Further the secrets for the have to provide a `yaml` file in a special format. Both formats rely on the same key as used in the configuration respectively. The expected format for each configuration can be seen in the table below:
 
-|Section                                              |Format       |Key          |
-|-----------------------------------------------------|-------------|-------------|
-|`functional.authentication.clients`                  |1.           |name.yaml  |
-|`functional.authentication.ssoFederation.idpDetails` |2.           |name.yaml  |
-|`keycloak.clients`                                   |1.           |name.yaml  |
+|Section                                              |Format       |
+|-----------------------------------------------------|-------------|
+|`functional.authentication.clients`                  |1.           |
+|`functional.authentication.ssoFederation.idpDict`    |2.           |
+|`keycloak.clients`                                   |1.           |
 
-
-1. It is expected that the `name`, like it is set in the `clients` list:
+1. Expected format for the `clients` secrets:
  
     ```yaml
     opendesk-intercom:
@@ -113,11 +112,12 @@ Values taken from those external secrets will supersede secret values that are a
       secret: "{{ .Values.secrets.keycloak.clientSecret.xwiki }}"
     ```
 
-2. Since the configuration for `ssoFederation` is no list the key is ommited here:
+2. Expected format for the `ssoFederation` secret:
 
     ```yaml
-    clientId: "yourSecretValueHere"
-    secret: "yourSecretValueHere"
+    yourIdpDictEntry:
+      clientId: "yourSecretValueHere"
+      clientSecret: "yourSecretValueHere"
     ```
 
 ## MinIO
