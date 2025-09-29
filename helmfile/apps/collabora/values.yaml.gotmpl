@@ -111,6 +111,7 @@ ingress:
 
 podAnnotations:
   intents.otterize.com/service-name: collabora
+  prometheus.io/scrape: "true"
   {{- with .Values.annotations.collabora.pod }}
   {{ . | toYaml | nindent 2 }}
   {{- end }}
