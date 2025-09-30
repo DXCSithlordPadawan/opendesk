@@ -64,7 +64,7 @@ repositories:
 
 releases:
   - name: "opendesk-otterize"
-    chart: "otterize-repo/{{ .Values.charts.otterize.name }}"
+    chart: "/home/svenn/git/opendesk-otterize/charts/opendesk-otterize"
     version: "{{ .Values.charts.otterize.version }}"
     values:
       - "values-otterize.yaml.gotmpl"
