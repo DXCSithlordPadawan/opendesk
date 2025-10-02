@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2025 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-License-Identifier: Apache-2.0
+---
+technical:
+  # Dovecot EE related settings
+  dovecot:
+    metacache:
+      # Should be 90 % of `persistence.storages.dovecot.size` in non SI units (1G = 1024M)
+      maxSpace: "1.8G"
+      # Should be 5 % of `persistence.storages.dovecot.size` in non SI units (1G = 1024M)
+      maxGrace: "50M"
+    objectStorage:
+      # Size of objectstore fs cache
+      fsCacheSize: "2G"
+      # Size of fts cache
+      ftsCacheSize: "2G"
+      # Wether fs and fts cache should reside in RAM (tmpfs) or not
+      cacheTmpfs: false
+...
