@@ -91,7 +91,7 @@ ics:
       existingSecret:
         name: {{ .Values.externalSecrets.centralnavigation.apiKey.name | quote }}
         keyMapping:
-          password: {{ .Values.externalSecrets.centralnavigation.apiKey.key | quote }}
+          sharedSecret: {{ .Values.externalSecrets.centralnavigation.apiKey.key | quote }}
   redis:
     host: {{ .Values.cache.intercomService.host | quote }}
     port: {{ .Values.cache.intercomService.port }}
