@@ -30,7 +30,7 @@ image:
   imagePullPolicy: {{ .Values.global.imagePullPolicy | quote }}
 
 podAnnotations:
-  intents.otterize.com/service-name: "dkimpy"
+  intents.otterize.com/service-name: "dkimpy-milter"
   {{- with .Values.annotations.servicesExternalDkimpy.service }}
   {{ .  | toYaml | nindent 2 }}
   {{- end }}
