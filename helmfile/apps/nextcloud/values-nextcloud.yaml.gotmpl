@@ -181,7 +181,10 @@ aio:
     tls:
       secretName: {{ .Values.ingress.tls.secretName | quote }}
   podAnnotations:
-    {{ .Values.annotations.nextcloudAio.pod | toYaml | nindent 4 }}
+    intents.otterize.com/service-name: "opendesk-nextcloud-aio"
+    {{- with .Values.annotations.nextcloudAio.pod }}
+    {{ . | toYaml | nindent 4 }}
+    {{- end }}
   podSecurityContext:
     fsGroup: 101
   prometheus:
