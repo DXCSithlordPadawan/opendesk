@@ -14,6 +14,7 @@ This document covers how to utilise external secrets and special requirements. T
   * [Keycloak](#keycloak)
   * [MinIO](#minio)
   * [Notes](#notes)
+  * [OpenProject](#openproject)
   * [XWiki](#xwiki)
 <!-- TOC -->
 
@@ -148,6 +149,20 @@ backend:
         value: {{ printf "default.admin@%s" .Values.global.domain | quote }}
     redisUrl:
       value: "redis://default:{{ .Values.cache.notes.password | default .Values.secrets.redis.password }}@{{ .Values.cache.notes.host }}:{{ .Values.cache.notes.port }}/7"
+```
+
+## OpenProject
+
+Here we need a custom secret to inject confidential data into environment variables as expected by OpenProject.
+
+```yaml
+stringData:
+  OPENPROJECT_SEED__ENTERPRISE__TOKEN: {{ .Values.enterpriseKeys.openproject.token | quote }}
+  OPENPROJECT_SEED_LDAP_OPENDESK_BINDPASSWORD: {{ .Values.secrets.nubus.ldapSearch.openproject | quote }}
+  OPENPROJECT_AUTHENTICATION_GLOBAL__BASIC__AUTH_USER: {{ .Values.secrets.openproject.apiAdminUsername | quote }}
+  OPENPROJECT_AUTHENTICATION_GLOBAL__BASIC__AUTH_PASSWORD: {{ .Values.secrets.openproject.apiAdminPassword | quote }}
+  OPENPROJECT_SOUVAP__NAVIGATION__SECRET: {{ .Values.secrets.centralnavigation.apiKey | quote }}
+  OPENPROJECT_SMTP__PASSWORD: {{ .Values.secrets.postfix.opendeskSystemPassword | quote }}
 ```
 
 ## XWiki
