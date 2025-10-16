@@ -1233,7 +1233,7 @@ nubusStackDataUms:
   nubusUmcServer:
     memcached:
       auth:
-        username: ""
+        username: "JOHANNES WAS HERE TOO"
       connection:
         host: {{ .Values.cache.umsSelfservice.host | quote }}
     postgresql:
@@ -1428,7 +1428,9 @@ nubusUmcServer:
     bundled: false
     server: {{ .Values.cache.umsSelfservice.host | quote }}
     auth:
-      password: ""
+      # The memcached connection is not authenticated in openDesk but the umc-server pod needs a secret it can mount.
+      password: "stub-value"
+      existingSecret: null
   podAnnotations:
     {{ .Values.annotations.nubusUmcServer.pod | toYaml | nindent 4 }}
   # Ref.: https://docs.software-univention.de/nubus-kubernetes-operation/1.x/en/reference.html#envvar-nubusUmcServer.podManagementPolicy
