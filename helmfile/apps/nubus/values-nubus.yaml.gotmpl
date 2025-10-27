@@ -1232,8 +1232,6 @@ nubusStackDataUms:
   # the default username of `selfservice` is part of the customizing:
   nubusUmcServer:
     memcached:
-      auth:
-        username: "JOHANNES WAS HERE TOO"
       connection:
         host: {{ .Values.cache.umsSelfservice.host | quote }}
     postgresql:
