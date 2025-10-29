@@ -12,7 +12,7 @@ image:
   registry: {{ coalesce .Values.repositories.image.registryOpencodeDe .Values.global.imageRegistry .Values.images.opendeskKeycloakBootstrap.registry | quote }}
   repository: {{ .Values.images.opendeskKeycloakBootstrap.repository | quote }}
   tag: {{ .Values.images.opendeskKeycloakBootstrap.tag | quote }}
-  imagePullPolicy: {{ .Values.global.imagePullPolicy | quote }}
+  imagePullPolicy: Always
 
 cleanup:
   deletePodsOnSuccess: {{ .Values.debug.cleanup.deletePodsOnSuccess }}
@@ -80,7 +80,11 @@ config:
     clientScopes:
       {{ .Values.functional.authentication.oidc.clientScopes | toYaml | nindent 6 }}
     clients:
-      {{ .Values.functional.authentication.oidc.clients | toYaml | nindent 6 }}
+      value:
+        {{ .Values.functional.authentication.oidc.clients | toYaml | nindent 8 }}
+      existingSecret:
+        name: {{ .Values.externalSecrets.functional.authentication.clients.name | quote }}
+        key: {{ .Values.externalSecrets.functional.authentication.clients.key | quote }}
   managed:
     clientScopes: [ 'acr', 'web-origins', 'email', 'profile', 'microprofile-jwt', 'role_list',
                     'offline_access', 'roles', 'address', 'phone' ]
@@ -92,6 +96,8 @@ config:
       values:
         username: "kcadmin"
         password: {{ .Values.secrets.keycloak.adminPassword | quote }}
+      secret:
+        name: {{ .Values.externalSecrets.keycloak.adminSecret.name | quote }}
     realm: {{ .Values.platform.realm | quote }}
     intraCluster:
       enabled: true
@@ -113,8 +119,10 @@ config:
   ssoFederation:
     enabled: {{ .Values.functional.authentication.ssoFederation.enabled }}
     enforceFederatedLogin: {{ .Values.functional.authentication.ssoFederation.enforceFederatedLogin }}
-    name: {{ .Values.functional.authentication.ssoFederation.name | quote }}
-    idpDetails: {{ .Values.functional.authentication.ssoFederation.idpDetails | toYaml | nindent 6 }}
+    value: {{ .Values.functional.authentication.ssoFederation.idpDict | toYaml | nindent 8 }}
+    existingSecret:
+      name : {{ .Values.externalSecrets.functional.authentication.ssoFederation.name | quote }}
+      key : {{ .Values.externalSecrets.functional.authentication.ssoFederation.key | quote }}
   twoFactorSettings:
     additionalGroups: {{ .Values.functional.authentication.twoFactor.groups | toYaml | nindent 6 }}
   precreateGroups: [ 'Domain Admins', 'Domain Users', 'IAM API - Full Access',
@@ -517,233 +525,246 @@ config:
               jsonType.label: "String"
       {{ end }}
     clients:
-      - name: "opendesk-intercom"
-        clientId: "opendesk-intercom"
-        protocol: "openid-connect"
-        clientAuthenticatorType: "client-secret"
-        secret: {{ .Values.secrets.keycloak.clientSecret.intercom | quote }}
-        redirectUris:
-          - "https://{{ .Values.global.hosts.intercomService }}.{{ .Values.global.domain }}/callback"
-        consentRequired: false
-        frontchannelLogout: false
-        publicClient: false
-        authorizationServicesEnabled: false
-        attributes:
-          use.refresh.tokens: true
-          backchannel.logout.session.required: true
-          standard.token.exchange.enabled: true
-          standard.token.exchange.enableRefreshRequestedTokenType: "SAME_SESSION"
-          backchannel.logout.revoke.offline.tokens: true
-          backchannel.logout.url: "https://{{ .Values.global.hosts.intercomService }}.{{ .Values.global.domain }}/backchannel-logout"
-        protocolMappers:
-          - name: "intercom-audience"
-            protocol: "openid-connect"
-            protocolMapper: "oidc-audience-mapper"
-            consentRequired: false
-            config:
-              included.client.audience: "opendesk-intercom"
-              id.token.claim: false
-              access.token.claim: true
-          - name: "opendesk_username"
-            protocol: "openid-connect"
-            protocolMapper: "oidc-usermodel-attribute-mapper"
-            consentRequired: false
-            config:
-              userinfo.token.claim: true
-              user.attribute: "uid"
-              id.token.claim: true
-              access.token.claim: true
-              claim.name: "opendesk_username"
-              jsonType.label: "String"
-          - name: "opendesk_useruuid"
-            protocol: "openid-connect"
-            protocolMapper: "oidc-usermodel-attribute-mapper"
-            consentRequired: false
-            config:
-              userinfo.token.claim: true
-              user.attribute: "entryUUID"
-              id.token.claim: true
-              access.token.claim: true
-              claim.name: "opendesk_useruuid"
-              jsonType.label: "String"
-        defaultClientScopes:
-          - "offline_access"
-      {{ if .Values.apps.notes.enabled }}
-      - name: "opendesk-notes"
-        clientId: "opendesk-notes"
-        protocol: "openid-connect"
-        clientAuthenticatorType: "client-secret"
-        secret: {{ .Values.secrets.keycloak.clientSecret.notes | quote }}
-        redirectUris:
-          - "https://{{ .Values.global.hosts.notes }}.{{ .Values.global.domain }}/api/v1.0/callback/"
-        standardFlowEnabled: true
-        implicitFlowEnabled: false
-        alwaysDisplayInConsole: false
-        bearerOnly: false
-        directAccessGrantsEnabled: true
-        serviceAccountsEnabled: false
-        consentRequired: false
-        frontchannelLogout: false
-        publicClient: false
-        authorizationServicesEnabled: false
-        surrogateAuthRequired: false
-        attributes:
-          backchannel.logout.revoke.offline.tokens: false
-          backchannel.logout.session.required: false
-          client.introspection.response.allow.jwt.claim.enabled: false
-          client.use.lightweight.access.token.enabled: false
-          client_credentials.use_refresh_token: false
-          display.on.consent.screen: false
-          oauth2.device.authorization.grant.enabled: false
-          oidc.ciba.grant.enabled: false
-          post.logout.redirect.uris: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.notes }}.{{ .Values.global.domain }}/*"
-          require.pushed.authorization.requests: false
-          tls.client.certificate.bound.access.tokens: false
-          token.response.type.bearer.lower-case: false
-          use.jwks.url: false
-          use.refresh.tokens: false
-          # it is probably not even required to set this value explicitly.
-          user.info.response.signature.alg: "RS256"
-        defaultClientScopes:
-          - "opendesk-notes-scope"
-      {{ end }}
-      {{ if .Values.apps.oxAppSuite.enabled }}
-      - name: "opendesk-dovecot"
-        clientId: "opendesk-dovecot"
-        protocol: "openid-connect"
-        clientAuthenticatorType: "client-secret"
-        secret: {{ .Values.secrets.keycloak.clientSecret.dovecot | quote }}
-        consentRequired: false
-        frontchannelLogout: false
-        publicClient: false
-        authorizationServicesEnabled: false
-        attributes:
-          backchannel.logout.session.required: false
-        defaultClientScopes:
-          - "opendesk-dovecot-scope"
-      - name: "opendesk-oxappsuite"
-        clientId: "opendesk-oxappsuite"
-        protocol: "openid-connect"
-        clientAuthenticatorType: "client-secret"
-        secret: {{ .Values.secrets.keycloak.clientSecret.as8oidc | quote }}
-        redirectUris:
-          - "https://{{ .Values.global.hosts.openxchange }}.{{ .Values.global.domain }}/*"
-          - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        consentRequired: false
-        frontchannelLogout: false
-        publicClient: false
-        authorizationServicesEnabled: false
-        attributes:
-          backchannel.logout.session.required: true
-          backchannel.logout.url: "https://{{ .Values.global.hosts.openxchange }}.{{ .Values.global.domain }}/ajax/oidc/backchannel_logout"
-          post.logout.redirect.uris: "https://{{ .Values.global.hosts.openxchange }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        defaultClientScopes:
-          - "opendesk-oxappsuite-scope"
-          - "read_contacts"
-          - "write_contacts"
-      {{ end }}
-      {{ if .Values.apps.jitsi.enabled }}
-      - name: "opendesk-jitsi"
-        clientId: "opendesk-jitsi"
-        protocol: "openid-connect"
-        clientAuthenticatorType: "client-secret"
-        redirectUris:
-          - "https://{{ .Values.global.hosts.jitsi }}.{{ .Values.global.domain }}/*"
-        consentRequired: false
-        frontchannelLogout: false
-        publicClient: true
-        fullScopeAllowed: true
-        authorizationServicesEnabled: false
-        defaultClientScopes:
-          - "opendesk-jitsi-scope"
-      {{ end }}
-      {{ if .Values.apps.element.enabled }}
-      - name: "opendesk-matrix"
-        clientId: "opendesk-matrix"
-        protocol: "openid-connect"
-        clientAuthenticatorType: "client-secret"
-        secret: {{ .Values.secrets.keycloak.clientSecret.matrix | quote }}
-        redirectUris:
-          - "https://{{ .Values.global.hosts.element }}.{{ .Values.global.domain }}/*"
-          - "https://{{ .Values.global.hosts.synapse }}.{{ .Values.global.domain }}/*"
-          - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        standardFlowEnabled: true
-        directAccessGrantsEnabled: true
-        serviceAccountsEnabled: true
-        consentRequired: false
-        frontchannelLogout: false
-        publicClient: false
-        authorizationServicesEnabled: false
-        attributes:
-          backchannel.logout.session.required: true
-          backchannel.logout.url: "https://{{ .Values.global.hosts.synapse }}.{{ .Values.global.domain }}/_synapse/client/oidc/backchannel_logout"
-          post.logout.redirect.uris: "https://{{ .Values.global.hosts.element }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.synapse }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        defaultClientScopes:
-          - "opendesk-matrix-scope"
-      {{ end }}
-      {{ if .Values.apps.nextcloud.enabled }}
-      - name: "opendesk-nextcloud"
-        clientId: "opendesk-nextcloud"
-        protocol: "openid-connect"
-        clientAuthenticatorType: "client-secret"
-        secret: {{ .Values.secrets.keycloak.clientSecret.ncoidc | quote }}
-        redirectUris:
-          - "https://{{ .Values.global.hosts.nextcloud }}.{{ .Values.global.domain }}/*"
-          - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        consentRequired: false
-        frontchannelLogout: false
-        publicClient: false
-        authorizationServicesEnabled: false
-        attributes:
-          backchannel.logout.session.required: true
-          backchannel.logout.url: "https://{{ .Values.global.hosts.nextcloud }}.{{ .Values.global.domain }}/apps/user_oidc/backchannel-logout/opendesk"
-          post.logout.redirect.uris: "https://{{ .Values.global.hosts.nextcloud }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        defaultClientScopes:
-          - "opendesk-nextcloud-scope"
-          - "read_contacts"
-          - "write_contacts"
-      {{ end }}
-      {{ if .Values.apps.openproject.enabled }}
-      - name: "opendesk-openproject"
-        clientId: "opendesk-openproject"
-        protocol: "openid-connect"
-        clientAuthenticatorType: "client-secret"
-        secret: {{ .Values.secrets.keycloak.clientSecret.openproject | quote }}
-        redirectUris:
-          - "https://{{ .Values.global.hosts.openproject }}.{{ .Values.global.domain }}/*"
-          - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        consentRequired: false
-        frontchannelLogout: false
-        publicClient: false
-        serviceAccountsEnabled: true
-        authorizationServicesEnabled: false
-        attributes:
-          backchannel.logout.session.required: true
-          backchannel.logout.url: "https://{{ .Values.global.hosts.openproject }}.{{ .Values.global.domain }}/auth/keycloak/backchannel-logout"
-          post.logout.redirect.uris: "https://{{ .Values.global.hosts.openproject }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        defaultClientScopes:
-          - "opendesk-openproject-scope"
-      {{ end }}
-      {{ if .Values.apps.xwiki.enabled }}
-      - name: "opendesk-xwiki"
-        clientId: "opendesk-xwiki"
-        protocol: "openid-connect"
-        clientAuthenticatorType: "client-secret"
-        secret: {{ .Values.secrets.keycloak.clientSecret.xwiki | quote }}
-        redirectUris:
-          - "https://{{ .Values.global.hosts.xwiki }}.{{ .Values.global.domain }}/*"
-          - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        consentRequired: false
-        frontchannelLogout: false
-        publicClient: false
-        authorizationServicesEnabled: false
-        attributes:
-          backchannel.logout.session.required: false
-          backchannel.logout.url: "https://{{ .Values.global.hosts.xwiki }}.{{ .Values.global.domain }}/oidc/authenticator/backchannel_logout"
-          post.logout.redirect.uris: "https://{{ .Values.global.hosts.xwiki }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
-        defaultClientScopes:
-          - "opendesk-xwiki-scope"
-      {{ end }}
+      value:
+        opendesk-intercom:
+          name: "opendesk-intercom"
+          clientId: "opendesk-intercom"
+          protocol: "openid-connect"
+          clientAuthenticatorType: "client-secret"
+          secret: {{ .Values.secrets.keycloak.clientSecret.intercom | quote }}
+          redirectUris:
+            - "https://{{ .Values.global.hosts.intercomService }}.{{ .Values.global.domain }}/callback"
+          consentRequired: false
+          frontchannelLogout: false
+          publicClient: false
+          authorizationServicesEnabled: false
+          attributes:
+            use.refresh.tokens: true
+            backchannel.logout.session.required: true
+            standard.token.exchange.enabled: true
+            standard.token.exchange.enableRefreshRequestedTokenType: "SAME_SESSION"
+            backchannel.logout.revoke.offline.tokens: true
+            backchannel.logout.url: "https://{{ .Values.global.hosts.intercomService }}.{{ .Values.global.domain }}/backchannel-logout"
+          protocolMappers:
+            - name: "intercom-audience"
+              protocol: "openid-connect"
+              protocolMapper: "oidc-audience-mapper"
+              consentRequired: false
+              config:
+                included.client.audience: "opendesk-intercom"
+                id.token.claim: false
+                access.token.claim: true
+            - name: "opendesk_username"
+              protocol: "openid-connect"
+              protocolMapper: "oidc-usermodel-attribute-mapper"
+              consentRequired: false
+              config:
+                userinfo.token.claim: true
+                user.attribute: "uid"
+                id.token.claim: true
+                access.token.claim: true
+                claim.name: "opendesk_username"
+                jsonType.label: "String"
+            - name: "opendesk_useruuid"
+              protocol: "openid-connect"
+              protocolMapper: "oidc-usermodel-attribute-mapper"
+              consentRequired: false
+              config:
+                userinfo.token.claim: true
+                user.attribute: "entryUUID"
+                id.token.claim: true
+                access.token.claim: true
+                claim.name: "opendesk_useruuid"
+                jsonType.label: "String"
+          defaultClientScopes:
+            - "offline_access"
+        {{ if .Values.apps.notes.enabled }}
+        opendesk-notes:
+          name: "opendesk-notes"
+          clientId: "opendesk-notes"
+          protocol: "openid-connect"
+          clientAuthenticatorType: "client-secret"
+          secret: {{ .Values.secrets.keycloak.clientSecret.notes | quote }}
+          redirectUris:
+            - "https://{{ .Values.global.hosts.notes }}.{{ .Values.global.domain }}/api/v1.0/callback/"
+          standardFlowEnabled: true
+          implicitFlowEnabled: false
+          alwaysDisplayInConsole: false
+          bearerOnly: false
+          directAccessGrantsEnabled: true
+          serviceAccountsEnabled: false
+          consentRequired: false
+          frontchannelLogout: false
+          publicClient: false
+          authorizationServicesEnabled: false
+          surrogateAuthRequired: false
+          attributes:
+            backchannel.logout.revoke.offline.tokens: false
+            backchannel.logout.session.required: false
+            client.introspection.response.allow.jwt.claim.enabled: false
+            client.use.lightweight.access.token.enabled: false
+            client_credentials.use_refresh_token: false
+            display.on.consent.screen: false
+            oauth2.device.authorization.grant.enabled: false
+            oidc.ciba.grant.enabled: false
+            post.logout.redirect.uris: "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.notes }}.{{ .Values.global.domain }}/*"
+            require.pushed.authorization.requests: false
+            tls.client.certificate.bound.access.tokens: false
+            token.response.type.bearer.lower-case: false
+            use.jwks.url: false
+            use.refresh.tokens: false
+            # it is probably not even required to set this value explicitly.
+            user.info.response.signature.alg: "RS256"
+          defaultClientScopes:
+            - "opendesk-notes-scope"
+        {{ end }}
+        {{ if .Values.apps.oxAppSuite.enabled }}
+        opendesk-dovecot:
+          name: "opendesk-dovecot"
+          clientId: "opendesk-dovecot"
+          protocol: "openid-connect"
+          clientAuthenticatorType: "client-secret"
+          secret: {{ .Values.secrets.keycloak.clientSecret.dovecot | quote }}
+          consentRequired: false
+          frontchannelLogout: false
+          publicClient: false
+          authorizationServicesEnabled: false
+          attributes:
+            backchannel.logout.session.required: false
+          defaultClientScopes:
+            - "opendesk-dovecot-scope"
+        opendesk-oxappsuite:
+          name: "opendesk-oxappsuite"
+          clientId: "opendesk-oxappsuite"
+          protocol: "openid-connect"
+          clientAuthenticatorType: "client-secret"
+          secret: {{ .Values.secrets.keycloak.clientSecret.as8oidc | quote }}
+          redirectUris:
+            - "https://{{ .Values.global.hosts.openxchange }}.{{ .Values.global.domain }}/*"
+            - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          consentRequired: false
+          frontchannelLogout: false
+          publicClient: false
+          authorizationServicesEnabled: false
+          attributes:
+            backchannel.logout.session.required: true
+            backchannel.logout.url: "https://{{ .Values.global.hosts.openxchange }}.{{ .Values.global.domain }}/ajax/oidc/backchannel_logout"
+            post.logout.redirect.uris: "https://{{ .Values.global.hosts.openxchange }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          defaultClientScopes:
+            - "opendesk-oxappsuite-scope"
+            - "read_contacts"
+            - "write_contacts"
+        {{ end }}
+        {{ if .Values.apps.jitsi.enabled }}
+        opendesk-jitsi:
+          name: "opendesk-jitsi"
+          clientId: "opendesk-jitsi"
+          protocol: "openid-connect"
+          clientAuthenticatorType: "client-secret"
+          redirectUris:
+            - "https://{{ .Values.global.hosts.jitsi }}.{{ .Values.global.domain }}/*"
+          consentRequired: false
+          frontchannelLogout: false
+          publicClient: true
+          fullScopeAllowed: true
+          authorizationServicesEnabled: false
+          defaultClientScopes:
+            - "opendesk-jitsi-scope"
+        {{ end }}
+        {{ if .Values.apps.element.enabled }}
+        opendesk-matrix:
+          name: "opendesk-matrix"
+          clientId: "opendesk-matrix"
+          protocol: "openid-connect"
+          clientAuthenticatorType: "client-secret"
+          secret: {{ .Values.secrets.keycloak.clientSecret.matrix | quote }}
+          redirectUris:
+            - "https://{{ .Values.global.hosts.element }}.{{ .Values.global.domain }}/*"
+            - "https://{{ .Values.global.hosts.synapse }}.{{ .Values.global.domain }}/*"
+            - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          standardFlowEnabled: true
+          directAccessGrantsEnabled: true
+          serviceAccountsEnabled: true
+          consentRequired: false
+          frontchannelLogout: false
+          publicClient: false
+          authorizationServicesEnabled: false
+          attributes:
+            backchannel.logout.session.required: true
+            backchannel.logout.url: "https://{{ .Values.global.hosts.synapse }}.{{ .Values.global.domain }}/_synapse/client/oidc/backchannel_logout"
+            post.logout.redirect.uris: "https://{{ .Values.global.hosts.element }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.synapse }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          defaultClientScopes:
+            - "opendesk-matrix-scope"
+        {{ end }}
+        {{ if .Values.apps.nextcloud.enabled }}
+        opendesk-nextcloud:
+          name: "opendesk-nextcloud"
+          clientId: "opendesk-nextcloud"
+          protocol: "openid-connect"
+          clientAuthenticatorType: "client-secret"
+          secret: {{ .Values.secrets.keycloak.clientSecret.ncoidc | quote }}
+          redirectUris:
+            - "https://{{ .Values.global.hosts.nextcloud }}.{{ .Values.global.domain }}/*"
+            - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          consentRequired: false
+          frontchannelLogout: false
+          publicClient: false
+          authorizationServicesEnabled: false
+          attributes:
+            backchannel.logout.session.required: true
+            backchannel.logout.url: "https://{{ .Values.global.hosts.nextcloud }}.{{ .Values.global.domain }}/apps/user_oidc/backchannel-logout/opendesk"
+            post.logout.redirect.uris: "https://{{ .Values.global.hosts.nextcloud }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          defaultClientScopes:
+            - "opendesk-nextcloud-scope"
+            - "read_contacts"
+            - "write_contacts"
+        {{ end }}
+        {{ if .Values.apps.openproject.enabled }}
+        opendesk-openproject:
+          name: "opendesk-openproject"
+          clientId: "opendesk-openproject"
+          protocol: "openid-connect"
+          clientAuthenticatorType: "client-secret"
+          secret: {{ .Values.secrets.keycloak.clientSecret.openproject | quote }}
+          redirectUris:
+            - "https://{{ .Values.global.hosts.openproject }}.{{ .Values.global.domain }}/*"
+            - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          consentRequired: false
+          frontchannelLogout: false
+          publicClient: false
+          serviceAccountsEnabled: true
+          authorizationServicesEnabled: false
+          attributes:
+            backchannel.logout.session.required: true
+            backchannel.logout.url: "https://{{ .Values.global.hosts.openproject }}.{{ .Values.global.domain }}/auth/keycloak/backchannel-logout"
+            post.logout.redirect.uris: "https://{{ .Values.global.hosts.openproject }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          defaultClientScopes:
+            - "opendesk-openproject-scope"
+        {{ end }}
+        {{ if .Values.apps.xwiki.enabled }}
+        opendesk-xwiki:
+          name: "opendesk-xwiki"
+          clientId: "opendesk-xwiki"
+          protocol: "openid-connect"
+          clientAuthenticatorType: "client-secret"
+          secret: {{ .Values.secrets.keycloak.clientSecret.xwiki | quote }}
+          redirectUris:
+            - "https://{{ .Values.global.hosts.xwiki }}.{{ .Values.global.domain }}/*"
+            - "https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          consentRequired: false
+          frontchannelLogout: false
+          publicClient: false
+          authorizationServicesEnabled: false
+          attributes:
+            backchannel.logout.session.required: false
+            backchannel.logout.url: "https://{{ .Values.global.hosts.xwiki }}.{{ .Values.global.domain }}/oidc/authenticator/backchannel_logout"
+            post.logout.redirect.uris: "https://{{ .Values.global.hosts.xwiki }}.{{ .Values.global.domain }}/*##https://{{ .Values.global.hosts.nubus }}.{{ .Values.global.domain }}/*"
+          defaultClientScopes:
+            - "opendesk-xwiki-scope"
+        {{ end }}
+      existingSecret:
+        name: {{ .Values.externalSecrets.keycloak.clients.name | quote }}
+        key: {{ .Values.externalSecrets.keycloak.clients.key | quote }}
 
 containerSecurityContext:
   allowPrivilegeEscalation: false

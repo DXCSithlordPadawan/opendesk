@@ -22,11 +22,11 @@ functional:
         - "Domain Admins"
     oidc:
       # Define additional/custom OIDC clients to be created in the 'opendesk' realm within Keycloak.
-      clients: ~
+      clients: {}
       # Define additional/custom OIDC client scopes to be created in the 'opendesk' realm within Keycloak.
-      clientScopes: ~
-    # Global settings of the 'opendesk' realm within Keycloak. The values are used to set Keycloak's realm attributes
-    # of the same name and are applied by `opendesk-keycloak-bootstrap`.
+      clientScopes: {}
+    # Configure global settings of the 'opendesk' realm within Keycloak. The values are directly
+    # passed into the `realmSettings` section of the `opendesk-keycloak-bootstrap` chart.
     # Ref.: https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-keycloak-bootstrap
     # Note: Global settings can potentially be overridden on a client level.
     # Note: All numeric "Lifespan" values are defined in seconds.
@@ -75,12 +75,12 @@ functional:
       # Enabling SSO federation requires an upstream IdP specific configuration in `idpDetails` below.
       enabled: false
       # When enforcing the federated login all users are immediately redirected to the federated IdP when a login
-      # is requested or required.
-      enforceFederatedLogin: false
-      # Name of the SSO federation, if you do not enforce the login the name is shown as a login option the user can select
+      # is requested or required. This has to be the exact key like configured in the 'idpDetails' dictionary.
+      enforceFederatedLogin: ""
+      # A dictionary with configured IdPs containing:
+      # 1. Name of the SSO federation, if you do not enforce the login the name is shown as a login option the user can select
       # within the openDesk login dialog.
-      name: "My upstream IdP"
-      # Configuration details for your upstream IdP, when you configured them manually in the Keycloak UI e.g. for
+      # 2. Configuration details underneath 'idpDetails' for your upstream IdP, when you configured them manually in the Keycloak UI e.g. for
       # testing the setup, you can get them from a Keycloak realm export in the `identityProviders` list.
       # Notes:
       # - You have to convert the configuration into YAML to apply it below.
@@ -90,8 +90,54 @@ functional:
       #  - `alias`
       #  - `firstBrokerLoginFlowAlias`
       #  - `internalId`
-      idpDetails: {}
-
+      # Example:
+      # myUpstreamIdP:
+      #   name: "My upstream IdP"
+      #   idpDetails:
+      #     providerId: "oidc"
+      #     enabled: true
+      #     updateProfileFirstLoginMode: 'on'
+      #     trustEmail: true
+      #     storeToken: true
+      #     addReadTokenRoleOnCreate: false
+      #     authenticateByDefault: false
+      #     linkOnly: false
+      #     config:
+      #       userInfoUrl: https://id.yourDomainHere/realms/opendesk/protocol/openid-connect/userinfo
+      #       validateSignature: 'true'
+      #       clientId: "yourSecretValueHere"
+      #       clientSecret: "yourSecretValueHere"
+      #       tokenUrl: https://id.yourDomainHere/realms/opendesk/protocol/openid-connect/token
+      #       jwksUrl: https://id.yourDomainHere/realms/opendesk/protocol/openid-connect/certs
+      #       issuer: https://id.yourDomainHere/realms/opendesk
+      #       useJwksUrl: 'true'
+      #       metadataDescriptorUrl: https://id.yourDomainHere/realms/opendesk/.well-known/openid-configuration
+      #       pkceEnabled: 'false'
+      #       authorizationUrl: https://id.yourDomainHere/realms/opendesk/protocol/openid-connect/auth
+      #       clientAuthMethod: client_secret_post
+      #       logoutUrl: https://id.yourDomainHere/realms/opendesk/protocol/openid-connect/logout
+      #       syncMode: LEGACY
+      #       guiOrder: ''
+      #       clientAssertionSigningAlg: ''
+      #       loginHint: 'false'
+      #       passMaxAge: 'false'
+      #       uiLocales: 'false'
+      #       backchannelSupported: 'true'
+      #       sendIdTokenOnLogout: 'true'
+      #       sendClientIdOnLogout: 'false'
+      #       disableUserInfo: 'false'
+      #       disableNonce: 'false'
+      #       defaultScope: ''
+      #       prompt: ''
+      #       acceptsPromptNoneForwardFromClient: 'false'
+      #       allowedClockSkew: 0
+      #       forwardParameters: ''
+      #       isAccessTokenJWT: 'false'
+      #       hideOnLoginPage: 'false'
+      #       filteredByClaim: 'false'
+      #       caseSensitiveOriginalUsername: 'true'
+      #     postBrokerLoginFlowAlias: ''
+      idpDict: {}
   chat:
     matrix:
       profile:
