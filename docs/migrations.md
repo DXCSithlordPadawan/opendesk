@@ -163,7 +163,7 @@ The portal has been migrated to use OIDC for single sign-on by default. This int
   - `secrets.postgresql.umsAuthSessionUser`: For internal databases, set the secret for the database user here. If you are using an external database, you already provide these credentials in the New database step above.
 
 > **Note**<br>
-> The SAML Client for the Nubus portal is still preserved in Keycloak and will be removed in one of the next openDesk releases.
+> The SAML Client for the Nubus portal is still preserved in Keycloak and is going to be removed with openDesk 1.9.0.
 
 #### New application default: XWiki blocks self-registration of user accounts
 
