@@ -66,6 +66,9 @@ cleanup:
 
 selfSigned:
   enabled: {{ .Values.certificate.selfSigned }}
+  caCertificate:
+    create: {{ .Values.certificate.caCertificate.create }}
+    secretName: {{ .Values.certificate.caCertificate.secretName | quote }}
   keystores:
     jks:
       enabled: true

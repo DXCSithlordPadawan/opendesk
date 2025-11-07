@@ -9,5 +9,9 @@ certificate:
   # When using `wildcard: true` please ensure you configure the cert-manager accordingly, e.g. using DNS
   # validation (`DNS-01`) in case of letsencrypt.
   wildcard: false
+  # See also `opendesk/docs/enhanced-configuration/self-signed-certificates.md`
   selfSigned: false
+  caCertificate:
+    create: true
+    secretName: ""
 ...
