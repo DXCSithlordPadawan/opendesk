@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2025 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-License-Identifier: Apache-2.0
+---
+image:
+  repository: {{ coalesce .Values.repositories.image.registryOpencodeDeEnterprise .Values.global.imageRegistry .Values.images.prometheusNatsExporter.registry }}/{{ .Values.images.prometheusNatsExporter.repository }}
+  tag: {{ .Values.images.prometheusNatsExporter.tag }}
+  pullPolicy: {{ .Values.global.imagePullPolicy | quote }}
+  imagePullSecrets:
+    {{- range .Values.global.imagePullSecrets }}
+    - name: {{ . | quote }}
+    {{- end }}
+
+serviceMonitor:
+  enabled: {{ .Values.monitoring.prometheus.serviceMonitors.enabled }}
+  additionalLabels:
+    {{ .Values.monitoring.prometheus.serviceMonitors.labels | toYaml | nindent 4 }}
+
+resources:
+  {{ .Values.resources.prometheusNatsExporter | toYaml | nindent 2 }}
+
+config:
+  nats:
+    service: ums-provisioning-nats
+    namespace: {{ .Release.Namespace }}
+    port: 8222

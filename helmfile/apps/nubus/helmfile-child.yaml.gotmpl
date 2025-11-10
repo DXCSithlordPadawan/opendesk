@@ -36,6 +36,14 @@ repositories:
     password: {{ env "OD_PRIVATE_REGISTRY_PASSWORD" | quote }}
     oci: true
     url: "{{ coalesce .Values.repositories.helm.registryOpencodeDe .Values.global.helmRegistry | default .Values.charts.nginxS3Gateway.registry }}/{{ .Values.charts.nginxS3Gateway.repository }}"
+  # prometheus-nats-exporter chart
+  - name: "prometheus-nats-exporter-repo"
+    # keyring: "no_verification"
+    verify: {{ .Values.charts.prometheusNatsExporter.verify }}
+    username: {{ env "OD_PRIVATE_REGISTRY_USERNAME" | quote }}
+    password: {{ env "OD_PRIVATE_REGISTRY_PASSWORD" | quote }}
+    oci: true
+    url: "{{ coalesce .Values.repositories.helm.registryOpencodeDe .Values.global.helmRegistry | default .Values.charts.prometheusNatsExporter.registry }}/{{ .Values.charts.prometheusNatsExporter.repository }}"
 
 releases:
   # Univention Management Stack Umbrella Chart
@@ -84,6 +92,18 @@ releases:
       - {{ . }}
       {{- end }}
     installed: {{ .Values.apps.nubus.enabled }}
+    timeout: 900
+
+  # prometheus-nats-exporter
+  - name: "prometheus-nats-exporter"
+    chart: "prometheus-nats-exporter-repo/{{ .Values.charts.prometheusNatsExporter.name }}"
+    version: "{{ .Values.charts.prometheusNatsExporter.version }}"
+    values:
+      - "values-prometheus-nats-exporter.yaml.gotmpl"
+      {{- range .Values.customization.release.prometheusNatsExporter }}
+      - {{ . }}
+      {{- end }}
+    installed: {{ eq .Values.monitoring.prometheus.exporters.overrides.nats nil | ternary .Values.monitoring.prometheus.exporters.global .Values.monitoring.prometheus.exporters.overrides.nats }}
     timeout: 900
 
 commonLabels:
